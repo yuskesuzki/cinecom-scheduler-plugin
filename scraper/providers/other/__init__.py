@@ -11,6 +11,18 @@ from .cinema_frontier import (
     normalize_cinema_frontier_screen_name,
     parse_cinema_frontier_schedule_html,
 )
+from .cinemairis import (
+    CinemaIrisProvider,
+    parse_cinemairis_period,
+    parse_cinemairis_schedule_html,
+    parse_cinemairis_schedule_index,
+)
+from .cinemataurus import (
+    CinemaTaurusProvider,
+    parse_cinemataurus_index,
+    parse_cinemataurus_period,
+    parse_cinemataurus_schedule_html,
+)
 from .cineticket import (
     CineticketProvider,
     map_cineticket_seat_status,
@@ -21,6 +33,12 @@ from .oscinemas import (
     OsCinemasProvider,
     map_oscinemas_seat_status,
     parse_oscinemas_schedule_html,
+)
+from .smart_theater import (
+    SmartTheaterProvider,
+    determine_smart_theater_seat_status,
+    normalize_smart_theater_screen_name,
+    parse_smart_theater_work_schedule,
 )
 from .smt_legacy import (
     SmtLegacyProvider,
@@ -40,6 +58,9 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     OsCinemasProvider.ADAPTER_ID: OsCinemasProvider,
     TheaterKinoProvider.ADAPTER_ID: TheaterKinoProvider,
     CineticketProvider.ADAPTER_ID: CineticketProvider,
+    CinemaIrisProvider.ADAPTER_ID: CinemaIrisProvider,
+    CinemaTaurusProvider.ADAPTER_ID: CinemaTaurusProvider,
+    SmartTheaterProvider.ADAPTER_ID: SmartTheaterProvider,
 }
 
 
@@ -116,12 +137,16 @@ class OtherCinemaProvider(BaseCinemaProvider):
 __all__ = [
     "ADAPTER_REGISTRY",
     "CinemaFrontierProvider",
+    "CinemaIrisProvider",
+    "CinemaTaurusProvider",
     "CineticketProvider",
     "OsCinemasProvider",
     "OtherCinemaProvider",
+    "SmartTheaterProvider",
     "SmtLegacyProvider",
     "TheaterKinoProvider",
     "clean_cinema_frontier_title",
+    "determine_smart_theater_seat_status",
     "expand_theaterkino_dates",
     "map_cinema_frontier_seat_status",
     "map_cineticket_seat_status",
@@ -129,9 +154,17 @@ __all__ = [
     "map_smt_legacy_seat_status",
     "normalize_cinema_frontier_screen_name",
     "normalize_cineticket_screen_name",
+    "normalize_smart_theater_screen_name",
     "parse_cinema_frontier_schedule_html",
+    "parse_cinemairis_period",
+    "parse_cinemairis_schedule_html",
+    "parse_cinemairis_schedule_index",
+    "parse_cinemataurus_index",
+    "parse_cinemataurus_period",
+    "parse_cinemataurus_schedule_html",
     "parse_cineticket_schedule_html",
     "parse_oscinemas_schedule_html",
+    "parse_smart_theater_work_schedule",
     "parse_smt_legacy_schedule_html",
     "parse_theaterkino_period",
     "parse_theaterkino_schedule_html",

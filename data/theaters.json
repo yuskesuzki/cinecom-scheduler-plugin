@@ -37971,6 +37971,99 @@
               }
             ]
           }
+        },
+        {
+          "id": "cinema_iris",
+          "code": "cinema_iris",
+          "name": "シネマアイリス",
+          "region": "北海道",
+          "adapter": "cinemairis",
+          "base_url": "https://www.cinemairis.com",
+          "official_url": "https://www.cinemairis.com/schedule",
+          "facility": {
+            "url": "https://www.cinemairis.com/theater-guide",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 66,
+                "seats": {
+                  "一般座席": 66
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "cinema_taurus",
+          "code": "cinema_taurus",
+          "name": "シネマトーラス",
+          "region": "北海道",
+          "adapter": "cinemataurus",
+          "base_url": "https://cinema-taurus.info",
+          "official_url": "https://cinema-taurus.info/",
+          "facility": {
+            "url": "https://cinema-taurus.info/access.php",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 40,
+                "seats": {
+                  "一般座席": 40
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "new_chitose_airport",
+          "code": "001",
+          "name": "新千歳空港シアター",
+          "region": "北海道",
+          "adapter": "smart_theater",
+          "base_url": "https://cts-theater.hokkaido-airports.com",
+          "site_slug": "new-chitose-airport",
+          "booking_base_url": "https://reserve.smart-theater.com/projects/newchitosetheater-production/purchase/transaction",
+          "official_url": "https://cts-theater.hokkaido-airports.com/theaters/new-chitose-airport/",
+          "facility": {
+            "url": "https://cts-theater.hokkaido-airports.com/theaters/new-chitose-airport/",
+            "screens": [
+              {
+                "name": "シアター1",
+                "features": [],
+                "total_seats": 231,
+                "seats": {
+                  "一般座席": 231,
+                  "車椅子席": 2
+                },
+                "screen_size": "W14.0m×H5.9m",
+                "sound": "ドルビー System 128"
+              },
+              {
+                "name": "シアター2",
+                "features": [],
+                "total_seats": 73,
+                "seats": {
+                  "一般座席": 73,
+                  "車椅子席": 2
+                },
+                "screen_size": "W8.0m×H4.3m",
+                "sound": "ドルビー System 128"
+              },
+              {
+                "name": "シアター3",
+                "features": [],
+                "total_seats": 73,
+                "seats": {
+                  "一般座席": 73,
+                  "車椅子席": 2
+                },
+                "screen_size": "W8.0m×H4.3m",
+                "sound": "ドルビー System 128"
+              }
+            ]
+          }
         }
       ]
     }

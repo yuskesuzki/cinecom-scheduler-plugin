@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime, timezone
 import io
 import unittest
 from unittest.mock import patch
@@ -11,12 +11,16 @@ from scraper.providers.base import BaseCinemaProvider
 from scraper.providers.other import (
     ADAPTER_REGISTRY,
     CinemaFrontierProvider,
+    CinemaIrisProvider,
+    CinemaTaurusProvider,
     CineticketProvider,
     OsCinemasProvider,
     OtherCinemaProvider,
+    SmartTheaterProvider,
     SmtLegacyProvider,
     TheaterKinoProvider,
     clean_cinema_frontier_title,
+    determine_smart_theater_seat_status,
     expand_theaterkino_dates,
     map_cinema_frontier_seat_status,
     map_cineticket_seat_status,
@@ -24,9 +28,17 @@ from scraper.providers.other import (
     map_smt_legacy_seat_status,
     normalize_cinema_frontier_screen_name,
     normalize_cineticket_screen_name,
+    normalize_smart_theater_screen_name,
     parse_cinema_frontier_schedule_html,
+    parse_cinemairis_period,
+    parse_cinemairis_schedule_html,
+    parse_cinemairis_schedule_index,
+    parse_cinemataurus_index,
+    parse_cinemataurus_period,
+    parse_cinemataurus_schedule_html,
     parse_cineticket_schedule_html,
     parse_oscinemas_schedule_html,
+    parse_smart_theater_work_schedule,
     parse_smt_legacy_schedule_html,
     parse_theaterkino_period,
     parse_theaterkino_schedule_html,
@@ -50,11 +62,17 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIn("oscinemas", ADAPTER_REGISTRY)
         self.assertIn("theaterkino", ADAPTER_REGISTRY)
         self.assertIn("cineticket", ADAPTER_REGISTRY)
+        self.assertIn("cinemairis", ADAPTER_REGISTRY)
+        self.assertIn("cinemataurus", ADAPTER_REGISTRY)
+        self.assertIn("smart_theater", ADAPTER_REGISTRY)
         self.assertIs(ADAPTER_REGISTRY["smt_legacy"], SmtLegacyProvider)
         self.assertIs(ADAPTER_REGISTRY["cinema_frontier"], CinemaFrontierProvider)
         self.assertIs(ADAPTER_REGISTRY["oscinemas"], OsCinemasProvider)
         self.assertIs(ADAPTER_REGISTRY["theaterkino"], TheaterKinoProvider)
         self.assertIs(ADAPTER_REGISTRY["cineticket"], CineticketProvider)
+        self.assertIs(ADAPTER_REGISTRY["cinemairis"], CinemaIrisProvider)
+        self.assertIs(ADAPTER_REGISTRY["cinemataurus"], CinemaTaurusProvider)
+        self.assertIs(ADAPTER_REGISTRY["smart_theater"], SmartTheaterProvider)
         for cls in ADAPTER_REGISTRY.values():
             self.assertTrue(issubclass(cls, BaseCinemaProvider))
 
@@ -92,6 +110,18 @@ class TestOtherCinemaProvider(unittest.TestCase):
             ct_info, ct_provider = provider._resolve_provider(ct_tid)
             self.assertEqual(ct_info["adapter"], "cineticket")
             self.assertIsInstance(ct_provider, CineticketProvider)
+
+        iris_info, iris_provider = provider._resolve_provider("cinema_iris")
+        self.assertEqual(iris_info["adapter"], "cinemairis")
+        self.assertIsInstance(iris_provider, CinemaIrisProvider)
+
+        taurus_info, taurus_provider = provider._resolve_provider("cinema_taurus")
+        self.assertEqual(taurus_info["adapter"], "cinemataurus")
+        self.assertIsInstance(taurus_provider, CinemaTaurusProvider)
+
+        cts_info, cts_provider = provider._resolve_provider("new_chitose_airport")
+        self.assertEqual(cts_info["adapter"], "smart_theater")
+        self.assertIsInstance(cts_provider, SmartTheaterProvider)
 
     def test_unsupported_adapter_raises_value_error(self):
         provider = OtherCinemaProvider()
@@ -196,12 +226,24 @@ class TestOtherCinemaProvider(unittest.TestCase):
         from scraper.providers.other.cineticket import (
             parse_cineticket_schedule_html as direct_ct_parse,
         )
+        from scraper.providers.other.cinemairis import (
+            parse_cinemairis_schedule_html as direct_iris_parse,
+        )
+        from scraper.providers.other.cinemataurus import (
+            parse_cinemataurus_schedule_html as direct_taurus_parse,
+        )
+        from scraper.providers.other.smart_theater import (
+            parse_smart_theater_work_schedule as direct_smart_parse,
+        )
 
         self.assertIs(other_pkg.parse_cinema_frontier_schedule_html, direct_cf_parse)
         self.assertIs(other_pkg.parse_oscinemas_schedule_html, direct_os_parse)
         self.assertIs(other_pkg.parse_smt_legacy_schedule_html, direct_smt_parse)
         self.assertIs(other_pkg.parse_theaterkino_schedule_html, direct_kino_parse)
         self.assertIs(other_pkg.parse_cineticket_schedule_html, direct_ct_parse)
+        self.assertIs(other_pkg.parse_cinemairis_schedule_html, direct_iris_parse)
+        self.assertIs(other_pkg.parse_cinemataurus_schedule_html, direct_taurus_parse)
+        self.assertIs(other_pkg.parse_smart_theater_work_schedule, direct_smart_parse)
         for name in other_pkg.__all__:
             self.assertTrue(hasattr(other_pkg, name), f"Missing export: {name}")
         for removed in (
@@ -277,6 +319,33 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertEqual(
             other.build_movie_info_url("cinema_taiyo_hakodate", "https://evil.example.com/bad"),
             "https://cinema-taiyo.com/hakodate/",
+        )
+        self.assertEqual(
+            other.build_movie_info_url("cinema_iris", "/movie/見上げてごらん"),
+            "https://www.cinemairis.com/movie/%E8%A6%8B%E4%B8%8A%E3%81%92%E3%81%A6%E3%81%94%E3%82%89%E3%82%93",
+        )
+        self.assertEqual(
+            other.build_movie_info_url("cinema_iris", "https://evil.example.com/bad"),
+            "https://www.cinemairis.com/schedule",
+        )
+        self.assertEqual(
+            other.build_movie_info_url("cinema_taurus", "https://cinema-taurus.info/timetable/topic_d.php?id=631"),
+            "https://cinema-taurus.info/timetable/topic_d.php?id=631",
+        )
+        self.assertEqual(
+            other.build_movie_info_url("cinema_taurus", "https://evil.example.com/bad"),
+            "https://cinema-taurus.info/",
+        )
+        self.assertEqual(
+            other.build_movie_info_url(
+                "new_chitose_airport",
+                "/theaters/new-chitose-airport/movies/70/",
+            ),
+            "https://cts-theater.hokkaido-airports.com/theaters/new-chitose-airport/movies/70/",
+        )
+        self.assertEqual(
+            other.build_movie_info_url("new_chitose_airport", "https://evil.example.com/bad"),
+            "https://cts-theater.hokkaido-airports.com/theaters/new-chitose-airport/",
         )
 
     def test_parse_smt_legacy_schedule_html(self):
@@ -1143,6 +1212,457 @@ class TestOtherCinemaProvider(unittest.TestCase):
                 self.assertEqual(provider.fetch_movies("cinema_taiyo_obihiro", date(2026, 12, 1)), [])
         finally:
             http_404.close()
+
+    def test_cinemairis_url_safety_and_period(self):
+        other = OtherCinemaProvider()
+        self.assertEqual(other.build_booking_url("cinema_iris", "ev1"), "")
+        self.assertEqual(
+            other.build_movie_info_url("cinema_iris", "/movie/眺めのいい部屋-4k"),
+            "https://www.cinemairis.com/movie/%E7%9C%BA%E3%82%81%E3%81%AE%E3%81%84%E3%81%84%E9%83%A8%E5%B1%8B-4k",
+        )
+        self.assertEqual(
+            other.build_movie_info_url("cinema_iris", "/schedule/../etc/passwd"),
+            "https://www.cinemairis.com/schedule",
+        )
+        self.assertEqual(
+            other.build_movie_info_url("cinema_iris", "javascript:alert(1)"),
+            "https://www.cinemairis.com/schedule",
+        )
+
+        self.assertEqual(
+            parse_cinemairis_period("11/27(金)～12/3(木)", date(2026, 12, 1)),
+            (date(2026, 11, 27), date(2026, 12, 3)),
+        )
+        self.assertEqual(
+            parse_cinemairis_period("12/26(金)～1/1(木)", date(2026, 12, 28)),
+            (date(2026, 12, 26), date(2027, 1, 1)),
+        )
+        self.assertEqual(
+            parse_cinemairis_period("12/26(金)～1/1(木)", date(2027, 1, 1)),
+            (date(2026, 12, 26), date(2027, 1, 1)),
+        )
+
+    def test_parse_cinemairis_schedule_index_and_html(self):
+        provider = OtherCinemaProvider()
+        index_html = """
+        <div role="main">
+          <a href="/schedule/1127金123木">11/27(金)～12/3(木)</a>
+          <a href="/schedule/次の火曜日にスケジュール確定">12/4(金)～12/10(木)</a>
+          <a href="/theater-guide">劇場案内</a>
+        </div>
+        """
+        entries = parse_cinemairis_schedule_index(index_html, date(2026, 12, 1))
+        self.assertEqual(
+            entries,
+            [
+                (date(2026, 11, 27), date(2026, 12, 3), "/schedule/1127金123木"),
+                (date(2026, 12, 4), date(2026, 12, 10), "/schedule/次の火曜日にスケジュール確定"),
+            ],
+        )
+
+        sub_html = """
+        <div role="main">
+          <section><h2><a href="#h1"></a>11/27(金)～12/3(木)</h2></section>
+          <section>
+            <h3><a href="#h2"><svg></svg></a>眺めのいい部屋 4K ※R15+</h3>
+            <p>11/27(金)～12/3(木)</p>
+            <p>9:00～11:00 ※朝割1400円</p>
+            <p>上映時間：117分</p>
+            <p><a href="/movie/眺めのいい部屋-4k">作品情報</a></p>
+          </section>
+          <section>
+            <h3><a href="#h3"></a>RYUJI 竜二 ※PG12</h3>
+            <p>11/27(金)～12/3(木)</p>
+            <p>12:55～14:30</p>
+            <p>19:30～21:05 ※29(日)上映なし</p>
+            <p><a href="/movie/ryuji-竜二">作品情報</a></p>
+          </section>
+        </div>
+        """
+
+        movies_sun = parse_cinemairis_schedule_html(
+            html=sub_html,
+            target_date=date(2026, 11, 29),
+            theater_id="cinema_iris",
+            info_url_builder=provider.build_movie_info_url,
+        )
+        self.assertEqual([m.movie_title for m in movies_sun], ["眺めのいい部屋 4K ※R15+", "RYUJI 竜二 ※PG12"])
+        self.assertEqual(
+            movies_sun[0].info_url,
+            "https://www.cinemairis.com/movie/%E7%9C%BA%E3%82%81%E3%81%AE%E3%81%84%E3%81%84%E9%83%A8%E5%B1%8B-4k",
+        )
+        self.assertEqual([(s.start_time, s.end_time) for s in movies_sun[1].screenings], [("12:55", "14:30")])
+        self.assertEqual(movies_sun[0].screenings[0].screen_name, "スクリーン1")
+        self.assertEqual(movies_sun[0].screenings[0].seat_status, SeatStatus.UNKNOWN)
+        self.assertEqual(movies_sun[0].screenings[0].booking_url, "")
+
+        movies_tue = parse_cinemairis_schedule_html(
+            html=sub_html,
+            target_date=date(2026, 12, 1),
+            theater_id="cinema_iris",
+            info_url_builder=provider.build_movie_info_url,
+        )
+        self.assertEqual(
+            [(s.start_time, s.end_time) for s in movies_tue[1].screenings],
+            [("12:55", "14:30"), ("19:30", "21:05")],
+        )
+
+        # 未確定週ページは空リスト
+        unconfirmed_html = '<div role="main"><section><p>スケジュールは、次の火曜日夜に更新予定です</p></section></div>'
+        self.assertEqual(
+            parse_cinemairis_schedule_html(unconfirmed_html, date(2026, 12, 5), "cinema_iris"),
+            [],
+        )
+
+    def test_cinemairis_fetch_movies_and_404(self):
+        provider = OtherCinemaProvider()
+        index_html = '<div role="main"><a href="/schedule/1127金123木">11/27(金)～12/3(木)</a></div>'
+        sub_html = """
+        <div role="main">
+          <section><h2>11/27(金)～12/3(木)</h2></section>
+          <section>
+            <h3>見上げてごらん</h3>
+            <p>11/27(金)～12/3(木)</p>
+            <p>11:00～12:55</p>
+            <p><a href="/movie/見上げてごらん">作品情報</a></p>
+          </section>
+        </div>
+        """
+
+        def make_resp(text):
+            r = unittest.mock.MagicMock()
+            r.read.return_value = text.encode("utf-8")
+            r.__enter__.return_value = r
+            r.__exit__.return_value = False
+            return r
+
+        with patch("urllib.request.urlopen", side_effect=[make_resp(index_html), make_resp(sub_html)]) as mock_open:
+            movies = provider.fetch_movies("cinema_iris", date(2026, 12, 1))
+            self.assertEqual(mock_open.call_count, 2)
+            self.assertEqual(
+                [c[0][0].full_url for c in mock_open.call_args_list],
+                [
+                    "https://www.cinemairis.com/schedule",
+                    "https://www.cinemairis.com/schedule/1127%E9%87%91123%E6%9C%A8",
+                ],
+            )
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_title, "見上げてごらん")
+
+        # 対象日不在時はサブページ取得せず空リスト
+        with patch("urllib.request.urlopen", side_effect=[make_resp(index_html)]) as mock_open:
+            self.assertEqual(provider.fetch_movies("cinema_iris", date(2026, 12, 20)), [])
+            self.assertEqual(mock_open.call_count, 1)
+
+        http_404 = urllib.error.HTTPError(
+            "https://www.cinemairis.com/schedule", 404, "Not Found", {}, io.BytesIO(b"")
+        )
+        try:
+            with patch("urllib.request.urlopen", side_effect=http_404):
+                self.assertEqual(provider.fetch_movies("cinema_iris", date(2026, 12, 1)), [])
+        finally:
+            http_404.close()
+
+    def test_cinemataurus_period_and_index(self):
+        self.assertEqual(
+            parse_cinemataurus_period("１１月２８日(土)～１２月４日(金)", date(2026, 12, 1)),
+            (date(2026, 11, 28), date(2026, 12, 4)),
+        )
+        self.assertEqual(
+            parse_cinemataurus_period("１２月２６日(土)～１月１日(金)", date(2026, 12, 30)),
+            (date(2026, 12, 26), date(2027, 1, 1)),
+        )
+        index_html = """
+        <ul id="newsList">
+          <li><span class="title"><a href="./timetable/topic_d.php?id=631">１１月２８日(土)～１２月４日(金)</a></span></li>
+          <li><span class="title"><a href="./timetable/topic_d.php?id=630">１１月２１日(土)～１１月２７日(金)</a></span></li>
+        </ul>
+        """
+        self.assertEqual(
+            parse_cinemataurus_index(index_html, date(2026, 12, 1)),
+            [
+                (date(2026, 11, 28), date(2026, 12, 4), "631"),
+                (date(2026, 11, 21), date(2026, 11, 27), "630"),
+            ],
+        )
+
+    def test_parse_cinemataurus_schedule_html_patterns(self):
+        html_631 = """
+        <h2>１１月２８日(土)～１２月４日(金)</h2>
+        <div id="detail">
+          <div class="detailText">
+            <p>　＊１１月２８日(土)～１２月４日(金)タイムスケジュール</p>
+            <p>　★＊「京都ALS患者嘱託殺人事件」【日本語字幕版上映】　１２月１１日(金)までの上映です。</p>
+            <p>　　９：００～１０：４０　　１６：３０～１８：１０</p>
+            <p>　＊(注)今週は１１月３０日(月)が休館日となります。</p>
+            <p>　★「限定イベント作品」　１１月２９日(日)までの上映となります。</p>
+            <p>　　１３：００～１４：３２</p>
+            <p>　★「日付切替作品」　１２月４日(金)までの上映です。</p>
+            <p>　＊１１月２８日(土)～２９日(日))　１４：３５～１６：２７</p>
+            <p>　＊１２月１日(火)～４日(金)　１４：３５～１６：２７　　１８：１５～１９：４７</p>
+          </div>
+        </div>
+        """
+        # 休館日 11/30 は全件空リスト
+        self.assertEqual(
+            parse_cinemataurus_schedule_html(html_631, date(2026, 11, 30), "cinema_taurus"),
+            [],
+        )
+
+        # 11/29 は限定イベント作品が含まれ、日付切替作品は1回のみ
+        m_29 = parse_cinemataurus_schedule_html(
+            html_631,
+            date(2026, 11, 29),
+            "cinema_taurus",
+            info_url="https://cinema-taurus.info/timetable/topic_d.php?id=631",
+        )
+        self.assertEqual(
+            [m.movie_title for m in m_29],
+            ["京都ALS患者嘱託殺人事件", "限定イベント作品", "日付切替作品"],
+        )
+        self.assertEqual([(s.start_time, s.end_time) for s in m_29[0].screenings], [("09:00", "10:40"), ("16:30", "18:10")])
+        self.assertEqual([(s.start_time, s.end_time) for s in m_29[2].screenings], [("14:35", "16:27")])
+
+        # 12/1 は途中終了の限定イベント作品が除外され、日付切替作品が2回になること
+        m_01 = parse_cinemataurus_schedule_html(html_631, date(2026, 12, 1), "cinema_taurus")
+        self.assertEqual([m.movie_title for m in m_01], ["京都ALS患者嘱託殺人事件", "日付切替作品"])
+        self.assertEqual(
+            [(s.start_time, s.end_time) for s in m_01[1].screenings],
+            [("14:35", "16:27"), ("18:15", "19:47")],
+        )
+        for s in m_01[0].screenings:
+            self.assertEqual(s.screen_name, "スクリーン1")
+            self.assertEqual(s.seat_status, SeatStatus.UNKNOWN)
+            self.assertEqual(s.booking_url, "")
+
+    def test_cinemataurus_fetch_movies_and_404(self):
+        provider = OtherCinemaProvider()
+        self.assertEqual(provider.build_booking_url("cinema_taurus", "ev1"), "")
+
+        index_html = '<ul id="newsList"><li><a href="./timetable/topic_d.php?id=631">１１月２８日(土)～１２月４日(金)</a></li></ul>'
+        detail_html = """
+        <h2>１１月２８日(土)～１２月４日(金)</h2>
+        <div class="detailText">
+          <p>☆「見上げてごらん」　１２月４日(金)までの上映です。</p>
+          <p>１４：３５～１６：２７</p>
+        </div>
+        """
+
+        def make_resp(text):
+            r = unittest.mock.MagicMock()
+            r.read.return_value = text.encode("utf-8")
+            r.__enter__.return_value = r
+            r.__exit__.return_value = False
+            return r
+
+        with patch("urllib.request.urlopen", side_effect=[make_resp(index_html), make_resp(detail_html)]) as mock_open:
+            movies = provider.fetch_movies("cinema_taurus", date(2026, 12, 1))
+            self.assertEqual(mock_open.call_count, 2)
+            self.assertEqual(
+                [c[0][0].full_url for c in mock_open.call_args_list],
+                [
+                    "https://cinema-taurus.info/timeiframe.php",
+                    "https://cinema-taurus.info/timetable/topic_d.php?id=631",
+                ],
+            )
+            self.assertEqual([m.movie_title for m in movies], ["見上げてごらん"])
+            self.assertEqual(movies[0].info_url, "https://cinema-taurus.info/timetable/topic_d.php?id=631")
+
+        # 期間外日付は detail を取得せず空リスト
+        with patch("urllib.request.urlopen", side_effect=[make_resp(index_html)]) as mock_open:
+            self.assertEqual(provider.fetch_movies("cinema_taurus", date(2026, 12, 20)), [])
+            self.assertEqual(mock_open.call_count, 1)
+
+        http_404 = urllib.error.HTTPError(
+            "https://cinema-taurus.info/timeiframe.php", 404, "Not Found", {}, io.BytesIO(b"")
+        )
+        try:
+            with patch("urllib.request.urlopen", side_effect=http_404):
+                self.assertEqual(provider.fetch_movies("cinema_taurus", date(2026, 12, 1)), [])
+        finally:
+            http_404.close()
+
+    def test_smart_theater_screen_normalization_and_booking_url(self):
+        self.assertEqual(normalize_smart_theater_screen_name("シアター1(指定席)"), "シアター1")
+        self.assertEqual(normalize_smart_theater_screen_name("シアター２（自由席）"), "シアター2")
+        self.assertEqual(normalize_smart_theater_screen_name("   "), "スクリーン未定")
+
+        provider = OtherCinemaProvider()
+        self.assertEqual(
+            provider.build_booking_url("new_chitose_airport", "6b051a58da31569909c5e14f"),
+            "https://reserve.smart-theater.com/projects/newchitosetheater-production/purchase/transaction/6b051a58da31569909c5e14f",
+        )
+        with self.assertRaises(Exception):
+            provider.build_booking_url("new_chitose_airport", "../bad")
+
+    def test_parse_smart_theater_work_schedule(self):
+        provider = OtherCinemaProvider()
+        theater_info = provider.get_theater_info("new_chitose_airport")
+        now_utc = datetime(2026, 12, 1, 13, 0, tzinfo=timezone.utc)  # 22:00 JST
+
+        work_json = {
+            "1000": {
+                "001": {
+                    "id": "ev_past",
+                    "startDate": "2026-12-01T01:00:00.000Z",  # 10:00 JST
+                    "endDate": "2026-12-01T03:20:00.000Z",    # 12:20 JST
+                    "name": {"ja": "テスト映画CTS"},
+                    "maximumAttendeeCapacity": 231,
+                    "remainingAttendeeCapacity": 200,
+                    "location": {"name": {"ja": "シアター1(指定席)"}},
+                    "offers": {
+                        "validFrom": "2026-11-28T15:00:00.000Z",
+                        "validThrough": "2026-12-01T00:50:00.000Z",
+                    },
+                    "superEvent": {
+                        "id": "se_1",
+                        "description": {"ja": "■Dolby Atmos"},
+                    },
+                }
+            },
+            "2300": {
+                "002": {
+                    "id": "ev_avail",
+                    "startDate": "2026-12-01T14:00:00.000Z",  # 23:00 JST
+                    "endDate": "2026-12-01T16:10:00.000Z",    # 01:10 JST
+                    "name": {"ja": "テスト映画CTS"},
+                    "maximumAttendeeCapacity": 73,
+                    "remainingAttendeeCapacity": 50,
+                    "location": {"name": {"ja": "シアター2(指定席)"}},
+                    "offers": {
+                        "validFrom": "2026-11-28T15:00:00.000Z",
+                        "validThrough": "2026-12-01T13:50:00.000Z",
+                    },
+                    "superEvent": {
+                        "id": "se_1",
+                        "description": {"ja": "■Dolby Atmos"},
+                    },
+                },
+                "002_dup": {
+                    "id": "ev_avail",
+                    "startDate": "2026-12-01T14:00:00.000Z",
+                    "endDate": "2026-12-01T16:10:00.000Z",
+                    "name": {"ja": "テスト映画CTS"},
+                    "maximumAttendeeCapacity": 73,
+                    "remainingAttendeeCapacity": 50,
+                    "location": {"name": {"ja": "シアター2(指定席)"}},
+                    "offers": {
+                        "validFrom": "2026-11-28T15:00:00.000Z",
+                        "validThrough": "2026-12-01T13:50:00.000Z",
+                    },
+                    "superEvent": {"id": "se_1"},
+                },
+            },
+            "2330": {
+                "003": {
+                    "id": "ev_full",
+                    "startDate": "2026-12-01T14:30:00.000Z",
+                    "endDate": "2026-12-01T16:00:00.000Z",
+                    "name": {"ja": "テスト映画CTS"},
+                    "maximumAttendeeCapacity": 73,
+                    "remainingAttendeeCapacity": 0,
+                    "location": {"name": {"ja": "シアター3(指定席)"}},
+                    "offers": {
+                        "validFrom": "2026-11-28T15:00:00.000Z",
+                        "validThrough": "2026-12-01T14:20:00.000Z",
+                    },
+                    "superEvent": {"id": "se_1"},
+                }
+            },
+        }
+
+        self.assertEqual(
+            determine_smart_theater_seat_status(work_json["1000"]["001"], now_utc=now_utc),
+            SeatStatus.UNSOLD,
+        )
+        self.assertEqual(
+            determine_smart_theater_seat_status(work_json["2300"]["002"], now_utc=now_utc),
+            SeatStatus.AVAILABLE,
+        )
+        self.assertEqual(
+            determine_smart_theater_seat_status(work_json["2330"]["003"], now_utc=now_utc),
+            SeatStatus.FULL,
+        )
+
+        parsed = parse_smart_theater_work_schedule(
+            work_json=work_json,
+            theater_info=theater_info,
+            booking_builder=lambda eid: provider.build_booking_url("new_chitose_airport", eid),
+            info_url="https://cts-theater.hokkaido-airports.com/theaters/new-chitose-airport/",
+            now_utc=now_utc,
+        )
+        self.assertIn("se_1", parsed)
+        m = parsed["se_1"]
+        self.assertEqual(len(m.screenings), 3)
+        s0, s1, s2 = m.screenings
+        self.assertEqual((s0.screen_name, s0.start_time, s0.end_time, s0.seat_status, s0.booking_url), ("シアター1", "10:00", "12:20", SeatStatus.UNSOLD, ""))
+        self.assertIn("Dolby Atmos", s0.tags)
+        self.assertEqual((s1.screen_name, s1.start_time, s1.end_time, s1.seat_status), ("シアター2", "23:00", "01:10", SeatStatus.AVAILABLE))
+        self.assertEqual(
+            s1.booking_url,
+            "https://reserve.smart-theater.com/projects/newchitosetheater-production/purchase/transaction/ev_avail",
+        )
+        self.assertEqual((s2.screen_name, s2.seat_status, s2.booking_url), ("シアター3", SeatStatus.FULL, ""))
+
+    def test_smart_theater_fetch_movies_and_404(self):
+        provider = OtherCinemaProvider()
+        index_json = '{"000214": {"001": {"20261202": {"1000": []}}}, "000201": {"001": {"20261202": {"0925": []}}}, "999999": {"002": {"20261202": {"1000": []}}}}'
+        work_214 = '{"1000": {"001": {"id": "ev214", "startDate": "2026-12-02T01:00:00.000Z", "endDate": "2026-12-02T03:20:00.000Z", "name": {"ja": "ゴジラ"}, "maximumAttendeeCapacity": 231, "remainingAttendeeCapacity": 220, "location": {"name": {"ja": "シアター1(指定席)"}}, "offers": {"validFrom": "2026-11-28T15:00:00.000Z", "validThrough": "2099-12-02T00:50:00.000Z"}, "superEvent": {"id": "se214"}}}}'
+
+        def make_resp(text):
+            r = unittest.mock.MagicMock()
+            r.read.return_value = text.encode("utf-8")
+            r.__enter__.return_value = r
+            r.__exit__.return_value = False
+            return r
+
+        http_404_work = urllib.error.HTTPError(
+            "https://cts-theater.hokkaido-airports.com/schedule/data/000201/001/20261202.json",
+            404,
+            "Not Found",
+            {},
+            io.BytesIO(b""),
+        )
+
+        def side_effect(req, timeout=15):
+            url = req.full_url
+            if "/schedule/data/schedule.json" in url:
+                return make_resp(index_json)
+            if "/schedule/data/000214/001/20261202.json" in url:
+                return make_resp(work_214)
+            raise http_404_work
+
+        try:
+            with patch("urllib.request.urlopen", side_effect=side_effect) as mock_open:
+                movies = provider.fetch_movies("new_chitose_airport", date(2026, 12, 2))
+                self.assertEqual(mock_open.call_count, 3)  # index + 000214 + 000201 (999999はbranch=002のみなので取得しない)
+                self.assertEqual([m.movie_title for m in movies], ["ゴジラ"])
+                self.assertEqual(movies[0].screenings[0].screen_name, "シアター1")
+                self.assertEqual(
+                    movies[0].info_url,
+                    "https://cts-theater.hokkaido-airports.com/theaters/new-chitose-airport/",
+                )
+        finally:
+            http_404_work.close()
+
+        # 対象日不在時はインデックスのみ取得し空リスト
+        with patch("urllib.request.urlopen", side_effect=[make_resp(index_json)]) as mock_open:
+            self.assertEqual(provider.fetch_movies("new_chitose_airport", date(2026, 12, 20)), [])
+            self.assertEqual(mock_open.call_count, 1)
+
+        # インデックス404時は空リスト
+        http_404_idx = urllib.error.HTTPError(
+            "https://cts-theater.hokkaido-airports.com/schedule/data/schedule.json",
+            404,
+            "Not Found",
+            {},
+            io.BytesIO(b""),
+        )
+        try:
+            with patch("urllib.request.urlopen", side_effect=http_404_idx):
+                self.assertEqual(provider.fetch_movies("new_chitose_airport", date(2026, 12, 2)), [])
+        finally:
+            http_404_idx.close()
 
 
 if __name__ == "__main__":
