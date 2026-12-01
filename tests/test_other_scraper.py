@@ -14,11 +14,13 @@ from scraper.providers.other import (
     CinemaIrisProvider,
     CinemaTaurusProvider,
     CineticketProvider,
+    ImageScheduleProvider,
     OsCinemasProvider,
     OtherCinemaProvider,
     SmartTheaterProvider,
     SmtLegacyProvider,
     TheaterKinoProvider,
+    build_image_schedule_page_url,
     clean_cinema_frontier_title,
     determine_smart_theater_seat_status,
     expand_theaterkino_dates,
@@ -37,11 +39,13 @@ from scraper.providers.other import (
     parse_cinemataurus_period,
     parse_cinemataurus_schedule_html,
     parse_cineticket_schedule_html,
+    parse_image_schedule_html,
     parse_oscinemas_schedule_html,
     parse_smart_theater_work_schedule,
     parse_smt_legacy_schedule_html,
     parse_theaterkino_period,
     parse_theaterkino_schedule_html,
+    sanitize_schedule_image_url,
 )
 
 
@@ -65,6 +69,7 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIn("cinemairis", ADAPTER_REGISTRY)
         self.assertIn("cinemataurus", ADAPTER_REGISTRY)
         self.assertIn("smart_theater", ADAPTER_REGISTRY)
+        self.assertIn("image_schedule", ADAPTER_REGISTRY)
         self.assertIs(ADAPTER_REGISTRY["smt_legacy"], SmtLegacyProvider)
         self.assertIs(ADAPTER_REGISTRY["cinema_frontier"], CinemaFrontierProvider)
         self.assertIs(ADAPTER_REGISTRY["oscinemas"], OsCinemasProvider)
@@ -73,6 +78,7 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIs(ADAPTER_REGISTRY["cinemairis"], CinemaIrisProvider)
         self.assertIs(ADAPTER_REGISTRY["cinemataurus"], CinemaTaurusProvider)
         self.assertIs(ADAPTER_REGISTRY["smart_theater"], SmartTheaterProvider)
+        self.assertIs(ADAPTER_REGISTRY["image_schedule"], ImageScheduleProvider)
         for cls in ADAPTER_REGISTRY.values():
             self.assertTrue(issubclass(cls, BaseCinemaProvider))
 
@@ -122,6 +128,10 @@ class TestOtherCinemaProvider(unittest.TestCase):
         cts_info, cts_provider = provider._resolve_provider("new_chitose_airport")
         self.assertEqual(cts_info["adapter"], "smart_theater")
         self.assertIsInstance(cts_provider, SmartTheaterProvider)
+
+        daikoku_info, daikoku_provider = provider._resolve_provider("urakawa_daikokuza")
+        self.assertEqual(daikoku_info["adapter"], "image_schedule")
+        self.assertIsInstance(daikoku_provider, ImageScheduleProvider)
 
     def test_unsupported_adapter_raises_value_error(self):
         provider = OtherCinemaProvider()
@@ -1663,6 +1673,125 @@ class TestOtherCinemaProvider(unittest.TestCase):
                 self.assertEqual(provider.fetch_movies("new_chitose_airport", date(2026, 12, 2)), [])
         finally:
             http_404_idx.close()
+
+    def test_image_schedule_url_sanitization_and_html_parsing(self):
+        # ページ URL 構築（日本語パスエンコード + パストラバーサル拒否）
+        self.assertEqual(
+            build_image_schedule_page_url("https://www.daikokuza.com", "上映予定-タイムテーブル"),
+            "https://www.daikokuza.com/%E4%B8%8A%E6%98%A0%E4%BA%88%E5%AE%9A-%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB",
+        )
+        self.assertEqual(
+            build_image_schedule_page_url("https://www.daikokuza.com", "/schedule/../etc/passwd"),
+            "",
+        )
+        self.assertEqual(
+            build_image_schedule_page_url("https://www.daikokuza.com", "https://evil.example.com/x"),
+            "",
+        )
+
+        # 画像 URL サニタイズ
+        valid_img = "https://image.jimcdn.com/app/cms/image/transf/none/path/s78ecfd1d864bb046/image/ibbf4b183701a0d89/version/1793834808/image.jpg"
+        self.assertEqual(sanitize_schedule_image_url(valid_img), valid_img)
+        self.assertEqual(sanitize_schedule_image_url("//image.jimcdn.com/path/test.png"), "https://image.jimcdn.com/path/test.png")
+        self.assertEqual(sanitize_schedule_image_url("http://image.jimcdn.com/path/test.jpg"), "")
+        self.assertEqual(sanitize_schedule_image_url("https://evil.example.com/test.jpg"), "")
+        self.assertEqual(sanitize_schedule_image_url("https://image.jimcdn.com/path/script.js"), "")
+        self.assertEqual(sanitize_schedule_image_url("https://image.jimcdn.com/path/%2e%2e/secret.jpg"), "")
+
+        # Jimdo CMS HTML パース（ヘッダー・サイドバー除外 & srcset 最大解像度選択 & 期間テキスト抽出）
+        jimdo_html = """
+        <html>
+          <body>
+            <div id="emotion-header">
+              <img id="emotion-header-img" src="https://u.jimcdn.com/cms/o/s78ecfd1d864bb046/emotion/crop/header.jpg" />
+            </div>
+            <div id="content_area">
+              <div id="cc-matrix-1">
+                <h1>上映予定 / タイムテーブル</h1>
+                <p>上映期間: 11/28(土)〜12/4(金)</p>
+                <figure class="cc-imagewrapper">
+                  <a href="javascript:;" rel="lightbox" data-href="https://image.jimcdn.com/app/cms/image/transf/dimension=origxorig:format=jpg/path/s78ecfd1d864bb046/image/ibbf4b183701a0d89/version/1793834808/image.jpg">
+                    <img
+                      srcset="https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/s78ecfd1d864bb046/image/ibbf4b183701a0d89/version/1793834808/image.jpg 320w,
+                              https://image.jimcdn.com/app/cms/image/transf/none/path/s78ecfd1d864bb046/image/ibbf4b183701a0d89/version/1793834808/image.jpg 1117w"
+                      src="https://image.jimcdn.com/app/cms/image/transf/dimension=600x10000:format=jpg/path/s78ecfd1d864bb046/image/ibbf4b183701a0d89/version/1793834808/image.jpg" />
+                  </a>
+                </figure>
+                <p>→2025年の上映スケジュールはコチラから。</p>
+              </div>
+            </div>
+            <div id="gj-sidebar">
+              <h3>大黒座の感染症対策</h3>
+              <figure>
+                <img src="https://image.jimcdn.com/app/cms/image/transf/dimension=220x10000:format=jpg/path/s78ecfd1d864bb046/image/i26cad9407780f37a/version/1598547439/image.jpg" />
+              </figure>
+            </div>
+          </body>
+        </html>
+        """
+        images, period_text = parse_image_schedule_html(
+            jimdo_html, base_url="https://www.daikokuza.com"
+        )
+        self.assertEqual(images, [valid_img])
+        self.assertEqual(period_text, "上映期間: 11/28(土)〜12/4(金)")
+
+    def test_image_schedule_provider_response_and_404(self):
+        provider = OtherCinemaProvider()
+        html = """
+        <div id="content_area">
+          <figure>
+            <img srcset="https://image.jimcdn.com/app/cms/image/transf/dimension=320x10000:format=jpg/path/s78/image/test/version/1/image.jpg 320w, https://image.jimcdn.com/app/cms/image/transf/none/path/s78/image/test/version/1/image.jpg 1117w"
+                 src="https://image.jimcdn.com/app/cms/image/transf/dimension=600x10000:format=jpg/path/s78/image/test/version/1/image.jpg" />
+          </figure>
+        </div>
+        """
+
+        def make_resp(text):
+            r = unittest.mock.MagicMock()
+            r.read.return_value = text.encode("utf-8")
+            r.__enter__.return_value = r
+            r.__exit__.return_value = False
+            return r
+
+        # fetch_movies は横断検索時に HTTP 通信せず空リストを返すこと
+        with patch("urllib.request.urlopen") as mock_open:
+            self.assertEqual(provider.fetch_movies("urakawa_daikokuza", date(2026, 12, 1)), [])
+            self.assertEqual(mock_open.call_count, 0)
+
+        with patch("urllib.request.urlopen", side_effect=[make_resp(html)]) as mock_open:
+            resp = provider.get_schedule_response("urakawa_daikokuza", date(2026, 12, 1))
+            self.assertEqual(mock_open.call_count, 1)
+            self.assertEqual(
+                mock_open.call_args[0][0].full_url,
+                "https://www.daikokuza.com/%E4%B8%8A%E6%98%A0%E4%BA%88%E5%AE%9A-%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB",
+            )
+            self.assertEqual(resp.chain_id, "other")
+            self.assertEqual(resp.theater_id, "urakawa_daikokuza")
+            self.assertEqual(resp.theater_name, "浦河大黒座")
+            self.assertEqual(resp.movies, [])
+            self.assertEqual(
+                resp.schedule_images,
+                ["https://image.jimcdn.com/app/cms/image/transf/none/path/s78/image/test/version/1/image.jpg"],
+            )
+            self.assertEqual(
+                resp.schedule_source_url,
+                "https://www.daikokuza.com/%E4%B8%8A%E6%98%A0%E4%BA%88%E5%AE%9A-%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB",
+            )
+
+        # 404 時は schedule_images が空リストになること
+        http_404 = urllib.error.HTTPError(
+            "https://www.daikokuza.com/%E4%B8%8A%E6%98%A0%E4%BA%88%E5%AE%9A-%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB",
+            404,
+            "Not Found",
+            {},
+            io.BytesIO(b""),
+        )
+        try:
+            with patch("urllib.request.urlopen", side_effect=http_404):
+                resp_404 = provider.get_schedule_response("urakawa_daikokuza", date(2026, 12, 1))
+                self.assertEqual(resp_404.schedule_images, [])
+        finally:
+            http_404.close()
 
 
 if __name__ == "__main__":

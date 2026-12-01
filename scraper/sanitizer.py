@@ -40,6 +40,8 @@ ALLOWED_DOMAINS: Set[str] = {
     "www.cinemairis.com",
     "cinema-taurus.info",
     "cts-theater.hokkaido-airports.com",
+    "www.daikokuza.com",
+    "image.jimcdn.com",
     "cinema.korona.co.jp",
     "login.member.korona.co.jp",
     "reserve.smart-theater.com",

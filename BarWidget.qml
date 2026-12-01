@@ -30,6 +30,15 @@ BarWidget {
   }
   property var rawMoviesData: []
   property var moviesData: []
+  property var scheduleImages: []
+  property string schedulePeriodText: ""
+  property string scheduleSourceUrl: ""
+  readonly property bool hasImageSchedule: Array.isArray(root.scheduleImages) && root.scheduleImages.length > 0
+  readonly property bool isImageScheduleMode: {
+    if (root.hasImageSchedule) return true
+    var current = root.findCurrentTheater()
+    return Boolean(current && current.adapter === "image_schedule")
+  }
   property var allChains: []
   property var allTheaters: []
   property bool loading: false
@@ -143,18 +152,23 @@ BarWidget {
     if (moviesData.length > 0) {
       return englishMode ? (moviesData.length + " movies") : (moviesData.length + "本")
     }
+    if (root.hasImageSchedule) {
+      return englishMode ? "Timetable" : "時刻表"
+    }
     return englishMode ? "0 movies" : "0本"
   }
 
   readonly property string barTooltipText: {
     var title = root.getChainDisplayName()
-    var dateLabel = selectedDate === "yesterday"
-      ? (englishMode ? "Yesterday" : "昨日")
-      : (selectedDate === "tomorrow"
-          ? (englishMode ? "Tomorrow" : "明日")
-          : (showAllDayToday
-              ? (englishMode ? "All day" : "終日")
-              : (englishMode ? (withinHours + "h window") : (withinHours + "時間以内"))))
+    var dateLabel = root.isImageScheduleMode
+      ? (englishMode ? "Image timetable" : "画像タイムテーブル")
+      : (selectedDate === "yesterday"
+          ? (englishMode ? "Yesterday" : "昨日")
+          : (selectedDate === "tomorrow"
+              ? (englishMode ? "Tomorrow" : "明日")
+              : (showAllDayToday
+                  ? (englishMode ? "All day" : "終日")
+                  : (englishMode ? (withinHours + "h window") : (withinHours + "時間以内")))))
     return title + " - " + theaterDisplayName + " (" + dateLabel + ")"
   }
 
@@ -205,9 +219,12 @@ BarWidget {
           var payload = JSON.parse(text)
           root.theaterDisplayName = payload.theater_name || payload.theater || root.selectedTheater
           root.rawMoviesData = payload.movies || []
+          root.scheduleImages = Array.isArray(payload.schedule_images) ? payload.schedule_images : []
+          root.schedulePeriodText = payload.schedule_period_text || ""
+          root.scheduleSourceUrl = payload.schedule_source_url || ""
           root.payloadMessage = payload.message || ""
           root.applyMovieFilter()
-          console.log("[CinecomScheduler] Successfully fetched " + root.moviesData.length + " movies for " + root.theaterDisplayName + " (" + root.selectedDate + ")")
+          console.log("[CinecomScheduler] Successfully fetched " + root.moviesData.length + " movies (" + root.scheduleImages.length + " images) for " + root.theaterDisplayName + " (" + root.selectedDate + ")")
         } catch (e) {
           console.error("[CinecomScheduler] JSON parse error: " + e.message)
           root.errorMessage = root.englishMode ? "Failed to parse schedule" : "スケジュールの解析に失敗しました"
@@ -465,6 +482,12 @@ BarWidget {
     if (root.selectedChain === chainId) return
     root.selectedChain = chainId
     root.rawMoviesData = []
+    root.moviesData = []
+    root.scheduleImages = []
+    root.schedulePeriodText = ""
+    root.scheduleSourceUrl = ""
+    root.errorMessage = ""
+    root.payloadMessage = ""
     root.selectedMovieFilter = ""
     root.movieFilterDropdownOpen = false
     root.loadTheatersForChain(chainId)
@@ -476,6 +499,12 @@ BarWidget {
     selectedTheater = id
     theaterDisplayName = name
     rawMoviesData = []
+    moviesData = []
+    scheduleImages = []
+    schedulePeriodText = ""
+    scheduleSourceUrl = ""
+    errorMessage = ""
+    payloadMessage = ""
     selectedMovieFilter = ""
     movieFilterDropdownOpen = false
     showSettingsPanel = false
@@ -821,7 +850,7 @@ BarWidget {
 
       // 2. 上映スケジュール表示ビュー (通常表示モード)
       MovieScheduleView {
-        visible: root.activeView === "theater"
+        visible: root.activeView === "theater" && !root.isImageScheduleMode
         bar: root.bar
         englishMode: root.englishMode
         selectedDate: root.selectedDate
@@ -852,6 +881,29 @@ BarWidget {
         onMovieFilterChanged: function(filter) {
           root.selectedMovieFilter = filter
         }
+        onScreenDetailsRequested: function(screenName, facilityData) {
+          root.showScreenDetails(screenName, facilityData)
+        }
+      }
+
+      // 2b. 画像スケジュール表示ビュー (画像提供劇場向け)
+      ImageScheduleView {
+        visible: root.activeView === "theater" && root.isImageScheduleMode
+        bar: root.bar
+        englishMode: root.englishMode
+        loading: root.loading
+        errorMessage: root.errorMessage
+        payloadMessage: root.payloadMessage
+        scheduleImages: root.scheduleImages
+        schedulePeriodText: root.schedulePeriodText
+        scheduleSourceUrl: root.scheduleSourceUrl
+        theaterObj: root.findCurrentTheater()
+        rawMoviesData: root.rawMoviesData
+
+        getMovieDisplayTitle: root.getMovieDisplayTitle
+        getScreenDisplayName: root.getScreenDisplayName
+        openExternalUrl: root.openExternalUrl
+
         onScreenDetailsRequested: function(screenName, facilityData) {
           root.showScreenDetails(screenName, facilityData)
         }

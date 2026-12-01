@@ -29,6 +29,12 @@ from .cineticket import (
     normalize_cineticket_screen_name,
     parse_cineticket_schedule_html,
 )
+from .image_schedule import (
+    ImageScheduleProvider,
+    build_image_schedule_page_url,
+    parse_image_schedule_html,
+    sanitize_schedule_image_url,
+)
 from .oscinemas import (
     OsCinemasProvider,
     map_oscinemas_seat_status,
@@ -61,6 +67,7 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     CinemaIrisProvider.ADAPTER_ID: CinemaIrisProvider,
     CinemaTaurusProvider.ADAPTER_ID: CinemaTaurusProvider,
     SmartTheaterProvider.ADAPTER_ID: SmartTheaterProvider,
+    ImageScheduleProvider.ADAPTER_ID: ImageScheduleProvider,
 }
 
 
@@ -140,11 +147,13 @@ __all__ = [
     "CinemaIrisProvider",
     "CinemaTaurusProvider",
     "CineticketProvider",
+    "ImageScheduleProvider",
     "OsCinemasProvider",
     "OtherCinemaProvider",
     "SmartTheaterProvider",
     "SmtLegacyProvider",
     "TheaterKinoProvider",
+    "build_image_schedule_page_url",
     "clean_cinema_frontier_title",
     "determine_smart_theater_seat_status",
     "expand_theaterkino_dates",
@@ -163,9 +172,11 @@ __all__ = [
     "parse_cinemataurus_period",
     "parse_cinemataurus_schedule_html",
     "parse_cineticket_schedule_html",
+    "parse_image_schedule_html",
     "parse_oscinemas_schedule_html",
     "parse_smart_theater_work_schedule",
     "parse_smt_legacy_schedule_html",
     "parse_theaterkino_period",
     "parse_theaterkino_schedule_html",
+    "sanitize_schedule_image_url",
 ]

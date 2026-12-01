@@ -1,0 +1,359 @@
+from datetime import date
+import re
+from typing import List, Optional, Tuple
+import unicodedata
+import urllib.parse
+
+from ...models import MovieSchedule, TheaterScheduleResponse
+from ...sanitizer import ALLOWED_DOMAINS, UnsafeUrlError, build_safe_url, sanitize_identifier
+from ..base import BaseCinemaProvider
+from ..html_utils import clean_text, extract_balanced_elements, get_attr
+
+_CONTROL_CHARS_RE = re.compile(r"[\x00-\x1f\x7f]")
+_ALLOWED_IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".gif")
+_ARCHIVE_LINK_RE = re.compile(r"20\d{2}年の(?:手書き|上映)スケジュール")
+_DATE_RANGE_RE = re.compile(
+    r"\d{1,2}\s*[月/]\s*\d{1,2}\s*日?(?:\s*\([^)]*\))?\s*[~〜～\-⇒→]+\s*"
+    r"(?:\d{1,2}\s*[月/]\s*)?\d{1,2}\s*日?(?:\s*\([^)]*\))?"
+)
+
+
+def _has_traversal(raw_value: str) -> bool:
+    """urljoin 前に raw および unquote 後のパストラバーサル記号を検出する。"""
+    return ".." in raw_value or ".." in urllib.parse.unquote(raw_value)
+
+
+def build_image_schedule_page_url(
+    base_url: str, raw_href: Optional[str], fallback: str = ""
+) -> str:
+    """
+    画像スケジュール掲載ページ URL（日本語パス含む）を安全に検証・再構築する。
+    """
+    if (
+        not base_url
+        or not raw_href
+        or not isinstance(raw_href, str)
+        or _CONTROL_CHARS_RE.search(base_url)
+        or _CONTROL_CHARS_RE.search(raw_href)
+    ):
+        return fallback
+
+    raw_trimmed = raw_href.strip()
+    if not raw_trimmed or _has_traversal(raw_trimmed):
+        return fallback
+
+    base_parsed = urllib.parse.urlparse(base_url.strip())
+    expected_host = (base_parsed.hostname or "").lower()
+    if (
+        base_parsed.scheme != "https"
+        or not expected_host
+        or expected_host not in ALLOWED_DOMAINS
+    ):
+        return fallback
+
+    joined = urllib.parse.urljoin(base_url.rstrip("/") + "/", raw_trimmed)
+    parsed = urllib.parse.urlparse(joined)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or host != expected_host:
+        return fallback
+
+    unquoted_path = urllib.parse.unquote(parsed.path or "")
+    if _CONTROL_CHARS_RE.search(unquoted_path):
+        return fallback
+
+    segments = [seg for seg in unquoted_path.split("/") if seg]
+    for seg in segments:
+        if len(seg) > 128 or ".." in seg or seg.startswith("."):
+            return fallback
+
+    try:
+        return build_safe_url(
+            f"https://{host}",
+            path_segments=segments or None,
+        )
+    except UnsafeUrlError:
+        return fallback
+
+
+def sanitize_schedule_image_url(raw_url: str, base_url: str = "") -> str:
+    """
+    公式スケジュール画像の HTTPS URL を検証・再構築する。
+    不正スキーム、許可外ドメイン、パストラバーサル、非画像拡張子は空文字を返す。
+    """
+    if (
+        not raw_url
+        or not isinstance(raw_url, str)
+        or _CONTROL_CHARS_RE.search(raw_url)
+    ):
+        return ""
+
+    raw_trimmed = raw_url.strip()
+    if not raw_trimmed or _has_traversal(raw_trimmed):
+        return ""
+
+    if raw_trimmed.startswith("//"):
+        resolved = f"https:{raw_trimmed}"
+    elif base_url:
+        if _CONTROL_CHARS_RE.search(base_url):
+            return ""
+        resolved = urllib.parse.urljoin(base_url.rstrip("/") + "/", raw_trimmed)
+    else:
+        resolved = raw_trimmed
+
+    parsed = urllib.parse.urlparse(resolved)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or not host or host not in ALLOWED_DOMAINS:
+        return ""
+
+    unquoted_path = urllib.parse.unquote(parsed.path or "")
+    if _CONTROL_CHARS_RE.search(unquoted_path):
+        return ""
+
+    segments = [seg for seg in unquoted_path.split("/") if seg]
+    if not segments:
+        return ""
+
+    for seg in segments:
+        if not seg or len(seg) > 160 or ".." in seg or seg.startswith("."):
+            return ""
+
+    if not segments[-1].lower().endswith(_ALLOWED_IMAGE_EXTS):
+        return ""
+
+    try:
+        return build_safe_url(f"https://{host}", path_segments=segments)
+    except UnsafeUrlError:
+        return ""
+
+
+def _parse_srcset_urls(srcset_value: str) -> List[str]:
+    """srcset 属性を解像度幅 (w) の降順で URL リストへ展開する。"""
+    if not srcset_value:
+        return []
+    entries: List[Tuple[int, int, str]] = []
+    for idx, chunk in enumerate(srcset_value.split(",")):
+        parts = chunk.strip().split()
+        if not parts:
+            continue
+        url = parts[0].strip()
+        width = 0
+        if len(parts) >= 2 and parts[1].lower().endswith("w"):
+            try:
+                width = int(parts[1][:-1])
+            except ValueError:
+                width = 0
+        entries.append((width, -idx, url))
+
+    entries.sort(reverse=True)
+    return [url for _, _, url in entries]
+
+
+def _extract_image_candidates_from_block(block_html: str) -> List[str]:
+    """
+    <figure> または <img> を含むブロックから、高解像度優先で画像 URL 候補を列挙する。
+    """
+    candidates: List[str] = []
+
+    for img_m in re.finditer(r"<img\b([^>]*)>", block_html, re.IGNORECASE):
+        img_attrs = img_m.group(1)
+        srcset_val = get_attr(img_attrs, "srcset")
+        if srcset_val:
+            candidates.extend(_parse_srcset_urls(srcset_val))
+
+    for a_m in re.finditer(r"<a\b([^>]*)>", block_html, re.IGNORECASE):
+        a_attrs = a_m.group(1)
+        for attr_name in ("data-href", "href"):
+            val = get_attr(a_attrs, attr_name)
+            if val and not val.lower().startswith("javascript:") and not val.startswith("#"):
+                candidates.append(val)
+
+    for img_m in re.finditer(r"<img\b([^>]*)>", block_html, re.IGNORECASE):
+        img_attrs = img_m.group(1)
+        for attr_name in ("data-src", "src"):
+            val = get_attr(img_attrs, attr_name)
+            if val:
+                candidates.append(val)
+
+    deduped: List[str] = []
+    seen = set()
+    for cand in candidates:
+        if cand and cand not in seen:
+            seen.add(cand)
+            deduped.append(cand)
+    return deduped
+
+
+def _extract_main_content_html(html: str, content_container_id: str) -> str:
+    """ヘッダーバナーやサイドバーを除外したメインコンテンツ領域の HTML を切り出す。"""
+    if content_container_id:
+        matches = extract_balanced_elements(
+            html,
+            "div",
+            re.compile(
+                rf'<div\b([^>]*\bid=["\']{re.escape(content_container_id)}["\'][^>]*)>',
+                re.IGNORECASE,
+            ),
+        )
+        if matches:
+            return matches[0][1]
+
+    for tag_name in ("main", "article"):
+        matches = extract_balanced_elements(
+            html,
+            tag_name,
+            re.compile(rf"<{tag_name}\b([^>]*)>", re.IGNORECASE),
+        )
+        if matches:
+            return matches[0][1]
+
+    cleaned = re.sub(
+        r"<(header|aside|footer)\b[^>]*>.*?</\1>",
+        "",
+        html,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    for noise_id in ("gj-sidebar", "emotion-header"):
+        div_blocks = extract_balanced_elements(
+            cleaned,
+            "div",
+            re.compile(
+                rf'<div\b([^>]*\bid=["\']{noise_id}["\'][^>]*)>',
+                re.IGNORECASE,
+            ),
+        )
+        for _, inner in div_blocks:
+            if inner:
+                cleaned = cleaned.replace(inner, "")
+    return cleaned
+
+
+def _extract_period_text(content_html: str) -> Optional[str]:
+    """適用期間を表す短い日付範囲テキストを任意抽出する（過去アーカイブ誘導文は除外）。"""
+    text_candidates: List[str] = []
+
+    for cap_m in re.finditer(
+        r"<figcaption\b[^>]*>(.*?)</figcaption>",
+        content_html,
+        re.IGNORECASE | re.DOTALL,
+    ):
+        text_candidates.append(clean_text(cap_m.group(1)))
+
+    for tag_m in re.finditer(r"<(?:a|img)\b([^>]*)>", content_html, re.IGNORECASE):
+        attrs = tag_m.group(1)
+        for attr_name in ("data-title", "alt"):
+            val = clean_text(get_attr(attrs, attr_name))
+            if val:
+                text_candidates.append(val)
+
+    for tag_m in re.finditer(
+        r"<(?:h[1-6]|p)\b[^>]*>(.*?)</(?:h[1-6]|p)>",
+        content_html,
+        re.IGNORECASE | re.DOTALL,
+    ):
+        text_candidates.append(clean_text(tag_m.group(1)))
+
+    for raw_text in text_candidates:
+        if not raw_text:
+            continue
+        norm = unicodedata.normalize("NFKC", raw_text)
+        if len(norm) > 80 or _ARCHIVE_LINK_RE.search(norm):
+            continue
+        if _DATE_RANGE_RE.search(norm):
+            return norm
+
+    return None
+
+
+def parse_image_schedule_html(
+    html: str,
+    base_url: str,
+    content_container_id: str = "content_area",
+) -> Tuple[List[str], Optional[str]]:
+    """
+    画像ベースの上映スケジュールページ HTML から安全な画像 URL 一覧と期間テキストを抽出する。
+    """
+    if not html or not html.strip():
+        return [], None
+
+    content_html = _extract_main_content_html(html, content_container_id)
+    figures = extract_balanced_elements(
+        content_html,
+        "figure",
+        re.compile(r"<figure\b([^>]*)>", re.IGNORECASE),
+    )
+
+    blocks: List[str] = [fig_inner for _, fig_inner in figures]
+    if not blocks:
+        for img_m in re.finditer(r"<img\b([^>]*)>", content_html, re.IGNORECASE):
+            if get_attr(img_m.group(1), "id") == "emotion-header-img":
+                continue
+            blocks.append(img_m.group(0))
+
+    images: List[str] = []
+    seen = set()
+    for block_html in blocks:
+        for raw_cand in _extract_image_candidates_from_block(block_html):
+            safe_url = sanitize_schedule_image_url(raw_cand, base_url=base_url)
+            if safe_url and safe_url not in seen:
+                seen.add(safe_url)
+                images.append(safe_url)
+                break
+
+    period_text = _extract_period_text(content_html)
+    return images, period_text
+
+
+class ImageScheduleProvider(BaseCinemaProvider):
+    """公式サイト上の画像タイムテーブルをそのまま提供する劇場向け Adapter。"""
+
+    CHAIN_ID: str = "other"
+    ADAPTER_ID: str = "image_schedule"
+
+    def fetch_movies(self, theater_id: str, target_date: date) -> List[MovieSchedule]:
+        safe_theater = sanitize_identifier(theater_id)
+        info = self.get_theater_info(safe_theater)
+        base_url = str(info.get("base_url") or "").strip()
+        if not base_url:
+            raise ValueError(f"Missing base_url for theater '{safe_theater}'")
+        # 構造化時刻表を持たないため、横断検索時に通信を行わず空リストを返す
+        return []
+
+    def get_schedule_response(
+        self, theater_id: str, target_date: date
+    ) -> TheaterScheduleResponse:
+        safe_theater = sanitize_identifier(theater_id)
+        info = self.get_theater_info(safe_theater)
+        base_url = str(info.get("base_url") or "").strip()
+        if not base_url:
+            raise ValueError(f"Missing base_url for theater '{safe_theater}'")
+
+        schedule_path = str(
+            info.get("schedule_path") or info.get("official_url") or "/"
+        ).strip()
+        container_id = str(info.get("content_container_id") or "content_area").strip()
+
+        schedule_url = build_image_schedule_page_url(base_url, schedule_path)
+        if not schedule_url:
+            raise UnsafeUrlError(
+                f"Unsafe schedule URL for theater '{safe_theater}'"
+            )
+
+        html = self._fetch_html(
+            schedule_url, encoding="utf-8", context=safe_theater
+        )
+        images, period_text = parse_image_schedule_html(
+            html,
+            base_url=base_url,
+            content_container_id=container_id,
+        )
+
+        return TheaterScheduleResponse(
+            chain_id=self.CHAIN_ID,
+            theater_id=safe_theater,
+            theater_name=self.get_theater_name(safe_theater),
+            target_date=target_date.isoformat(),
+            movies=[],
+            schedule_images=images,
+            schedule_period_text=period_text,
+            schedule_source_url=schedule_url,
+        )

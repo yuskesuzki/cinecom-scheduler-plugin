@@ -473,12 +473,32 @@ ShellRoot {
 
         files_to_check = [
             os.path.join(self.plugin_dir, "BarWidget.qml"),
+            os.path.join(self.components_dir, "ImageScheduleView.qml"),
             os.path.join(self.components_dir, "MovieScheduleView.qml"),
             os.path.join(self.components_dir, "ScreenModal.qml"),
             os.path.join(self.components_dir, "SearchModal.qml"),
             os.path.join(self.components_dir, "SearchResultView.qml"),
             os.path.join(self.components_dir, "SettingsModal.qml"),
         ]
+
+        # ImageScheduleView.qml の各動的 Text にも Text.PlainText が設定されていること
+        with open(os.path.join(self.components_dir, "ImageScheduleView.qml"), encoding="utf-8") as f:
+            image_view_content = f.read()
+        self.assertRegex(
+            image_view_content,
+            r'Text\s*\{[^}]*textFormat:\s*Text\.PlainText[^}]*rootImageView\.schedulePeriodText',
+            "ImageScheduleView period label must enforce Text.PlainText"
+        )
+        self.assertRegex(
+            image_view_content,
+            r'Text\s*\{[^}]*textFormat:\s*Text\.PlainText[^}]*rootImageView\.errorMessage',
+            "ImageScheduleView error/fallback label must enforce Text.PlainText"
+        )
+        self.assertRegex(
+            image_view_content,
+            r'Text\s*\{[^}]*textFormat:\s*Text\.PlainText[^}]*rootImageView\.getMovieDisplayTitle',
+            "ImageScheduleView movie link label must enforce Text.PlainText"
+        )
 
         # 特に MovieScheduleView.qml の movie-filter ラベル
         with open(os.path.join(self.components_dir, "MovieScheduleView.qml"), encoding="utf-8") as f:
@@ -888,6 +908,135 @@ ShellRoot {
         qml_domains = json.loads(raw_json)
         self.assertEqual(set(qml_domains), ALLOWED_DOMAINS)
         self.assertEqual(len(qml_domains), len(ALLOWED_DOMAINS))
+
+    def test_image_schedule_view_zoom_and_url_validation(self):
+        """ImageScheduleView.qml のドメイン検証・ズーム操作・複数画像切替・設備/外部URLシグナルを検証"""
+        qml = """import QtQuick
+import Quickshell
+import "./components"
+
+ShellRoot {
+  FloatingWindow {
+    id: testWindow
+    implicitWidth: 440
+    implicitHeight: 620
+    visible: true
+    property string lastOpenedUrl: ""
+    property string lastScreenName: ""
+
+    ImageScheduleView {
+      id: view
+      width: 416
+      visible: true
+      bar: ({ foreground: "#ffffff", background: "#111111" })
+      scheduleImages: [
+        "https://image.jimcdn.com/app/cms/image/transf/none/path/s78/image/test1/version/1/image.jpg",
+        "https://evil.example.com/malicious.jpg",
+        "https://www.daikokuza.com/schedule/page2.png"
+      ]
+      schedulePeriodText: "11/28(土)〜12/4(金)"
+      scheduleSourceUrl: "https://www.daikokuza.com/%E4%B8%8A%E6%98%A0%E4%BA%88%E5%AE%9A-%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB"
+      theaterObj: ({
+        id: "urakawa_daikokuza",
+        name: "浦河大黒座",
+        adapter: "image_schedule",
+        facility: {
+          screens: [{ name: "スクリーン1", features: [], total_seats: 48, seats: { "一般座席": 48 } }]
+        }
+      })
+      openExternalUrl: function(url) { testWindow.lastOpenedUrl = url; }
+      onScreenDetailsRequested: function(screenName, facilityData) {
+        testWindow.lastScreenName = screenName;
+      }
+    }
+
+    Timer {
+      id: verifyTimer
+      interval: 120
+      running: true
+      repeat: false
+      onTriggered: {
+        // 1. 許可ドメインの1枚目画像・公式ソースURLが受理されること
+        if (view.safeCurrentImageUrl !== view.scheduleImages[0]) {
+          console.log("[TEST_FAIL] Expected safeCurrentImageUrl to match image 0, got: " + view.safeCurrentImageUrl);
+          Qt.quit();
+          return;
+        }
+        if (view.safeScheduleSourceUrl !== view.scheduleSourceUrl) {
+          console.log("[TEST_FAIL] Expected safeScheduleSourceUrl mismatch");
+          Qt.quit();
+          return;
+        }
+
+        // 2. ズームイン・ズームアウト・リセット
+        if (view.zoomFactor !== 1.0) {
+          console.log("[TEST_FAIL] Initial zoomFactor should be 1.0");
+          Qt.quit();
+          return;
+        }
+        view.zoomIn();
+        if (Math.abs(view.zoomFactor - 1.5) > 0.01) {
+          console.log("[TEST_FAIL] Expected zoomFactor 1.5, got: " + view.zoomFactor);
+          Qt.quit();
+          return;
+        }
+        view.zoomIn();
+        view.zoomOut();
+        if (Math.abs(view.zoomFactor - 1.5) > 0.01) {
+          console.log("[TEST_FAIL] Expected zoomFactor 1.5 after out, got: " + view.zoomFactor);
+          Qt.quit();
+          return;
+        }
+        view.resetZoom();
+        if (view.zoomFactor !== 1.0) {
+          console.log("[TEST_FAIL] Expected resetZoom to restore 1.0");
+          Qt.quit();
+          return;
+        }
+
+        // 3. 許可外ドメイン画像は safeCurrentImageUrl で拒否されること
+        view.currentImageIndex = 1;
+        if (view.safeCurrentImageUrl !== "") {
+          console.log("[TEST_FAIL] Evil domain image should be blocked, got: " + view.safeCurrentImageUrl);
+          Qt.quit();
+          return;
+        }
+
+        // 4. 3枚目 (www.daikokuza.com) は許可されること + 外部URL・設備シグナル発火確認
+        view.currentImageIndex = 2;
+        if (view.safeCurrentImageUrl !== view.scheduleImages[2]) {
+          console.log("[TEST_FAIL] Valid daikokuza image should be accepted");
+          Qt.quit();
+          return;
+        }
+        view.openExternalUrl(view.safeCurrentImageUrl);
+        if (testWindow.lastOpenedUrl !== view.scheduleImages[2]) {
+          console.log("[TEST_FAIL] openExternalUrl callback failed");
+          Qt.quit();
+          return;
+        }
+        view.screenDetailsRequested("スクリーン1", view.theaterObj.facility.screens[0]);
+        if (testWindow.lastScreenName !== "スクリーン1") {
+          console.log("[TEST_FAIL] screenDetailsRequested signal failed");
+          Qt.quit();
+          return;
+        }
+
+        console.log("[TEST_IMAGE_SCHEDULE_VIEW_SUCCESS]");
+        Qt.quit();
+      }
+    }
+  }
+}
+"""
+        output = self.run_qml_test(
+            qml,
+            timeout_sec=5.0,
+            env_overrides={"QT_QPA_PLATFORM": "offscreen"},
+        )
+        self.assertIn("[TEST_IMAGE_SCHEDULE_VIEW_SUCCESS]", output)
+        self.assertNotIn("Failed to load configuration", output)
+        self.assertNotIn("Binding loop detected", output)
 
 
 if __name__ == "__main__":

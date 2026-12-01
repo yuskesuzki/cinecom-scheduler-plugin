@@ -4,7 +4,7 @@ A native Omarchy / Quickshell bar widget and lightweight Python scraper for Cine
 
 Plugin ID: `com.yusuke.cinecom-scheduler`.
 
-イオンシネマ（全国99劇場）、TOHOシネマズ（全国74劇場）、ユナイテッド・シネマ（全国40劇場）、シネマサンシャイン（全国16劇場）、T・ジョイ（全国20劇場）、109シネマズ（全国19劇場）、MOVIX・ピカデリー（全国23劇場）、コロナワールド（全国11劇場）、テアトルシネマグループ（6劇場）、USシネマ・千葉劇場（6劇場）、フォーラムシネマネットワーク（7劇場）、キノシネマ（6劇場）、共同経営・その他（大阪SCシネマ・なんばパークスシネマ・札幌シネマフロンティア・ミッドランドスクエア シネマ/2・OSシネマズ2館・シアターキノ・シネマ太陽帯広/函館・シネマアイリス・シネマトーラス・新千歳空港シアターの13劇場、計340劇場）の上映スケジュール、空席状況、スクリーン設備情報（IMAX / Dolby Atmos / 4DX / ScreenX / ADMIX / odessa 等）、座席予約購入リンクを表示する Omarchy デスクトップ向けバーウィジェットおよび Python CLI ツールです。外部依存ライブラリなし（Python 標準ライブラリのみ）で高速・軽量に動作します。
+イオンシネマ（全国99劇場）、TOHOシネマズ（全国74劇場）、ユナイテッド・シネマ（全国40劇場）、シネマサンシャイン（全国16劇場）、T・ジョイ（全国20劇場）、109シネマズ（全国19劇場）、MOVIX・ピカデリー（全国23劇場）、コロナワールド（全国11劇場）、テアトルシネマグループ（6劇場）、USシネマ・千葉劇場（6劇場）、フォーラムシネマネットワーク（7劇場）、キノシネマ（6劇場）、共同経営・その他（大阪SCシネマ・なんばパークスシネマ・札幌シネマフロンティア・ミッドランドスクエア シネマ/2・OSシネマズ2館・シアターキノ・シネマ太陽帯広/函館・シネマアイリス・シネマトーラス・新千歳空港シアター・浦河大黒座の14劇場、計341劇場）の上映スケジュール、空席状況、スクリーン設備情報（IMAX / Dolby Atmos / 4DX / ScreenX / ADMIX / odessa 等）、座席予約購入リンクを表示する Omarchy デスクトップ向けバーウィジェットおよび Python CLI ツールです。外部依存ライブラリなし（Python 標準ライブラリのみ）で高速・軽量に動作します。
 
 ## Preview
 
@@ -18,7 +18,7 @@ Plugin ID: `com.yusuke.cinecom-scheduler`.
 ## Usage
 
 - **バーウィジェット**: クリックで上映スケジュールパネルを開きます。外側をクリックするか再度クリックで閉じます。
-- **系列・劇場の切り替え**: パネル上部の劇場名または「⚙」アイコンをクリックして設定モーダルを開き、13系列（イオン / TOHO / ユナイテッド / サンシャイン / T・ジョイ / 109シネマズ / MOVIX・ピカデリー / コロナワールド / テアトルシネマグループ / USシネマ・千葉劇場 / フォーラムシネマネットワーク / キノシネマ / 共同経営・その他）および全国340劇場をインクリメンタル検索で切り替え可能です。
+- **系列・劇場の切り替え**: パネル上部の劇場名または「⚙」アイコンをクリックして設定モーダルを開き、13系列（イオン / TOHO / ユナイテッド / サンシャイン / T・ジョイ / 109シネマズ / MOVIX・ピカデリー / コロナワールド / テアトルシネマグループ / USシネマ・千葉劇場 / フォーラムシネマネットワーク / キノシネマ / 共同経営・その他）および全国341劇場をインクリメンタル検索で切り替え可能です。
 - **直近上映 / 終日表示**: 今日の上映について、直近指定時間（1h, 2h, 3h, 5h）以内の絞り込み表示と、1日の全上映を時系列で確認できる終日表示をワンクリックで切り替えられます。
 - **明日の上映確認**: 「明日」タブを選択することで、翌日の全上映回を即座に確認できます。
 - **作品絞り込み**: 閲覧中の劇場で上映されている作品名ドロップダウンから特定の作品のみを抽出できます。
@@ -89,12 +89,12 @@ omarchy plugin validate .
   - 🎥 **USシネマ・千葉劇場**（6劇場）: 空席アイコン判定（○ / △ / ✕ / 販売対象外）、IMAX・4DX・ADMIX (Dolby Atmos)設備、cinema-ticket予約リンク
   - 🎞️ **フォーラムシネマネットワーク**（7劇場）: 盛岡・山形・ソラリス・東根・仙台・福島・那須塩原のスケジュール、スマートシアター予約リンク
   - 🎬 **キノシネマ**（6劇場）: みなとみらい・立川・新宿・心斎橋・神戸国際・天神のスケジュール、eigaland予約リンク
-  - 🏛️ **共同経営・その他**（13劇場: 大阪SCシネマ・なんばパークスシネマ・札幌シネマフロンティア・ミッドランドスクエア シネマ / 2・OSシネマズミント神戸 / 神戸ハーバーランド・シアターキノ・シネマ太陽帯広 / 函館・シネマアイリス・シネマトーラス・新千歳空港シアター）: 共同経営・独立系劇場のスケジュール、設備情報、購入リンク
+  - 🏛️ **共同経営・その他**（14劇場: 大阪SCシネマ・なんばパークスシネマ・札幌シネマフロンティア・ミッドランドスクエア シネマ / 2・OSシネマズミント神戸 / 神戸ハーバーランド・シアターキノ・シネマ太陽帯広 / 函館・シネマアイリス・シネマトーラス・新千歳空港シアター・浦河大黒座）: 共同経営・独立系劇場のスケジュール、設備情報、購入リンク（画像タイムテーブル対応含む）
 - **地域×作品名のシネコン横断上映検索**:
   - 都道府県（例: `東京都`）やエリアと作品名を指定して、複数系列の劇場上映回をタイムライン形式（上映開始時刻順）で一括比較。
   - 劇場名での絞り込み（`--theater`）や、指定時刻・現在時刻以降の絞り込み（`--after now`）にも対応。
 - **コンポーネント化されたモダンな QML UI**:
-  - バーウィジェット本体と各ビュー（`MovieScheduleView`, `SearchModal`, `SearchResultView`, `ScreenModal`, `SettingsModal`）が独立して整理され、軽量かつ高速に動作。
+  - バーウィジェット本体と各ビュー（`MovieScheduleView`, `ImageScheduleView`, `SearchModal`, `SearchResultView`, `ScreenModal`, `SettingsModal`）が独立して整理され、軽量かつ高速に動作。
   - シネコン系列・劇場切り替え、インクリメンタル検索、上映日付ナビゲーション完備。
 - **スクリーン設備詳細モーダル**:
   - IMAX、Dolby Cinema、4DX、ScreenX などの設備バッジ、座席内訳（一般席/プレミアム席/車椅子席）、公式座席表リンクをモーダル表示。
@@ -116,6 +116,7 @@ cinecom-scheduler-plugin/
 ├── manifest.json              # Omarchy プラグイン定義
 ├── components/                # 分割された QML コンポーネント・共通JS群
 │   ├── CinemaUtils.js         # 共通定数・純粋JSユーティリティ (.pragma library)
+│   ├── ImageScheduleView.qml  # 公式画像タイムテーブル表示・拡大ビュー
 │   ├── MovieScheduleView.qml  # 単一劇場スケジュール表示ビュー
 │   ├── ScreenModal.qml        # スクリーン設備・座席詳細モーダル
 │   ├── SearchModal.qml        # 作品×地域横断検索モーダル
@@ -123,7 +124,7 @@ cinecom-scheduler-plugin/
 │   └── SettingsModal.qml      # 系列・劇場・時間範囲設定モーダル
 ├── data/
 │   ├── chains.json            # 系列定義 (aeon..kinocinema, other 全13系列)
-│   ├── theaters.json          # 全シネコン統合劇場マスタ (計340館)
+│   ├── theaters.json          # 全シネコン統合劇場マスタ (計341館)
 │   └── theaters/              # 系列別劇場マスタ (全13系列)
 ├── scraper/                   # バックエンド Python パッケージ
 │   ├── __init__.py
@@ -154,11 +155,12 @@ cinecom-scheduler-plugin/
 │           ├── cinemairis.py  # 函館シネマアイリス Provider
 │           ├── cinemataurus.py # 苫小牧シネマトーラス Provider
 │           ├── cineticket.py  # cineticket Provider (シネマ太陽帯広・函館)
+│           ├── image_schedule.py # 画像スケジュール提供館 Provider (浦河大黒座)
 │           ├── oscinemas.py   # OSシネマズ Provider
 │           ├── smart_theater.py # SmartTheater 形式 Provider (新千歳空港シアター)
 │           ├── smt_legacy.py  # 旧SMTテーブル型 Provider (大阪SC・なんば・ミッドランド)
 │           └── theaterkino.py # 札幌シアターキノ Provider
-├── tests/                     # ユニットテスト (全103テスト完備)
+├── tests/                     # ユニットテスト (Python & Quickshell UI)
 │   ├── test_other_scraper.py  # OtherCinemaProvider・アダプターテスト
 │   ├── test_phase2_scrapers.py # コロナワールド・TTCGテスト
 │   ├── test_phase3_scrapers.py # USシネマ・フォーラム・キノシネマテスト
@@ -308,6 +310,9 @@ python3 -m scraper.cli --chain other --theater cinema_taurus --date 2026-12-01
 
 # 新千歳空港シアター
 python3 -m scraper.cli --chain other --theater new_chitose_airport --date 2026-12-02
+
+# 浦河大黒座 (画像スケジュール)
+python3 -m scraper.cli --chain other --theater urakawa_daikokuza --date 2026-12-01
 ```
 
 ---

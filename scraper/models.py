@@ -59,6 +59,9 @@ class TheaterScheduleResponse:
     theater_name: str
     target_date: str         # "YYYY-MM-DD" 形式
     movies: List[MovieSchedule] = field(default_factory=list)
+    schedule_images: List[str] = field(default_factory=list)
+    schedule_period_text: Optional[str] = None
+    schedule_source_url: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
