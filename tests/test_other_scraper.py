@@ -11,6 +11,7 @@ from scraper.providers.base import BaseCinemaProvider
 from scraper.providers.other import (
     ADAPTER_REGISTRY,
     CinemaFrontierProvider,
+    CineticketProvider,
     OsCinemasProvider,
     OtherCinemaProvider,
     SmtLegacyProvider,
@@ -18,10 +19,13 @@ from scraper.providers.other import (
     clean_cinema_frontier_title,
     expand_theaterkino_dates,
     map_cinema_frontier_seat_status,
+    map_cineticket_seat_status,
     map_oscinemas_seat_status,
     map_smt_legacy_seat_status,
     normalize_cinema_frontier_screen_name,
+    normalize_cineticket_screen_name,
     parse_cinema_frontier_schedule_html,
+    parse_cineticket_schedule_html,
     parse_oscinemas_schedule_html,
     parse_smt_legacy_schedule_html,
     parse_theaterkino_period,
@@ -45,10 +49,12 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIn("cinema_frontier", ADAPTER_REGISTRY)
         self.assertIn("oscinemas", ADAPTER_REGISTRY)
         self.assertIn("theaterkino", ADAPTER_REGISTRY)
+        self.assertIn("cineticket", ADAPTER_REGISTRY)
         self.assertIs(ADAPTER_REGISTRY["smt_legacy"], SmtLegacyProvider)
         self.assertIs(ADAPTER_REGISTRY["cinema_frontier"], CinemaFrontierProvider)
         self.assertIs(ADAPTER_REGISTRY["oscinemas"], OsCinemasProvider)
         self.assertIs(ADAPTER_REGISTRY["theaterkino"], TheaterKinoProvider)
+        self.assertIs(ADAPTER_REGISTRY["cineticket"], CineticketProvider)
         for cls in ADAPTER_REGISTRY.values():
             self.assertTrue(issubclass(cls, BaseCinemaProvider))
 
@@ -81,6 +87,11 @@ class TestOtherCinemaProvider(unittest.TestCase):
         kino_info, kino_provider = provider._resolve_provider("theaterkino")
         self.assertEqual(kino_info["adapter"], "theaterkino")
         self.assertIsInstance(kino_provider, TheaterKinoProvider)
+
+        for ct_tid in ("cinema_taiyo_obihiro", "cinema_taiyo_hakodate"):
+            ct_info, ct_provider = provider._resolve_provider(ct_tid)
+            self.assertEqual(ct_info["adapter"], "cineticket")
+            self.assertIsInstance(ct_provider, CineticketProvider)
 
     def test_unsupported_adapter_raises_value_error(self):
         provider = OtherCinemaProvider()
@@ -182,11 +193,15 @@ class TestOtherCinemaProvider(unittest.TestCase):
         from scraper.providers.other.theaterkino import (
             parse_theaterkino_schedule_html as direct_kino_parse,
         )
+        from scraper.providers.other.cineticket import (
+            parse_cineticket_schedule_html as direct_ct_parse,
+        )
 
         self.assertIs(other_pkg.parse_cinema_frontier_schedule_html, direct_cf_parse)
         self.assertIs(other_pkg.parse_oscinemas_schedule_html, direct_os_parse)
         self.assertIs(other_pkg.parse_smt_legacy_schedule_html, direct_smt_parse)
         self.assertIs(other_pkg.parse_theaterkino_schedule_html, direct_kino_parse)
+        self.assertIs(other_pkg.parse_cineticket_schedule_html, direct_ct_parse)
         for name in other_pkg.__all__:
             self.assertTrue(hasattr(other_pkg, name), f"Missing export: {name}")
         for removed in (
@@ -254,6 +269,14 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertEqual(
             other.build_movie_info_url("theaterkino", "https://evil.example.com/bad"),
             "https://theaterkino.net/tt.html",
+        )
+        self.assertEqual(
+            other.build_movie_info_url("cinema_taiyo_obihiro", None),
+            "https://cinema-taiyo.com/obihiro/",
+        )
+        self.assertEqual(
+            other.build_movie_info_url("cinema_taiyo_hakodate", "https://evil.example.com/bad"),
+            "https://cinema-taiyo.com/hakodate/",
         )
 
     def test_parse_smt_legacy_schedule_html(self):
@@ -898,6 +921,226 @@ class TestOtherCinemaProvider(unittest.TestCase):
         try:
             with patch("urllib.request.urlopen", side_effect=[http_404, make_resp(tt_b)]):
                 self.assertEqual(provider.fetch_movies("theaterkino", date(2026, 12, 31)), [])
+        finally:
+            http_404.close()
+
+    def test_cineticket_status_and_screen_normalization(self):
+        self.assertEqual(normalize_cineticket_screen_name("シアター１"), "シアター1")
+        self.assertEqual(normalize_cineticket_screen_name("シネマ３"), "シネマ3")
+        self.assertEqual(normalize_cineticket_screen_name("  "), "スクリーン未定")
+
+        self.assertEqual(map_cineticket_seat_status(None), (SeatStatus.UNKNOWN, False))
+        self.assertEqual(
+            map_cineticket_seat_status({"in_time": "", "is_not_sell": "1"}),
+            (SeatStatus.UNSOLD, False),
+        )
+        self.assertEqual(
+            map_cineticket_seat_status({"in_time": "1", "is_empty": "1"}),
+            (SeatStatus.FULL, False),
+        )
+        self.assertEqual(
+            map_cineticket_seat_status({"in_time": "1", "is_few": "1", "is_window": ""}),
+            (SeatStatus.FEW, True),
+        )
+        self.assertEqual(
+            map_cineticket_seat_status({"in_time": "1", "is_window": "1"}),
+            (SeatStatus.AVAILABLE, False),
+        )
+        self.assertEqual(
+            map_cineticket_seat_status({"in_time": "1", "is_member_only": 1}),
+            (SeatStatus.AVAILABLE, True),
+        )
+        self.assertEqual(
+            map_cineticket_seat_status({"in_time": "1", "is_not_sell": "1"}),
+            (SeatStatus.UNSOLD, False),
+        )
+
+    def test_parse_cineticket_schedule_html(self):
+        provider = OtherCinemaProvider()
+        sample_html = """
+        <div class="hidden" id="dateJouei20261201">
+          <div class="panel panel-default movie-panel">
+            <div class="panel-heading">
+              <div class="title-jp">テスト作品B</div>
+              <div class="title-eng">Test Movie B</div>
+              <div class="title-biko">IMAX特別上映</div>
+            </div>
+            <div class="panel-collapse collapse in">
+              <div class="row movie-schedule-list">
+                <div class="col-md-2">
+                  <div class="movie-schedule" data-screen="10" data-date="20261201" data-title-full="209-0" data-start="1740">
+                    <div class="row movie-schedule-content">
+                      <span class="movie-schedule-begin">17:40</span>
+                      <span class="movie-schedule-end">～19:50</span>
+                      <span class="screen-name">シアター１</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-2">
+                  <div class="movie-schedule" data-screen="20" data-date="20261201" data-title-full="209-0" data-start="1125">
+                    <div class="row movie-schedule-content">
+                      <span class="movie-schedule-begin">11:25</span>
+                      <span class="movie-schedule-end">～13:35</span>
+                      <span class="screen-name">シアター２</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel panel-default movie-panel">
+            <div class="panel-heading">
+              <div class="title-jp">テスト作品A</div>
+              <div class="title-eng">&nbsp;</div>
+              <div class="title-biko"></div>
+            </div>
+            <div class="panel-collapse collapse in">
+              <div class="row movie-schedule-list">
+                <div class="col-md-2">
+                  <div class="movie-schedule" data-screen="30" data-date="20261201" data-title-full="201-0" data-start="0840">
+                    <div class="row movie-schedule-content">
+                      <span class="movie-schedule-begin">08:40</span>
+                      <span class="movie-schedule-end">～10:40</span>
+                      <span class="screen-name">シアター３</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        """
+        avail = [
+            {
+                "screen_code": 10,
+                "date_jouei": "20261201",
+                "title_full": "209-0",
+                "time_begin": "1740",
+                "in_time": "1",
+                "is_empty": "",
+                "is_few": "",
+                "is_not_sell": "",
+                "is_window": "",
+                "is_member_only": 0,
+            },
+            {
+                "screen_code": 20,
+                "date_jouei": "20261201",
+                "title_full": "209-0",
+                "time_begin": "1125",
+                "in_time": "1",
+                "is_empty": "",
+                "is_few": "1",
+                "is_not_sell": "",
+                "is_window": "1",
+                "is_member_only": 0,
+            },
+            {
+                "screen_code": 30,
+                "date_jouei": "20261201",
+                "title_full": "201-0",
+                "time_begin": "0840",
+                "in_time": "",
+                "is_empty": "",
+                "is_few": "",
+                "is_not_sell": "1",
+                "is_window": "",
+                "is_member_only": "",
+            },
+        ]
+
+        movies = parse_cineticket_schedule_html(
+            html=sample_html,
+            target_date=date(2026, 12, 1),
+            theater_id="cinema_taiyo_obihiro",
+            availability_items=avail,
+            booking_url_builder=provider.build_booking_url,
+            info_url="https://cinema-taiyo.com/obihiro/",
+        )
+        self.assertEqual([m.movie_title for m in movies], ["テスト作品A", "テスト作品B"])
+
+        m_a, m_b = movies
+        self.assertIsNone(m_a.movie_title_en)
+        self.assertEqual(m_a.movie_id, "201-0")
+        self.assertEqual(m_a.screenings[0].screen_name, "シアター3")
+        self.assertEqual(m_a.screenings[0].seat_status, SeatStatus.UNSOLD)
+        self.assertEqual(m_a.screenings[0].booking_url, "")
+
+        self.assertEqual(m_b.movie_title_en, "Test Movie B")
+        self.assertEqual(m_b.info_url, "https://cinema-taiyo.com/obihiro/")
+        self.assertEqual([(s.start_time, s.screen_name) for s in m_b.screenings], [("11:25", "シアター2"), ("17:40", "シアター1")])
+        s_win, s_avail = m_b.screenings
+        self.assertEqual(s_win.seat_status, SeatStatus.FEW)
+        self.assertEqual(s_win.booking_url, "")
+        self.assertEqual(s_avail.seat_status, SeatStatus.AVAILABLE)
+        self.assertEqual(
+            s_avail.booking_url,
+            "https://taiyo.cineticket.jp/oh/theater/obihiro/screen/10/select_seat_pre?date=20261201&title=209-0&start=1740&early=0",
+        )
+        self.assertIn("IMAX", s_avail.tags)
+
+    def test_cineticket_fetch_movies_and_errors(self):
+        provider = OtherCinemaProvider()
+        hako_html = """
+        <div id="dateJouei20261201">
+          <div class="panel movie-panel">
+            <div class="title-jp">函館テスト</div>
+            <div class="title-eng"></div>
+            <div class="title-biko"></div>
+            <div class="movie-schedule" data-screen="20" data-date="20261201" data-title-full="179-0" data-start="1810">
+              <span class="movie-schedule-begin">18:10</span>
+              <span class="movie-schedule-end">～20:15</span>
+              <span class="screen-name">シネマ２</span>
+            </div>
+          </div>
+        </div>
+        """
+        avail_json = '{"has_error": 0, "contents": [{"screen_code": 20, "date_jouei": "20261201", "title_full": "179-0", "time_begin": "1810", "in_time": "1", "is_empty": "", "is_few": "", "is_not_sell": "", "is_window": ""}]}'
+
+        def make_resp(text):
+            r = unittest.mock.MagicMock()
+            r.read.return_value = text.encode("utf-8")
+            r.__enter__.return_value = r
+            r.__exit__.return_value = False
+            return r
+
+        with patch("urllib.request.urlopen", side_effect=[make_resp(hako_html), make_resp(avail_json)]) as mock_open:
+            movies = provider.fetch_movies("cinema_taiyo_hakodate", date(2026, 12, 1))
+            self.assertEqual(mock_open.call_count, 2)
+            self.assertEqual(
+                [c[0][0].full_url for c in mock_open.call_args_list],
+                [
+                    "https://taiyo.cineticket.jp/hd/theater/hakodate/schedule",
+                    "https://taiyo.cineticket.jp/hd/theater/hakodate/schedule_check_available?selected_date=20261201",
+                ],
+            )
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].screenings[0].screen_name, "シネマ2")
+            self.assertEqual(movies[0].screenings[0].seat_status, SeatStatus.AVAILABLE)
+            self.assertEqual(
+                movies[0].screenings[0].booking_url,
+                "https://taiyo.cineticket.jp/hd/theater/hakodate/screen/20/select_seat_pre?date=20261201&title=179-0&start=1810&early=0",
+            )
+
+        # 対象日ブロックが無い場合は API を呼ばずに空リスト
+        with patch("urllib.request.urlopen", side_effect=[make_resp(hako_html)]) as mock_open:
+            self.assertEqual(provider.fetch_movies("cinema_taiyo_hakodate", date(2026, 12, 20)), [])
+            self.assertEqual(mock_open.call_count, 1)
+
+        # 空席 API 失敗時は UNKNOWN フォールバックで上映時間は取得できること
+        with patch("urllib.request.urlopen", side_effect=[make_resp(hako_html), make_resp("not-json")]):
+            fallback_movies = provider.fetch_movies("cinema_taiyo_hakodate", date(2026, 12, 1))
+            self.assertEqual(len(fallback_movies), 1)
+            self.assertEqual(fallback_movies[0].screenings[0].seat_status, SeatStatus.UNKNOWN)
+            self.assertEqual(fallback_movies[0].screenings[0].booking_url, "")
+
+        # 404時は空リスト
+        http_404 = urllib.error.HTTPError(
+            "https://taiyo.cineticket.jp/oh/theater/obihiro/schedule", 404, "Not Found", {}, io.BytesIO(b"")
+        )
+        try:
+            with patch("urllib.request.urlopen", side_effect=http_404):
+                self.assertEqual(provider.fetch_movies("cinema_taiyo_obihiro", date(2026, 12, 1)), [])
         finally:
             http_404.close()
 

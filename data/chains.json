@@ -75,7 +75,7 @@
     {
       "id": "other",
       "name": "共同経営・その他",
-      "theaters_count": 8,
+      "theaters_count": 10,
       "file": "data/theaters/other.json"
     }
   ]

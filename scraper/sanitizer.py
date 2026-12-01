@@ -35,6 +35,8 @@ ALLOWED_DOMAINS: Set[str] = {
     "www.oscinemas.net",
     "theaterkino.net",
     "www.theaterkino.net",
+    "taiyo.cineticket.jp",
+    "cinema-taiyo.com",
     "cinema.korona.co.jp",
     "login.member.korona.co.jp",
     "reserve.smart-theater.com",

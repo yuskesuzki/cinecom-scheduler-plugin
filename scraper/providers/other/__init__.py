@@ -11,6 +11,12 @@ from .cinema_frontier import (
     normalize_cinema_frontier_screen_name,
     parse_cinema_frontier_schedule_html,
 )
+from .cineticket import (
+    CineticketProvider,
+    map_cineticket_seat_status,
+    normalize_cineticket_screen_name,
+    parse_cineticket_schedule_html,
+)
 from .oscinemas import (
     OsCinemasProvider,
     map_oscinemas_seat_status,
@@ -33,6 +39,7 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     CinemaFrontierProvider.ADAPTER_ID: CinemaFrontierProvider,
     OsCinemasProvider.ADAPTER_ID: OsCinemasProvider,
     TheaterKinoProvider.ADAPTER_ID: TheaterKinoProvider,
+    CineticketProvider.ADAPTER_ID: CineticketProvider,
 }
 
 
@@ -109,6 +116,7 @@ class OtherCinemaProvider(BaseCinemaProvider):
 __all__ = [
     "ADAPTER_REGISTRY",
     "CinemaFrontierProvider",
+    "CineticketProvider",
     "OsCinemasProvider",
     "OtherCinemaProvider",
     "SmtLegacyProvider",
@@ -116,10 +124,13 @@ __all__ = [
     "clean_cinema_frontier_title",
     "expand_theaterkino_dates",
     "map_cinema_frontier_seat_status",
+    "map_cineticket_seat_status",
     "map_oscinemas_seat_status",
     "map_smt_legacy_seat_status",
     "normalize_cinema_frontier_screen_name",
+    "normalize_cineticket_screen_name",
     "parse_cinema_frontier_schedule_html",
+    "parse_cineticket_schedule_html",
     "parse_oscinemas_schedule_html",
     "parse_smt_legacy_schedule_html",
     "parse_theaterkino_period",

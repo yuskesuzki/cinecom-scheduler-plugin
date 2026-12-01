@@ -37866,6 +37866,111 @@
               }
             ]
           }
+        },
+        {
+          "id": "cinema_taiyo_obihiro",
+          "code": "obihiro",
+          "name": "シネマ太陽帯広",
+          "region": "北海道",
+          "adapter": "cineticket",
+          "base_url": "https://taiyo.cineticket.jp",
+          "schedule_path_prefix": "oh/theater/obihiro",
+          "official_url": "https://cinema-taiyo.com/obihiro/",
+          "facility": {
+            "url": "https://cinema-taiyo.com/obihiro/floormap/",
+            "screens": [
+              {
+                "name": "シアター1",
+                "features": [],
+                "total_seats": 236,
+                "seats": {
+                  "一般座席": 236
+                }
+              },
+              {
+                "name": "シアター2",
+                "features": [],
+                "total_seats": 96,
+                "seats": {
+                  "一般座席": 96
+                }
+              },
+              {
+                "name": "シアター3",
+                "features": [],
+                "total_seats": 84,
+                "seats": {
+                  "一般座席": 84
+                }
+              },
+              {
+                "name": "シアター4",
+                "features": [],
+                "total_seats": 104,
+                "seats": {
+                  "一般座席": 104
+                }
+              },
+              {
+                "name": "シアター5",
+                "features": [],
+                "total_seats": 96,
+                "seats": {
+                  "一般座席": 96
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "cinema_taiyo_hakodate",
+          "code": "hakodate",
+          "name": "シネマ太陽函館",
+          "region": "北海道",
+          "adapter": "cineticket",
+          "base_url": "https://taiyo.cineticket.jp",
+          "schedule_path_prefix": "hd/theater/hakodate",
+          "official_url": "https://cinema-taiyo.com/hakodate/",
+          "facility": {
+            "url": "https://cinema-taiyo.com/hakodate/floormap/",
+            "screens": [
+              {
+                "name": "シネマ1",
+                "features": [],
+                "total_seats": 102,
+                "seats": {
+                  "一般座席": 102,
+                  "車椅子席": 1
+                }
+              },
+              {
+                "name": "シネマ2",
+                "features": [],
+                "total_seats": 90,
+                "seats": {
+                  "一般座席": 90,
+                  "車椅子席": 1
+                }
+              },
+              {
+                "name": "シネマ3",
+                "features": [],
+                "total_seats": 90,
+                "seats": {
+                  "一般座席": 90,
+                  "車椅子席": 1
+                }
+              },
+              {
+                "name": "シネマ4",
+                "features": [],
+                "total_seats": 63,
+                "seats": {
+                  "一般座席": 63
+                }
+              }
+            ]
+          }
         }
       ]
     }
