@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import qs.Commons
 import qs.Ui
+import "CinemaUtils.js" as CinemaUtils
 
 Rectangle {
   id: rootSettingsModal
@@ -13,6 +14,7 @@ Rectangle {
 
   property var bar: null
   property bool englishMode: false
+  property string filterMode: "chain" // "prefecture" or "chain"
   property string selectedChain: "aeon"
   property string selectedTheater: ""
   property real withinHours: 3.0
@@ -21,6 +23,34 @@ Rectangle {
   property string theaterSearchText: ""
   property var availableChains: []
   property var allTheaters: []
+  property var allCrossTheaters: []
+  property string selectedRegion: "hokkaido_tohoku"
+  property string selectedPrefecture: "北海道"
+  property bool _hasInitialPrefSync: false
+
+  readonly property var regionBlocks: CinemaUtils.REGION_BLOCKS
+  readonly property var prefectureCounts: CinemaUtils.countTheatersByPrefecture(rootSettingsModal.allCrossTheaters)
+  readonly property var currentRegionPrefectures: {
+    for (var i = 0; i < rootSettingsModal.regionBlocks.length; i++) {
+      if (rootSettingsModal.regionBlocks[i].id === rootSettingsModal.selectedRegion) {
+        return rootSettingsModal.regionBlocks[i].prefectures
+      }
+    }
+    return rootSettingsModal.regionBlocks.length > 0 ? rootSettingsModal.regionBlocks[0].prefectures : []
+  }
+  readonly property var groupedCrossTheaters: CinemaUtils.groupCrossTheatersByChain(
+    rootSettingsModal.allCrossTheaters,
+    rootSettingsModal.selectedPrefecture,
+    rootSettingsModal.theaterSearchText,
+    rootSettingsModal.englishMode
+  )
+  readonly property int filteredCrossTheaterCount: {
+    var total = 0
+    for (var i = 0; i < rootSettingsModal.groupedCrossTheaters.length; i++) {
+      total += rootSettingsModal.groupedCrossTheaters[i].theaters.length
+    }
+    return total
+  }
 
   readonly property var filteredTheaters: {
     var list = []
@@ -28,7 +58,7 @@ Rectangle {
     for (var i = 0; i < rootSettingsModal.allTheaters.length; i++) {
       var t = rootSettingsModal.allTheaters[i]
       if (!t) continue
-      var areaStr = (t.region || t.area || "").toLowerCase()
+      var areaStr = (t.prefecture || t.region || t.area || "").toLowerCase()
       var nameStr = (t.name || "").toLowerCase()
       var idStr = (t.id || "").toLowerCase()
       if (filter === "" ||
@@ -44,18 +74,64 @@ Rectangle {
   property var getChainDisplayName: function() { return "" }
   readonly property real contentPreferredHeight: settingsModalCol.implicitHeight + Style.space(44)
 
+  signal modeSelected(string mode)
   signal chainSelected(string chainId)
   signal theaterSelected(string theaterId, string theaterName)
+  signal crossTheaterSelected(string chainId, string theaterId, string theaterName)
   signal hoursSelected(real hours)
   signal closed()
+
+  function syncPrefectureFromCurrentTheater() {
+    var currentObj = CinemaUtils.findTheaterById(rootSettingsModal.allTheaters, rootSettingsModal.selectedTheater)
+    var pref = CinemaUtils.findPrefectureForSelection(
+      rootSettingsModal.allCrossTheaters,
+      rootSettingsModal.selectedChain,
+      rootSettingsModal.selectedTheater,
+      currentObj
+    )
+    if (pref) {
+      rootSettingsModal.selectedPrefecture = pref
+      rootSettingsModal.selectedRegion = CinemaUtils.findRegionIdByPrefecture(pref)
+      rootSettingsModal._hasInitialPrefSync = true
+    }
+  }
+
+  function selectRegionBlock(regionId) {
+    rootSettingsModal.selectedRegion = regionId
+    var prefs = []
+    for (var i = 0; i < rootSettingsModal.regionBlocks.length; i++) {
+      if (rootSettingsModal.regionBlocks[i].id === regionId) {
+        prefs = rootSettingsModal.regionBlocks[i].prefectures
+        break
+      }
+    }
+    if (prefs.length === 0) return
+    if (prefs.indexOf(rootSettingsModal.selectedPrefecture) !== -1) return
+
+    var counts = rootSettingsModal.prefectureCounts
+    for (var j = 0; j < prefs.length; j++) {
+      if ((counts[prefs[j]] || 0) > 0) {
+        rootSettingsModal.selectedPrefecture = prefs[j]
+        return
+      }
+    }
+    rootSettingsModal.selectedPrefecture = prefs[0]
+  }
 
   function close() {
     rootSettingsModal.chainDropdownOpen = false
     rootSettingsModal.closed()
   }
 
+  onAllCrossTheatersChanged: {
+    if (visible || !rootSettingsModal._hasInitialPrefSync) {
+      rootSettingsModal.syncPrefectureFromCurrentTheater()
+    }
+  }
+
   onVisibleChanged: {
     if (visible) {
+      rootSettingsModal.syncPrefectureFromCurrentTheater()
       Qt.callLater(function() {
         if (typeof searchInput !== "undefined" && searchInput) {
           searchInput.forceActiveFocus()
@@ -165,10 +241,67 @@ Rectangle {
         color: Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.1)
       }
 
-      // 2. シネコン系列選択
+      // 1.5 探索モード切替タブ (都道府県から探す / 系列から探す)
+      RowLayout {
+        width: parent.width
+        spacing: Style.space(6)
+
+        Repeater {
+          model: [
+            { id: "prefecture", labelJa: "📍 都道府県から探す", labelEn: "📍 By Prefecture" },
+            { id: "chain",      labelJa: "🏢 系列から探す",     labelEn: "🏢 By Chain" }
+          ]
+
+          delegate: Rectangle {
+            id: modeTabBtn
+            Layout.fillWidth: true
+            radius: Style.space(4)
+            property bool isActive: rootSettingsModal.filterMode === modelData.id
+            color: isActive
+              ? Color.accent
+              : (modeTabHover.containsMouse
+                  ? Util.alpha(Color.accent, 0.15)
+                  : Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.08))
+            border.color: isActive
+              ? Color.accent
+              : Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.18)
+            border.width: 1
+            implicitHeight: Style.space(28)
+
+            Text {
+              anchors.centerIn: parent
+              text: rootSettingsModal.englishMode ? modelData.labelEn : modelData.labelJa
+              textFormat: Text.PlainText
+              color: modeTabBtn.isActive ? Color.background : (rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground)
+              font.pixelSize: Style.font ? Style.font.caption : 11
+              font.bold: modeTabBtn.isActive
+            }
+
+            MouseArea {
+              id: modeTabHover
+              anchors.fill: parent
+              hoverEnabled: true
+              cursorShape: Qt.PointingHandCursor
+              onClicked: {
+                if (rootSettingsModal.filterMode !== modelData.id) {
+                  rootSettingsModal.filterMode = modelData.id
+                  rootSettingsModal.chainDropdownOpen = false
+                  if (modelData.id === "prefecture" && !rootSettingsModal.selectedPrefecture) {
+                    rootSettingsModal.syncPrefectureFromCurrentTheater()
+                  }
+                  rootSettingsModal.modeSelected(modelData.id)
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // 2. シネコン系列選択 (系列モード)
       Column {
         width: parent.width
         spacing: Style.space(4)
+        visible: rootSettingsModal.filterMode === "chain"
 
         Text {
           text: rootSettingsModal.englishMode ? "Select Cinema Chain:" : "シネコン系列を選択:"
@@ -316,16 +449,141 @@ Rectangle {
         }
       }
 
+      // 2b. 地方・都道府県選択 (都道府県モード)
+      Column {
+        width: parent.width
+        spacing: Style.space(6)
+        visible: rootSettingsModal.filterMode === "prefecture"
+
+        Text {
+          text: rootSettingsModal.englishMode ? "Region & Prefecture:" : "地方・都道府県を選択:"
+          textFormat: Text.PlainText
+          color: Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.8)
+          font.pixelSize: Style.font ? Style.font.caption : 11
+          font.bold: true
+        }
+
+        // 地方ピル (6ブロック)
+        Flow {
+          id: regionPillsFlow
+          width: parent.width
+          spacing: Style.space(4)
+
+          Repeater {
+            model: rootSettingsModal.regionBlocks
+
+            delegate: Rectangle {
+              id: regionPill
+              radius: Style.space(4)
+              property bool isSelected: rootSettingsModal.selectedRegion === modelData.id
+              color: isSelected
+                ? Color.accent
+                : (regionHover.containsMouse
+                    ? Util.alpha(Color.accent, 0.16)
+                    : Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.08))
+              border.color: isSelected
+                ? Color.accent
+                : Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.15)
+              border.width: 1
+              implicitWidth: regionLabel.implicitWidth + Style.space(10)
+              implicitHeight: Style.space(22)
+
+              Text {
+                id: regionLabel
+                anchors.centerIn: parent
+                text: rootSettingsModal.englishMode ? modelData.labelEn : modelData.labelJa
+                textFormat: Text.PlainText
+                color: regionPill.isSelected ? Color.background : (rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground)
+                font.pixelSize: Style.font ? Style.font.caption : 10
+                font.bold: regionPill.isSelected
+              }
+
+              MouseArea {
+                id: regionHover
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: rootSettingsModal.selectRegionBlock(modelData.id)
+              }
+            }
+          }
+        }
+
+        // 選択中地方の都道府県チップ (館数付き)
+        Flow {
+          id: prefectureChipsFlow
+          width: parent.width
+          spacing: Style.space(4)
+
+          Repeater {
+            model: rootSettingsModal.currentRegionPrefectures
+
+            delegate: Rectangle {
+              id: prefChip
+              radius: Style.space(4)
+              property int theaterCount: rootSettingsModal.prefectureCounts[modelData] || 0
+              property bool isDisabled: rootSettingsModal.allCrossTheaters.length > 0 && theaterCount === 0
+              property bool isSelected: rootSettingsModal.selectedPrefecture === modelData
+              opacity: isDisabled ? 0.38 : 1.0
+              color: isSelected
+                ? Color.accent
+                : (!isDisabled && prefHover.containsMouse
+                    ? Util.alpha(Color.accent, 0.16)
+                    : Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.1))
+              implicitWidth: prefLabel.implicitWidth + Style.space(10)
+              implicitHeight: Style.space(22)
+
+              Text {
+                id: prefLabel
+                anchors.centerIn: parent
+                text: CinemaUtils.getPrefectureChipLabel(modelData, prefChip.theaterCount, rootSettingsModal.englishMode)
+                textFormat: Text.PlainText
+                color: prefChip.isSelected ? Color.background : (rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground)
+                font.pixelSize: Style.font ? Style.font.caption : 10
+                font.bold: prefChip.isSelected
+              }
+
+              MouseArea {
+                id: prefHover
+                anchors.fill: parent
+                enabled: !prefChip.isDisabled
+                hoverEnabled: !prefChip.isDisabled
+                cursorShape: prefChip.isDisabled ? Qt.ArrowCursor : Qt.PointingHandCursor
+                onClicked: rootSettingsModal.selectedPrefecture = modelData
+              }
+            }
+          }
+        }
+      }
+
       // 3. 劇場検索 & 選択
       Column {
         width: parent.width
         spacing: Style.space(6)
 
-        Text {
-          text: rootSettingsModal.englishMode ? "Select Theater:" : "劇場を選択:"
-          color: Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.8)
-          font.pixelSize: Style.font ? Style.font.caption : 11
-          font.bold: true
+        RowLayout {
+          width: parent.width
+          spacing: Style.space(6)
+
+          Text {
+            text: rootSettingsModal.englishMode ? "Select Theater:" : "劇場を選択:"
+            textFormat: Text.PlainText
+            color: Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.8)
+            font.pixelSize: Style.font ? Style.font.caption : 11
+            font.bold: true
+          }
+
+          Item { Layout.fillWidth: true }
+
+          Text {
+            visible: rootSettingsModal.filterMode === "prefecture"
+            text: CinemaUtils.getPrefectureFullLabel(rootSettingsModal.selectedPrefecture, rootSettingsModal.englishMode)
+              + " (" + rootSettingsModal.filteredCrossTheaterCount + (rootSettingsModal.englishMode ? ")" : "館)")
+            textFormat: Text.PlainText
+            color: Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.65)
+            font.pixelSize: Style.font ? Style.font.caption : 10
+            font.bold: true
+          }
         }
 
         // 検索ボックス
@@ -336,7 +594,9 @@ Rectangle {
           TextField {
             id: searchInput
             Layout.fillWidth: true
-            placeholderText: rootSettingsModal.englishMode ? "Filter theaters..." : "劇場名・地域で絞り込み..."
+            placeholderText: rootSettingsModal.filterMode === "prefecture"
+              ? (rootSettingsModal.englishMode ? "Filter by theater or chain..." : "劇場名・系列名で絞り込み...")
+              : (rootSettingsModal.englishMode ? "Filter theaters..." : "劇場名・地域で絞り込み...")
             font.pixelSize: Style.font ? Style.font.caption : 12
             verticalPadding: Style.space(4)
             horizontalPadding: Style.space(8)
@@ -374,9 +634,10 @@ Rectangle {
           }
         }
 
-        // 劇場リスト (スクロール)
+        // 劇場リスト (系列モード: スクロール)
         Flickable {
           id: theaterFlickable
+          visible: rootSettingsModal.filterMode === "chain"
           width: parent.width
           height: Style.space(130)
           contentHeight: theaterFlow.implicitHeight
@@ -418,6 +679,118 @@ Rectangle {
                   anchors.fill: parent
                   cursorShape: Qt.PointingHandCursor
                   onClicked: rootSettingsModal.theaterSelected(modelData.id, modelData.name)
+                }
+              }
+            }
+          }
+        }
+
+        // 劇場リスト (都道府県モード: 系列小見出し + チップ)
+        Flickable {
+          id: prefectureTheaterFlickable
+          visible: rootSettingsModal.filterMode === "prefecture"
+          width: parent.width
+          height: Style.space(176)
+          contentWidth: width
+          contentHeight: Math.max(prefectureGroupsCol.implicitHeight, prefectureEmptyText.visible ? Style.space(80) : 0)
+          clip: true
+          boundsBehavior: Flickable.StopAtBounds
+          flickableDirection: Flickable.VerticalFlick
+          interactive: contentHeight > height
+
+          ScrollBar.vertical: ScrollBar {
+            policy: prefectureTheaterFlickable.contentHeight > prefectureTheaterFlickable.height ? ScrollBar.AlwaysOn : ScrollBar.AsNeeded
+          }
+
+          Text {
+            id: prefectureEmptyText
+            anchors.centerIn: parent
+            width: parent.width - Style.space(16)
+            visible: rootSettingsModal.groupedCrossTheaters.length === 0
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            text: rootSettingsModal.englishMode ? "No matching theaters found." : "該当する劇場がありません"
+            textFormat: Text.PlainText
+            color: Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.55)
+            font.pixelSize: Style.font ? Style.font.caption : 11
+          }
+
+          Column {
+            id: prefectureGroupsCol
+            width: parent.width - Style.space(6)
+            spacing: Style.space(8)
+            visible: rootSettingsModal.groupedCrossTheaters.length > 0
+
+            Repeater {
+              model: rootSettingsModal.groupedCrossTheaters
+
+              delegate: Column {
+                id: crossChainGroupCol
+                width: prefectureGroupsCol.width
+                spacing: Style.space(4)
+
+                // 系列小見出し
+                RowLayout {
+                  width: parent.width
+                  spacing: Style.space(5)
+
+                  Rectangle {
+                    width: Style.space(3)
+                    height: Style.space(11)
+                    radius: 1
+                    color: Color.accent
+                  }
+
+                  Text {
+                    Layout.fillWidth: true
+                    text: modelData.chainName + " (" + modelData.theaters.length + ")"
+                    textFormat: Text.PlainText
+                    color: Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.78)
+                    font.pixelSize: Style.font ? Style.font.caption : 10
+                    font.bold: true
+                    elide: Text.ElideRight
+                  }
+                }
+
+                // 当該系列の劇場チップ
+                Flow {
+                  width: parent.width
+                  spacing: Style.space(4)
+
+                  Repeater {
+                    model: modelData.theaters
+
+                    delegate: Rectangle {
+                      id: crossTheaterChip
+                      radius: Style.space(4)
+                      property bool isSelected: modelData.chain_id === rootSettingsModal.selectedChain && modelData.id === rootSettingsModal.selectedTheater
+                      color: isSelected
+                        ? Color.accent
+                        : (crossChipHover.containsMouse
+                            ? Util.alpha(Color.accent, 0.18)
+                            : Util.alpha(rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground, 0.1))
+                      implicitWidth: crossChipLabel.implicitWidth + Style.space(10)
+                      implicitHeight: Style.space(22)
+
+                      Text {
+                        id: crossChipLabel
+                        anchors.centerIn: parent
+                        text: modelData.name
+                        textFormat: Text.PlainText
+                        color: crossTheaterChip.isSelected ? Color.background : (rootSettingsModal.bar ? rootSettingsModal.bar.foreground : Color.foreground)
+                        font.pixelSize: Style.font ? Style.font.caption : 11
+                        font.bold: crossTheaterChip.isSelected
+                      }
+
+                      MouseArea {
+                        id: crossChipHover
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: rootSettingsModal.crossTheaterSelected(modelData.chain_id, modelData.id, modelData.name)
+                      }
+                    }
+                  }
                 }
               }
             }

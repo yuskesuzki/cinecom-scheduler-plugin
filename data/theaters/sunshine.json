@@ -170,7 +170,8 @@
             "screen_size": "W25.8m×H18.9m"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "heiwajima",
@@ -270,7 +271,8 @@
             "screen_size": " W7.1m×H3.8m"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "yukarigaoka",
@@ -379,7 +381,8 @@
             "screen_size": "W13.8m×H5.77m"
           }
         ]
-      }
+      },
+      "prefecture": "千葉県"
     },
     {
       "id": "misato",
@@ -539,7 +542,8 @@
             "screen_size": "W11.2m×H6.054m"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "tsuchiura",
@@ -661,7 +665,8 @@
             "screen_size": "W10.8m×H4.5m"
           }
         ]
-      }
+      },
+      "prefecture": "茨城県"
     },
     {
       "id": "lalaportnumazu",
@@ -799,7 +804,8 @@
             "sound": "12ch sound system"
           }
         ]
-      }
+      },
+      "prefecture": "静岡県"
     },
     {
       "id": "kahoku",
@@ -908,7 +914,8 @@
             "screen_size": "W7.0m×H3.8m"
           }
         ]
-      }
+      },
+      "prefecture": "石川県"
     },
     {
       "id": "yamatokoriyama",
@@ -1031,7 +1038,8 @@
             "screen_size": "W7.1m×H3.8m"
           }
         ]
-      }
+      },
+      "prefecture": "奈良県"
     },
     {
       "id": "shimonoseki",
@@ -1142,7 +1150,8 @@
             "screen_size": "W7.65m×H4.27m"
           }
         ]
-      }
+      },
+      "prefecture": "山口県"
     },
     {
       "id": "kinuyama",
@@ -1265,7 +1274,8 @@
             "screen_size": "W5.8m×H2.4m"
           }
         ]
-      }
+      },
+      "prefecture": "愛媛県"
     },
     {
       "id": "shigenobu",
@@ -1360,7 +1370,8 @@
             "screen_size": "W7.8m×H4.2m"
           }
         ]
-      }
+      },
+      "prefecture": "愛媛県"
     },
     {
       "id": "masaki",
@@ -1482,7 +1493,8 @@
             "screen_size": "W8.9m×H3.7m"
           }
         ]
-      }
+      },
+      "prefecture": "愛媛県"
     },
     {
       "id": "kitajima",
@@ -1592,7 +1604,8 @@
             "screen_size": "W7.1m×H3.8m"
           }
         ]
-      }
+      },
+      "prefecture": "徳島県"
     },
     {
       "id": "iizuka",
@@ -1717,7 +1730,8 @@
             "screen_size": "W7.05mxH3.81m"
           }
         ]
-      }
+      },
+      "prefecture": "福岡県"
     },
     {
       "id": "aira",
@@ -1842,7 +1856,8 @@
             "screen_size": "W7.6m×H4.3m"
           }
         ]
-      }
+      },
+      "prefecture": "鹿児島県"
     },
     {
       "id": "tomakomai",
@@ -1939,7 +1954,8 @@
             "screen_size": "W15.1m×H6.2m"
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     }
   ]
 }

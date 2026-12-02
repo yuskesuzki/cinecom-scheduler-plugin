@@ -117,7 +117,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1005/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "otaru",
@@ -204,7 +205,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1024/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "kitami",
@@ -290,7 +292,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1034/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "asahikawa",
@@ -393,7 +396,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1076/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "kushiro",
@@ -489,7 +493,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1042/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "hirosaki",
@@ -565,7 +570,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1020/06.gif"
           }
         ]
-      }
+      },
+      "prefecture": "青森県"
     },
     {
       "id": "shinaomori",
@@ -656,7 +662,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1094/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "青森県"
     },
     {
       "id": "oomagari",
@@ -720,7 +727,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1509/05.gif"
           }
         ]
-      }
+      },
+      "prefecture": "秋田県"
     },
     {
       "id": "ezuriko",
@@ -843,7 +851,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1098/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "岩手県"
     },
     {
       "id": "natori",
@@ -960,7 +969,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1055/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "宮城県"
     },
     {
       "id": "rifu",
@@ -1118,7 +1128,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1090/11.gif"
           }
         ]
-      }
+      },
+      "prefecture": "宮城県"
     },
     {
       "id": "ishinomaki",
@@ -1212,7 +1223,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1056/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "宮城県"
     },
     {
       "id": "tendo",
@@ -1318,7 +1330,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1072/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "山形県"
     },
     {
       "id": "yonezawa",
@@ -1404,7 +1417,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1017/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "山形県"
     },
     {
       "id": "mikawa",
@@ -1491,7 +1505,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1504/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "山形県"
     },
     {
       "id": "fukushima",
@@ -1597,7 +1612,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1006/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "福島県"
     },
     {
       "id": "oota",
@@ -1740,7 +1756,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1505/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "群馬県"
     },
     {
       "id": "takasaki",
@@ -1857,7 +1874,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1506/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "群馬県"
     },
     {
       "id": "shimotsuma",
@@ -1919,7 +1937,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1511/05.gif"
           }
         ]
-      }
+      },
+      "prefecture": "茨城県"
     },
     {
       "id": "moriya",
@@ -2036,7 +2055,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1059/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "茨城県"
     },
     {
       "id": "ohi",
@@ -2122,7 +2142,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1012/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "ohmiya",
@@ -2219,7 +2240,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1037/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "kumagaya",
@@ -2315,7 +2337,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1040/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "urawa",
@@ -2471,7 +2494,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1051/11.gif"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "hanyu",
@@ -2601,7 +2625,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1062/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "koshigaya",
@@ -2722,7 +2747,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1508/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "kasukabe",
@@ -2848,7 +2874,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1068/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "kawaguchi",
@@ -2992,7 +3019,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1091/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "itabashi",
@@ -3162,7 +3190,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1033/12.gif"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "chofu",
@@ -3300,7 +3329,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1084/11.gif"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "tama",
@@ -3420,7 +3450,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1050/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "hachiojitakiyama",
@@ -3543,7 +3574,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1100/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "musashino",
@@ -3713,7 +3745,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1054/12.gif"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "hinode",
@@ -3843,7 +3876,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1063/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "ichikawa",
@@ -3976,7 +4010,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1026/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "千葉県"
     },
     {
       "id": "tsudanumasouth",
@@ -4053,7 +4088,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1101/06.gif"
           }
         ]
-      }
+      },
+      "prefecture": "千葉県"
     },
     {
       "id": "makuhari",
@@ -4176,7 +4212,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1070/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "千葉県"
     },
     {
       "id": "chiba",
@@ -4274,7 +4311,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1052/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "千葉県"
     },
     {
       "id": "choshi",
@@ -4338,7 +4376,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1512/05.gif"
           }
         ]
-      }
+      },
+      "prefecture": "千葉県"
     },
     {
       "id": "chigasaki",
@@ -4428,7 +4467,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1011/06.gif"
           }
         ]
-      }
+      },
+      "prefecture": "神奈川県"
     },
     {
       "id": "zama",
@@ -4575,7 +4615,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1088/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "神奈川県"
     },
     {
       "id": "shinyurigaoka",
@@ -4706,7 +4747,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1001/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "神奈川県"
     },
     {
       "id": "minatomirai",
@@ -4837,7 +4879,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1029/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "神奈川県"
     },
     {
       "id": "kohoku",
@@ -4979,7 +5022,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1057/12.gif"
           }
         ]
-      }
+      },
+      "prefecture": "神奈川県"
     },
     {
       "id": "kenoh",
@@ -5065,7 +5109,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1002/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "新潟県"
     },
     {
       "id": "niigata",
@@ -5171,7 +5216,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1036/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "新潟県"
     },
     {
       "id": "niigatakameda",
@@ -5303,7 +5349,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1061/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "新潟県"
     },
     {
       "id": "tonami",
@@ -5393,7 +5440,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1093/05.gif"
           }
         ]
-      }
+      },
+      "prefecture": "富山県"
     },
     {
       "id": "hakusan",
@@ -5550,7 +5598,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1092/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "石川県"
     },
     {
       "id": "kanazawa",
@@ -5644,7 +5693,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1032/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "石川県"
     },
     {
       "id": "kanazawaforus",
@@ -5773,7 +5823,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1507/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "石川県"
     },
     {
       "id": "shinkomatsu",
@@ -5858,7 +5909,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1080/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "石川県"
     },
     {
       "id": "suzaka",
@@ -5966,7 +6018,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1097/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "長野県"
     },
     {
       "id": "matsumoto",
@@ -6066,7 +6119,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1083/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "長野県"
     },
     {
       "id": "kakamigahara",
@@ -6186,7 +6240,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1060/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "岐阜県"
     },
     {
       "id": "toki",
@@ -6303,7 +6358,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1095/06.gif"
           }
         ]
-      }
+      },
+      "prefecture": "岐阜県"
     },
     {
       "id": "fujinomiya",
@@ -6378,7 +6434,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1513/06.gif"
           }
         ]
-      }
+      },
+      "prefecture": "静岡県"
     },
     {
       "id": "toyokawa",
@@ -6464,7 +6521,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1010/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "愛知県"
     },
     {
       "id": "toyota",
@@ -6572,7 +6630,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1085/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "愛知県"
     },
     {
       "id": "oodaka",
@@ -6700,7 +6759,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1067/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "愛知県"
     },
     {
       "id": "nagakute",
@@ -6834,7 +6894,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1079/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "愛知県"
     },
     {
       "id": "nagoyachaya",
@@ -6978,7 +7039,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1073/12.gif"
           }
         ]
-      }
+      },
+      "prefecture": "愛知県"
     },
     {
       "id": "wonder",
@@ -7133,7 +7195,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1502/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "愛知県"
     },
     {
       "id": "okazaki",
@@ -7247,7 +7310,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1510/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "愛知県"
     },
     {
       "id": "tokoname",
@@ -7352,7 +7416,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1082/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "愛知県"
     },
     {
       "id": "kuwana",
@@ -7456,7 +7521,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1018/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "三重県"
     },
     {
       "id": "toin",
@@ -7587,7 +7653,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1069/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "三重県"
     },
     {
       "id": "suzuka",
@@ -7684,7 +7751,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1014/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "三重県"
     },
     {
       "id": "tsuminami",
@@ -7808,7 +7876,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1087/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "三重県"
     },
     {
       "id": "oumihachiman",
@@ -7935,7 +8004,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1035/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "滋賀県"
     },
     {
       "id": "kusatsu",
@@ -8052,7 +8122,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1065/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "滋賀県"
     },
     {
       "id": "takanohara",
@@ -8181,7 +8252,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1058/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "京都府"
     },
     {
       "id": "kumiyama",
@@ -8285,7 +8357,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1501/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "京都府"
     },
     {
       "id": "katsuragawa",
@@ -8440,7 +8513,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1074/12.gif"
           }
         ]
-      }
+      },
+      "prefecture": "京都府"
     },
     {
       "id": "ibaraki",
@@ -8585,7 +8659,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1045/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "大阪府"
     },
     {
       "id": "shijonawate",
@@ -8718,7 +8793,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1077/11.gif"
           }
         ]
-      }
+      },
+      "prefecture": "大阪府"
     },
     {
       "id": "shinsaibashi",
@@ -8830,7 +8906,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1089/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "大阪府"
     },
     {
       "id": "sennan",
@@ -8949,7 +9026,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1048/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "大阪府"
     },
     {
       "id": "dainichi",
@@ -9052,7 +9130,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1053/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "大阪府"
     },
     {
       "id": "akashi",
@@ -9139,7 +9218,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1004/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "兵庫県"
     },
     {
       "id": "sanda",
@@ -9223,7 +9303,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1038/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "兵庫県"
     },
     {
       "id": "kakogawa",
@@ -9319,7 +9400,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1046/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "兵庫県"
     },
     {
       "id": "wakayama",
@@ -9443,7 +9525,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1071/10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "和歌山県"
     },
     {
       "id": "okayama",
@@ -9586,7 +9669,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1075/11.gif"
           }
         ]
-      }
+      },
+      "prefecture": "岡山県"
     },
     {
       "id": "hiroshima",
@@ -9672,7 +9756,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1003/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "広島県"
     },
     {
       "id": "seifu",
@@ -9798,7 +9883,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1086/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "広島県"
     },
     {
       "id": "matsue",
@@ -9870,7 +9956,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1096/05.gif"
           }
         ]
-      }
+      },
+      "prefecture": "島根県"
     },
     {
       "id": "hofu",
@@ -9956,7 +10043,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1022/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "山口県"
     },
     {
       "id": "utazu",
@@ -10041,7 +10129,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1102/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "香川県"
     },
     {
       "id": "takamatsu",
@@ -10127,7 +10216,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1025/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "香川県"
     },
     {
       "id": "ayagawa",
@@ -10234,7 +10324,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1064/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "香川県"
     },
     {
       "id": "tokushima",
@@ -10348,7 +10439,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1081/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "徳島県"
     },
     {
       "id": "imabari",
@@ -10453,7 +10545,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1078/07.gif"
           }
         ]
-      }
+      },
+      "prefecture": "愛媛県"
     },
     {
       "id": "ohnojo",
@@ -10549,7 +10642,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1016/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "福岡県"
     },
     {
       "id": "tobata",
@@ -10646,7 +10740,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1021/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "福岡県"
     },
     {
       "id": "fukuoka",
@@ -10786,7 +10881,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1047/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "福岡県"
     },
     {
       "id": "chikushino",
@@ -10893,7 +10989,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1066/09.gif"
           }
         ]
-      }
+      },
+      "prefecture": "福岡県"
     },
     {
       "id": "sagayamato",
@@ -10987,7 +11084,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1503/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "佐賀県"
     },
     {
       "id": "kumamoto",
@@ -11091,7 +11189,8 @@
             "seat_map_url": "https://theater.aeoncinema.com/uploads/theaters/seatmap/1049/08.gif"
           }
         ]
-      }
+      },
+      "prefecture": "熊本県"
     }
   ]
 }

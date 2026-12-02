@@ -144,13 +144,17 @@ def get_theater_prefecture(chain_id: str, theater: dict) -> Optional[str]:
     """
     劇場オブジェクトから都道府県名を解決する。
     """
+    explicit_pref = normalize_prefecture(theater.get("prefecture") or "")
+    if explicit_pref:
+        return explicit_pref
+
     t_id = theater.get("id", "")
     if chain_id == "united":
         return UNITED_THEATER_PREFECTURES.get(t_id)
     if chain_id == "sunshine":
         return SUNSHINE_THEATER_PREFECTURES.get(t_id)
 
-    raw = theater.get("prefecture") or theater.get("region") or theater.get("area") or ""
+    raw = theater.get("region") or theater.get("area") or ""
     return normalize_prefecture(raw)
 
 

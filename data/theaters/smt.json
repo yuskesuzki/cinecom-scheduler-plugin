@@ -121,7 +121,8 @@
             "screen_size": "9.96m × 4.50m"
           }
         ]
-      }
+      },
+      "prefecture": "宮城県"
     },
     {
       "id": "marunouchi",
@@ -167,7 +168,8 @@
             "screen_size": "15m × 7.13m"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "shinjuku",
@@ -328,7 +330,8 @@
             "screen_size": "スクリーン1と同様"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "togeki",
@@ -350,7 +353,8 @@
             "screen_size": "10.57m × 4.50m"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "tsukuba",
@@ -460,7 +464,8 @@
             "screen_size": "17.30m × 7.20m"
           }
         ]
-      }
+      },
+      "prefecture": "茨城県"
     },
     {
       "id": "utsunomiya",
@@ -581,7 +586,8 @@
             "screen_size": "9.40m × 4.65m"
           }
         ]
-      }
+      },
+      "prefecture": "栃木県"
     },
     {
       "id": "isesaki",
@@ -702,7 +708,8 @@
             "screen_size": "8.30m × 4.50m"
           }
         ]
-      }
+      },
+      "prefecture": "群馬県"
     },
     {
       "id": "saitama",
@@ -847,7 +854,8 @@
             "screen_size": "18.60m × 7.79m"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "kawaguchi",
@@ -957,7 +965,8 @@
             "screen_size": "8.40m × 4.50m"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "kashiwanoha",
@@ -1078,7 +1087,8 @@
             "screen_size": "14.00m × 5.90m"
           }
         ]
-      }
+      },
+      "prefecture": "千葉県"
     },
     {
       "id": "kameari",
@@ -1199,7 +1209,8 @@
             "screen_size": "17.90m × 7.49m"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "akishima",
@@ -1342,7 +1353,8 @@
             "screen_size": "7.70m × 4.10m"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "hashimoto",
@@ -1452,7 +1464,8 @@
             "screen_size": "11.30m × 4.70m"
           }
         ]
-      }
+      },
+      "prefecture": "神奈川県"
     },
     {
       "id": "shimizu",
@@ -1562,7 +1575,8 @@
             "screen_size": "10.01m × 5.47m"
           }
         ]
-      }
+      },
+      "prefecture": "静岡県"
     },
     {
       "id": "miyoshi",
@@ -1705,7 +1719,8 @@
             "screen_size": "12.30m × 5.20m"
           }
         ]
-      }
+      },
+      "prefecture": "愛知県"
     },
     {
       "id": "yao",
@@ -1848,7 +1863,8 @@
             "screen_size": "8.80m × 4.80m"
           }
         ]
-      }
+      },
+      "prefecture": "大阪府"
     },
     {
       "id": "amagasaki",
@@ -1980,7 +1996,8 @@
             "screen_size": "15.00m × 6.20m"
           }
         ]
-      }
+      },
+      "prefecture": "兵庫県"
     },
     {
       "id": "kyoto",
@@ -2136,7 +2153,8 @@
             "screen_size": "9.22m × 3.86m"
           }
         ]
-      }
+      },
+      "prefecture": "京都府"
     },
     {
       "id": "kurashiki",
@@ -2257,7 +2275,8 @@
             "screen_size": "13.08m × 5.91m"
           }
         ]
-      }
+      },
+      "prefecture": "岡山県"
     },
     {
       "id": "hiezu",
@@ -2334,7 +2353,8 @@
             "screen_size": "8.35m × 3.88m"
           }
         ]
-      }
+      },
+      "prefecture": "鳥取県"
     },
     {
       "id": "hiroshima",
@@ -2444,7 +2464,8 @@
             "screen_size": "8.54m × 4.61m"
           }
         ]
-      }
+      },
+      "prefecture": "広島県"
     },
     {
       "id": "shunan",
@@ -2532,7 +2553,8 @@
             "screen_size": "16.48m × 7.25m"
           }
         ]
-      }
+      },
+      "prefecture": "山口県"
     },
     {
       "id": "kumamoto",
@@ -2653,7 +2675,8 @@
             "screen_size": "13.2m × 6.0m"
           }
         ]
-      }
+      },
+      "prefecture": "熊本県"
     }
   ]
 }

@@ -135,7 +135,8 @@
             "seat_map_url": "https://109cinemas.net/tomiya/seat/theater-10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "宮城県"
     },
     {
       "id": "premiumshinjuku",
@@ -246,7 +247,8 @@
             "seat_map_url": "https://109cinemas.net/premiumshinjuku/seat/theater-8.gif"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "sano",
@@ -379,7 +381,8 @@
             "seat_map_url": "https://109cinemas.net/sano/seat/theater-10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "栃木県"
     },
     {
       "id": "shobu",
@@ -526,7 +529,8 @@
             "seat_map_url": "https://109cinemas.net/shobu/seat/theater-11.gif"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "kiba",
@@ -637,7 +641,8 @@
             "seat_map_url": "https://109cinemas.net/kiba/seat/theater-8.gif"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "futakotamagawa",
@@ -787,7 +792,8 @@
             "seat_map_url": "https://109cinemas.net/futakotamagawa/seat/theater-10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "grandberrypark",
@@ -924,7 +930,8 @@
             "seat_map_url": "https://109cinemas.net/grandberrypark/seat/theater-10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "kohoku",
@@ -1021,7 +1028,8 @@
             "seat_map_url": "https://109cinemas.net/kohoku/seat/theater-7.gif"
           }
         ]
-      }
+      },
+      "prefecture": "神奈川県"
     },
     {
       "id": "kawasaki",
@@ -1159,7 +1167,8 @@
             "seat_map_url": "https://109cinemas.net/kawasaki/seat/theater-10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "神奈川県"
     },
     {
       "id": "shonan",
@@ -1296,7 +1305,8 @@
             "seat_map_url": "https://109cinemas.net/shonan/seat/theater-10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "神奈川県"
     },
     {
       "id": "yumegaoka",
@@ -1434,7 +1444,8 @@
             "seat_map_url": "https://109cinemas.net/yumegaoka/seat/theater-10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "神奈川県"
     },
     {
       "id": "nagoya",
@@ -1573,7 +1584,8 @@
             "seat_map_url": "https://109cinemas.net/nagoya/seat/theater-10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "愛知県"
     },
     {
       "id": "yokkaichi",
@@ -1698,7 +1710,8 @@
             "seat_map_url": "https://109cinemas.net/yokkaichi/seat/theater-9.gif"
           }
         ]
-      }
+      },
+      "prefecture": "三重県"
     },
     {
       "id": "meiwa",
@@ -1809,7 +1822,8 @@
             "seat_map_url": "https://109cinemas.net/meiwa/seat/theater-8.gif"
           }
         ]
-      }
+      },
+      "prefecture": "三重県"
     },
     {
       "id": "osaka-expocity",
@@ -1958,7 +1972,8 @@
             "seat_map_url": "https://109cinemas.net/osaka-expocity/seat/theater-11.gif"
           }
         ]
-      }
+      },
+      "prefecture": "大阪府"
     },
     {
       "id": "minoh",
@@ -2083,7 +2098,8 @@
             "seat_map_url": "https://109cinemas.net/minoh/seat/theater-9.gif"
           }
         ]
-      }
+      },
+      "prefecture": "大阪府"
     },
     {
       "id": "hatkobe",
@@ -2216,7 +2232,8 @@
             "seat_map_url": "https://109cinemas.net/hatkobe/seat/theater-10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "兵庫県"
     },
     {
       "id": "hiroshima",
@@ -2339,7 +2356,8 @@
             "seat_map_url": "https://109cinemas.net/hiroshima/seat/theater-9.gif"
           }
         ]
-      }
+      },
+      "prefecture": "広島県"
     },
     {
       "id": "saga",
@@ -2472,7 +2490,8 @@
             "seat_map_url": "https://109cinemas.net/saga/seat/theater-10.gif"
           }
         ]
-      }
+      },
+      "prefecture": "佐賀県"
     }
   ]
 }

@@ -18,6 +18,7 @@ BarWidget {
   property real withinHours: Number(root.setting("withinHours", 3.0))
   property bool showAllDayToday: Boolean(root.setting("showAllDayToday", false))
   property bool englishMode: Boolean(root.setting("englishMode", false))
+  property string theaterFilterMode: String(root.setting("theaterFilterMode", "prefecture"))
   property string selectedDate: "today" // "yesterday", "today", "tomorrow"
 
   property string theaterDisplayName: "江別"
@@ -41,6 +42,7 @@ BarWidget {
   }
   property var allChains: []
   property var allTheaters: []
+  property var allCrossTheaters: []
   property bool loading: false
   property string errorMessage: ""
   property string payloadMessage: ""
@@ -145,6 +147,7 @@ BarWidget {
 
   readonly property string pluginDirPath: String(Qt.resolvedUrl(".")).replace(/^file:\/\//, "")
   readonly property string theaterJsonPath: String(Qt.resolvedUrl("data/theaters.json")).replace(/^file:\/\//, "")
+  readonly property string theatersIndexJsonPath: String(Qt.resolvedUrl("data/theaters_index.json")).replace(/^file:\/\//, "")
 
   // バー上の表示テキスト
   readonly property string barSummaryText: {
@@ -421,6 +424,9 @@ BarWidget {
           root.chainTheatersCache = cache
           if (root.selectedChain === loadTheatersProcess.targetChain) {
             root.applyTheaters(theaters)
+            if (root.rawMoviesData && root.rawMoviesData.length > 0) {
+              root.applyMovieFilter()
+            }
           }
           console.log("[CinemaPlugin] Loaded " + theaters.length + " theaters for chain: " + loadTheatersProcess.targetChain)
         } catch (e) {
@@ -444,6 +450,71 @@ BarWidget {
     }
   }
 
+  function loadAllCrossTheaters() {
+    if (loadTheatersIndexProcess.running) {
+      return
+    }
+    loadTheatersIndexProcess.command = ["cat", root.theatersIndexJsonPath]
+    loadTheatersIndexProcess.running = true
+  }
+
+  // 全系列横断劇場インデックス (data/theaters_index.json) 読み込み用 Process
+  Process {
+    id: loadTheatersIndexProcess
+    running: false
+    command: ["cat", root.theatersIndexJsonPath]
+
+    stdout: StdioCollector {
+      waitForEnd: true
+      onStreamFinished: {
+        try {
+          var data = JSON.parse(text)
+          var list = []
+          if (Array.isArray(data)) {
+            list = data
+          } else if (data && Array.isArray(data.theaters)) {
+            list = data.theaters
+          } else if (data && Array.isArray(data.chains)) {
+            for (var c = 0; c < data.chains.length; c++) {
+              var chainObj = data.chains[c]
+              var cid = chainObj.id || ""
+              var theaters = chainObj.theaters || []
+              for (var i = 0; i < theaters.length; i++) {
+                var t = theaters[i]
+                list.push({
+                  chain_id: cid,
+                  id: t.id,
+                  name: t.name || t.id,
+                  prefecture: t.prefecture || "",
+                  region: t.region || "",
+                  area: t.area || ""
+                })
+              }
+            }
+          }
+          root.allCrossTheaters = list
+          console.log("[CinemaPlugin] Loaded " + list.length + " theaters in cross-chain index")
+        } catch (e) {
+          console.warn("[CinemaPlugin] Error parsing theaters_index.json:", e.message)
+          if (loadTheatersIndexProcess.command[1] !== root.theaterJsonPath) {
+            console.log("[CinemaPlugin] Falling back to unified theaters.json for index")
+            loadTheatersIndexProcess.command = ["cat", root.theaterJsonPath]
+            loadTheatersIndexProcess.running = true
+          }
+        }
+      }
+    }
+
+    stderr: StdioCollector {
+      waitForEnd: true
+      onStreamFinished: {
+        if (text && text.trim().length > 0) {
+          console.warn("[CinemaPlugin] loadTheatersIndex stderr:", text.trim())
+        }
+      }
+    }
+  }
+
   function refresh() {
     if (!fetchProcess.running) {
       loading = true
@@ -453,7 +524,7 @@ BarWidget {
   }
 
   // 設定の永続化 (Omarchy shell.json)
-  function persistSettings(newTheater, newHours, newEn, newChain, newAllDay) {
+  function persistSettings(newTheater, newHours, newEn, newChain, newAllDay, newFilterMode) {
     var entry = { id: root.moduleName || "com.yusuke.cinecom-scheduler" }
     for (var k in root.settings) {
       if (k !== "id") entry[k] = root.settings[k]
@@ -463,6 +534,7 @@ BarWidget {
     if (newHours !== undefined) entry.withinHours = newHours
     if (newEn !== undefined) entry.englishMode = newEn
     if (newAllDay !== undefined) entry.showAllDayToday = newAllDay
+    if (newFilterMode !== undefined) entry.theaterFilterMode = newFilterMode
     root.settings = entry
     if (root.bar && root.bar.shell && typeof root.bar.shell.updateEntryInline === "function") {
       root.bar.shell.updateEntryInline(root.moduleName || "com.yusuke.cinecom-scheduler", entry)
@@ -515,6 +587,25 @@ BarWidget {
     refresh()
   }
 
+  function selectChainAndTheater(chainId, theaterId, theaterName) {
+    selectedChain = chainId
+    selectedTheater = theaterId
+    theaterDisplayName = theaterName
+    rawMoviesData = []
+    moviesData = []
+    scheduleImages = []
+    schedulePeriodText = ""
+    scheduleSourceUrl = ""
+    errorMessage = ""
+    payloadMessage = ""
+    selectedMovieFilter = ""
+    movieFilterDropdownOpen = false
+    showSettingsPanel = false
+    loadTheatersForChain(chainId)
+    persistSettings(theaterId, undefined, undefined, chainId)
+    refresh()
+  }
+
   function setHours(h) {
     withinHours = h
     selectedMovieFilter = ""
@@ -557,6 +648,7 @@ BarWidget {
 
   Component.onCompleted: {
     root.loadTheatersForChain(root.selectedChain)
+    root.loadAllCrossTheaters()
     refresh()
   }
 
@@ -961,6 +1053,7 @@ BarWidget {
       visible: root.showSettingsPanel
       bar: root.bar
       englishMode: root.englishMode
+      filterMode: root.theaterFilterMode
       selectedChain: root.selectedChain
       selectedTheater: root.selectedTheater
       withinHours: root.withinHours
@@ -968,11 +1061,17 @@ BarWidget {
       chainDropdownOpen: root.chainDropdownOpen
       availableChains: root.availableChains
       allTheaters: root.allTheaters
+      allCrossTheaters: root.allCrossTheaters
 
       getChainDisplayName: root.getChainDisplayName
 
+      onModeSelected: function(mode) {
+        root.theaterFilterMode = mode
+        root.persistSettings(undefined, undefined, undefined, undefined, undefined, mode)
+      }
       onChainSelected: function(chainId) { root.selectChain(chainId) }
       onTheaterSelected: function(theaterId, theaterName) { root.selectTheater(theaterId, theaterName) }
+      onCrossTheaterSelected: function(chainId, theaterId, theaterName) { root.selectChainAndTheater(chainId, theaterId, theaterName) }
       onHoursSelected: function(hours) { root.setHours(hours) }
       onClosed: {
         root.showSettingsPanel = false

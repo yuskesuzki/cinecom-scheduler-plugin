@@ -148,7 +148,8 @@
             "seat_map_url": "https://www.osakastationcitycinema.com/site/oscc/map12.html"
           }
         ]
-      }
+      },
+      "prefecture": "大阪府"
     },
     {
       "id": "namba",
@@ -285,7 +286,8 @@
             "seat_map_url": "https://www.parkscinema.com/site/namba/map11.html"
           }
         ]
-      }
+      },
+      "prefecture": "大阪府"
     },
     {
       "id": "sapporo_cf",
@@ -443,7 +445,8 @@
             "sound": "デジタル5.1ch"
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "midland_sq",
@@ -542,7 +545,8 @@
             "screen_size": "7.8m x 3.2m"
           }
         ]
-      }
+      },
+      "prefecture": "愛知県"
     },
     {
       "id": "midland_sq2",
@@ -644,7 +648,8 @@
             "screen_size": "7.85m x 3.29m"
           }
         ]
-      }
+      },
+      "prefecture": "愛知県"
     },
     {
       "id": "os_mint_kobe",
@@ -754,7 +759,8 @@
             "seat_map_url": "https://www.oscinemas.net/assets/mint/img/screen8.jpg"
           }
         ]
-      }
+      },
+      "prefecture": "兵庫県"
     },
     {
       "id": "os_harborland",
@@ -897,7 +903,8 @@
             "seat_map_url": "https://www.oscinemas.net/assets/harborland/img/screen10.jpg"
           }
         ]
-      }
+      },
+      "prefecture": "兵庫県"
     },
     {
       "id": "theaterkino",
@@ -929,7 +936,8 @@
             "sound": "ドルビーシネマプロセッサーCP-750 / JBL"
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "cinema_taiyo_obihiro",
@@ -984,7 +992,8 @@
             }
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "cinema_taiyo_hakodate",
@@ -1034,7 +1043,8 @@
             }
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "cinema_iris",
@@ -1056,7 +1066,8 @@
             }
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "cinema_taurus",
@@ -1078,7 +1089,8 @@
             }
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "new_chitose_airport",
@@ -1127,7 +1139,8 @@
             "sound": "ドルビー System 128"
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "urakawa_daikokuza",
@@ -1150,7 +1163,8 @@
             }
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     },
     {
       "id": "le_cinema_quatre",
@@ -1172,7 +1186,8 @@
             }
           }
         ]
-      }
+      },
+      "prefecture": "北海道"
     }
   ]
 }

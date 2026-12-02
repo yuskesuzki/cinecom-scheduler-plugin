@@ -414,6 +414,34 @@ class TestCrossTheaterSearch(unittest.TestCase):
                 theater="新宿",
             )
 
+    def test_theaters_index_json_integrity(self):
+        """data/theaters_index.json が全チェーン合計件数と一致し、有効な都道府県を持つことを検証"""
+        import glob
+        from pathlib import Path
+        from scraper.area import PREFECTURES
+
+        root = Path(__file__).resolve().parents[1]
+        index_path = root / "data" / "theaters_index.json"
+        self.assertTrue(index_path.exists(), "data/theaters_index.json must exist")
+
+        with open(index_path, encoding="utf-8") as f:
+            index_data = json.load(f)
+
+        theaters = index_data.get("theaters", [])
+        expected_total = 0
+        for p in glob.glob(str(root / "data" / "theaters" / "*.json")):
+            with open(p, encoding="utf-8") as cf:
+                expected_total += len(json.load(cf).get("theaters", []))
+
+        self.assertEqual(len(theaters), expected_total)
+        self.assertGreaterEqual(len(theaters), 342)
+        pref_set = set(PREFECTURES)
+        for entry in theaters:
+            self.assertTrue(entry.get("chain_id"))
+            self.assertTrue(entry.get("id"))
+            self.assertTrue(entry.get("name"))
+            self.assertIn(entry.get("prefecture"), pref_set)
+
 
 if __name__ == "__main__":
     unittest.main()

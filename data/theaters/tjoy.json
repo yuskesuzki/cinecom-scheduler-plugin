@@ -101,7 +101,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/110/map_08.png"
           }
         ]
-      }
+      },
+      "prefecture": "新潟県"
     },
     {
       "id": "t-joy_nagaoka",
@@ -226,7 +227,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/150/map_10.png"
           }
         ]
-      }
+      },
+      "prefecture": "新潟県"
     },
     {
       "id": "shinjuku_wald9",
@@ -340,7 +342,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/140/map_09.png"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "t-joy_seibu_oizumi",
@@ -452,7 +455,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/120/map_09.png"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "tjoy-prince-shinagawa",
@@ -588,7 +592,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/180/map_11.png"
           }
         ]
-      }
+      },
+      "prefecture": "東京都"
     },
     {
       "id": "yokohama_burg13",
@@ -749,7 +754,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/170/map_13.png"
           }
         ]
-      }
+      },
+      "prefecture": "神奈川県"
     },
     {
       "id": "t-joy_yokohama",
@@ -863,7 +869,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/190/map_09.png"
           }
         ]
-      }
+      },
+      "prefecture": "神奈川県"
     },
     {
       "id": "t-joy_soga",
@@ -1013,7 +1020,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/130/map_12.png"
           }
         ]
-      }
+      },
+      "prefecture": "千葉県"
     },
     {
       "id": "kounosu-cinema",
@@ -1114,7 +1122,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/900/map_08.png"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "t-joy_emiterrace_tokorozawa",
@@ -1265,7 +1274,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/200/map_12.png"
           }
         ]
-      }
+      },
+      "prefecture": "埼玉県"
     },
     {
       "id": "t-joy_umeda",
@@ -1357,7 +1367,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/320/map_07.png"
           }
         ]
-      }
+      },
+      "prefecture": "大阪府"
     },
     {
       "id": "t-joy_kyoto",
@@ -1505,7 +1516,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/360/map_12.png"
           }
         ]
-      }
+      },
+      "prefecture": "京都府"
     },
     {
       "id": "hiroshima_wald11",
@@ -1643,7 +1655,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/330/map_11.png"
           }
         ]
-      }
+      },
+      "prefecture": "広島県"
     },
     {
       "id": "t-joy_higashihiroshima",
@@ -1722,7 +1735,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/310/map_06.png"
           }
         ]
-      }
+      },
+      "prefecture": "広島県"
     },
     {
       "id": "t-joy_izumo",
@@ -1845,7 +1859,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/160/map_10.png"
           }
         ]
-      }
+      },
+      "prefecture": "島根県"
     },
     {
       "id": "t-joy_hakata",
@@ -1981,7 +1996,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/550/map_11.png"
           }
         ]
-      }
+      },
+      "prefecture": "福岡県"
     },
     {
       "id": "t-joy_kurume",
@@ -2106,7 +2122,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/540/map_10.png"
           }
         ]
-      }
+      },
+      "prefecture": "福岡県"
     },
     {
       "id": "t-joy_riverwalk_kitakyusyu",
@@ -2207,7 +2224,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/520/map_08.png"
           }
         ]
-      }
+      },
+      "prefecture": "福岡県"
     },
     {
       "id": "t-joy_parkplace_oita",
@@ -2319,7 +2337,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/510/map_09.png"
           }
         ]
-      }
+      },
+      "prefecture": "大分県"
     },
     {
       "id": "kagoshima_mitte10",
@@ -2444,7 +2463,8 @@
             "seat_map_url": "https://tjoy.jp/img/front/images/theater/530/map_10.png"
           }
         ]
-      }
+      },
+      "prefecture": "鹿児島県"
     }
   ]
 }

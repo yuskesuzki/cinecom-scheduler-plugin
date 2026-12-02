@@ -1,0 +1,2056 @@
+{
+  "theaters": [
+    {
+      "chain_id": "aeon",
+      "id": "ebetsu",
+      "name": "江別",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "otaru",
+      "name": "小樽",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kitami",
+      "name": "北見",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "asahikawa",
+      "name": "旭川駅前",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kushiro",
+      "name": "釧路",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "hirosaki",
+      "name": "弘前",
+      "prefecture": "青森県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "shinaomori",
+      "name": "新青森",
+      "prefecture": "青森県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "oomagari",
+      "name": "大曲",
+      "prefecture": "秋田県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "ezuriko",
+      "name": "江釣子",
+      "prefecture": "岩手県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "natori",
+      "name": "名取",
+      "prefecture": "宮城県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "rifu",
+      "name": "新利府",
+      "prefecture": "宮城県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "ishinomaki",
+      "name": "石巻",
+      "prefecture": "宮城県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "tendo",
+      "name": "天童",
+      "prefecture": "山形県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "yonezawa",
+      "name": "米沢",
+      "prefecture": "山形県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "mikawa",
+      "name": "三川",
+      "prefecture": "山形県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "fukushima",
+      "name": "福島",
+      "prefecture": "福島県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "oota",
+      "name": "太田",
+      "prefecture": "群馬県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "takasaki",
+      "name": "高崎",
+      "prefecture": "群馬県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "shimotsuma",
+      "name": "下妻",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "moriya",
+      "name": "守谷",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "ohi",
+      "name": "大井",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "ohmiya",
+      "name": "大宮",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kumagaya",
+      "name": "熊谷",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "urawa",
+      "name": "浦和美園",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "hanyu",
+      "name": "羽生",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "koshigaya",
+      "name": "越谷レイクタウン",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kasukabe",
+      "name": "春日部",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kawaguchi",
+      "name": "川口",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "itabashi",
+      "name": "板橋",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "chofu",
+      "name": "シアタス調布",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "tama",
+      "name": "多摩センター",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "hachiojitakiyama",
+      "name": "八王子滝山",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "musashino",
+      "name": "むさし村山",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "hinode",
+      "name": "日の出",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "ichikawa",
+      "name": "市川妙典",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "tsudanumasouth",
+      "name": "津田沼South",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "makuhari",
+      "name": "幕張新都心",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "chiba",
+      "name": "千葉ニュータウン",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "choshi",
+      "name": "銚子",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "chigasaki",
+      "name": "茅ヶ崎",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "zama",
+      "name": "座間",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "shinyurigaoka",
+      "name": "新百合ヶ丘",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "minatomirai",
+      "name": "みなとみらい",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kohoku",
+      "name": "港北ニュータウン",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kenoh",
+      "name": "県央",
+      "prefecture": "新潟県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "niigata",
+      "name": "新潟西",
+      "prefecture": "新潟県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "niigatakameda",
+      "name": "新潟亀田インター",
+      "prefecture": "新潟県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "tonami",
+      "name": "となみ",
+      "prefecture": "富山県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "hakusan",
+      "name": "白山",
+      "prefecture": "石川県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kanazawa",
+      "name": "金沢",
+      "prefecture": "石川県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kanazawaforus",
+      "name": "金沢フォーラス",
+      "prefecture": "石川県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "shinkomatsu",
+      "name": "新小松",
+      "prefecture": "石川県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "suzaka",
+      "name": "須坂",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "matsumoto",
+      "name": "松本",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kakamigahara",
+      "name": "各務原",
+      "prefecture": "岐阜県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "toki",
+      "name": "土岐",
+      "prefecture": "岐阜県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "fujinomiya",
+      "name": "富士宮",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "toyokawa",
+      "name": "豊川",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "toyota",
+      "name": "豊田KiTARA",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "oodaka",
+      "name": "大高",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "nagakute",
+      "name": "長久手",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "nagoyachaya",
+      "name": "名古屋茶屋",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "wonder",
+      "name": "ワンダー",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "okazaki",
+      "name": "岡崎",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "tokoname",
+      "name": "常滑",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kuwana",
+      "name": "桑名",
+      "prefecture": "三重県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "toin",
+      "name": "東員",
+      "prefecture": "三重県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "suzuka",
+      "name": "鈴鹿",
+      "prefecture": "三重県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "tsuminami",
+      "name": "津南",
+      "prefecture": "三重県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "oumihachiman",
+      "name": "近江八幡",
+      "prefecture": "滋賀県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kusatsu",
+      "name": "草津",
+      "prefecture": "滋賀県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "takanohara",
+      "name": "高の原",
+      "prefecture": "京都府"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kumiyama",
+      "name": "久御山",
+      "prefecture": "京都府"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "katsuragawa",
+      "name": "京都桂川",
+      "prefecture": "京都府"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "ibaraki",
+      "name": "茨木",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "shijonawate",
+      "name": "四條畷",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "shinsaibashi",
+      "name": "シアタス心斎橋",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "sennan",
+      "name": "りんくう泉南",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "dainichi",
+      "name": "大日",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "akashi",
+      "name": "明石",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "sanda",
+      "name": "三田ウッディタウン",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kakogawa",
+      "name": "加古川",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "wakayama",
+      "name": "和歌山",
+      "prefecture": "和歌山県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "okayama",
+      "name": "岡山",
+      "prefecture": "岡山県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "hiroshima",
+      "name": "広島",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "seifu",
+      "name": "広島西風新都",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "matsue",
+      "name": "松江",
+      "prefecture": "島根県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "hofu",
+      "name": "防府",
+      "prefecture": "山口県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "utazu",
+      "name": "宇多津",
+      "prefecture": "香川県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "takamatsu",
+      "name": "高松東",
+      "prefecture": "香川県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "ayagawa",
+      "name": "綾川",
+      "prefecture": "香川県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "tokushima",
+      "name": "徳島",
+      "prefecture": "徳島県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "imabari",
+      "name": "今治新都市",
+      "prefecture": "愛媛県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "ohnojo",
+      "name": "大野城",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "tobata",
+      "name": "戸畑",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "fukuoka",
+      "name": "福岡",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "chikushino",
+      "name": "筑紫野",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "sagayamato",
+      "name": "佐賀大和",
+      "prefecture": "佐賀県"
+    },
+    {
+      "chain_id": "aeon",
+      "id": "kumamoto",
+      "name": "熊本",
+      "prefecture": "熊本県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "089",
+      "name": "TOHOシネマズ すすきの",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "toho",
+      "id": "049",
+      "name": "TOHOシネマズ おいらせ下田",
+      "prefecture": "青森県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "050",
+      "name": "TOHOシネマズ 秋田",
+      "prefecture": "秋田県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "078",
+      "name": "TOHOシネマズ 仙台",
+      "prefecture": "宮城県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "081",
+      "name": "TOHOシネマズ 日比谷",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "041",
+      "name": "TOHOシネマズ シャンテ",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "076",
+      "name": "TOHOシネマズ 新宿",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "084",
+      "name": "TOHOシネマズ 池袋",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "073",
+      "name": "TOHOシネマズ 日本橋",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "080",
+      "name": "TOHOシネマズ 上野",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "009",
+      "name": "TOHOシネマズ 六本木ヒルズ",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "043",
+      "name": "TOHOシネマズ 渋谷",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "090",
+      "name": "TOHOシネマズ 大井町",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "040",
+      "name": "TOHOシネマズ 西新井",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "006",
+      "name": "TOHOシネマズ 南大沢",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "012",
+      "name": "TOHOシネマズ 府中",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "085",
+      "name": "TOHOシネマズ 立川立飛",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "029",
+      "name": "TOHOシネマズ 錦糸町（楽天地・オリナス）",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "toho",
+      "id": "018",
+      "name": "TOHOシネマズ ららぽーと船橋",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "003",
+      "name": "TOHOシネマズ 市川コルトンプラザ",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "077",
+      "name": "TOHOシネマズ 柏",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "028",
+      "name": "TOHOシネマズ 八千代緑が丘",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "035",
+      "name": "TOHOシネマズ 流山おおたかの森",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "071",
+      "name": "TOHOシネマズ 市原",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "007",
+      "name": "TOHOシネマズ 海老名",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "008",
+      "name": "TOHOシネマズ 小田原",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "010",
+      "name": "TOHOシネマズ 川崎",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "036",
+      "name": "TOHOシネマズ ららぽーと横浜",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "066",
+      "name": "TOHOシネマズ 上大岡",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "075",
+      "name": "TOHOシネマズ ららぽーと富士見",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "015",
+      "name": "TOHOシネマズ 宇都宮",
+      "prefecture": "栃木県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "024",
+      "name": "TOHOシネマズ ひたちなか",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "025",
+      "name": "TOHOシネマズ 水戸内原",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "067",
+      "name": "TOHOシネマズ 甲府",
+      "prefecture": "山梨県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "091",
+      "name": "TOHOシネマズ 名古屋栄",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "079",
+      "name": "TOHOシネマズ 赤池",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "026",
+      "name": "TOHOシネマズ 津島",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "021",
+      "name": "TOHOシネマズ 東浦",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "016",
+      "name": "TOHOシネマズ 木曽川",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "004",
+      "name": "TOHOシネマズ 浜松",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "039",
+      "name": "TOHOシネマズ サンストリート浜北",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "065",
+      "name": "TOHOシネマズ ららぽーと磐田",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "020",
+      "name": "TOHOシネマズ 岐阜",
+      "prefecture": "岐阜県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "030",
+      "name": "TOHOシネマズ モレラ岐阜",
+      "prefecture": "岐阜県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "053",
+      "name": "TOHOシネマズ ファボーレ富山",
+      "prefecture": "富山県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "054",
+      "name": "TOHOシネマズ 高岡",
+      "prefecture": "富山県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "068",
+      "name": "TOHOシネマズ 上田",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "037",
+      "name": "TOHOシネマズ 梅田",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "toho",
+      "id": "032",
+      "name": "TOHOシネマズ なんば（本館・別館）",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "toho",
+      "id": "005",
+      "name": "TOHOシネマズ 泉北",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "toho",
+      "id": "045",
+      "name": "TOHOシネマズ 鳳",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "toho",
+      "id": "072",
+      "name": "TOHOシネマズ くずはモール",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "toho",
+      "id": "086",
+      "name": "TOHOシネマズ セブンパーク天美",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "toho",
+      "id": "088",
+      "name": "TOHOシネマズ ららぽーと門真",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "toho",
+      "id": "023",
+      "name": "TOHOシネマズ 二条",
+      "prefecture": "京都府"
+    },
+    {
+      "chain_id": "toho",
+      "id": "064",
+      "name": "TOHOシネマズ 西宮OS",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "038",
+      "name": "TOHOシネマズ 伊丹",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "013",
+      "name": "TOHOシネマズ 橿原",
+      "prefecture": "奈良県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "031",
+      "name": "TOHOシネマズ 岡南",
+      "prefecture": "岡山県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "019",
+      "name": "TOHOシネマズ 緑井",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "017",
+      "name": "TOHOシネマズ 高知",
+      "prefecture": "高知県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "048",
+      "name": "TOHOシネマズ 新居浜",
+      "prefecture": "愛媛県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "087",
+      "name": "TOHOシネマズ ららぽーと福岡",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "056",
+      "name": "TOHOシネマズ 天神・ソラリア館",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "069",
+      "name": "TOHOシネマズ 福津",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "022",
+      "name": "TOHOシネマズ 直方",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "046",
+      "name": "TOHOシネマズ 長崎",
+      "prefecture": "長崎県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "083",
+      "name": "TOHOシネマズ 熊本サクラマチ",
+      "prefecture": "熊本県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "014",
+      "name": "TOHOシネマズ 光の森",
+      "prefecture": "熊本県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "027",
+      "name": "TOHOシネマズ はません",
+      "prefecture": "熊本県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "057",
+      "name": "TOHOシネマズ 宇城",
+      "prefecture": "熊本県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "055",
+      "name": "TOHOシネマズ 大分わさだ",
+      "prefecture": "大分県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "074",
+      "name": "TOHOシネマズ アミュプラザおおいた",
+      "prefecture": "大分県"
+    },
+    {
+      "chain_id": "toho",
+      "id": "033",
+      "name": "TOHOシネマズ 与次郎(2026年8月6日で閉館いたしました)",
+      "prefecture": "鹿児島県"
+    },
+    {
+      "chain_id": "united",
+      "id": "sapporo",
+      "name": "ローソン・ユナイテッドシネマ札幌",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "united",
+      "id": "asahikawa",
+      "name": "シネプレックス旭川",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "united",
+      "id": "ogawara",
+      "name": "ユナイテッド・シネマ フォルテ宮城大河原",
+      "prefecture": "宮城県"
+    },
+    {
+      "chain_id": "united",
+      "id": "mito",
+      "name": "ユナイテッド・シネマ水戸",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "united",
+      "id": "tsukuba",
+      "name": "シネプレックスつくば",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "united",
+      "id": "ashikaga",
+      "name": "ユナイテッド・シネマ アシコタウンあしかが",
+      "prefecture": "栃木県"
+    },
+    {
+      "chain_id": "united",
+      "id": "maebashi",
+      "name": "ローソン・ユナイテッドシネマ前橋",
+      "prefecture": "群馬県"
+    },
+    {
+      "chain_id": "united",
+      "id": "urawa",
+      "name": "ユナイテッド・シネマ浦和",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "united",
+      "id": "minamifuruya",
+      "name": "ユナイテッド・シネマウニクス南古谷",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "united",
+      "id": "chichibu",
+      "name": "ユナイテッド・シネマ ウニクス秩父",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "united",
+      "id": "kasukabe",
+      "name": "ユナイテッド・シネマ春日部",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "united",
+      "id": "iruma",
+      "name": "ローソン・ユナイテッドシネマ入間",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "united",
+      "id": "niza",
+      "name": "ユナイテッド・シネマ新座",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "united",
+      "id": "satte",
+      "name": "シネプレックス幸手",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "united",
+      "id": "wakaba",
+      "name": "ユナイテッド・シネマわかば",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "united",
+      "id": "kamisato",
+      "name": "ユナイテッド・シネマウニクス上里",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "united",
+      "id": "makuhari",
+      "name": "ユナイテッド・シネマ幕張",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "united",
+      "id": "matsudo",
+      "name": "ユナイテッド・シネマ テラスモール松戸",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "united",
+      "id": "toyosu",
+      "name": "ユナイテッド・シネマ豊洲",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "united",
+      "id": "ygc",
+      "name": "YEBISU GARDEN CINEMA with UNITED CINEMAS",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "united",
+      "id": "toshimaen",
+      "name": "ユナイテッド・シネマとしまえん",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "united",
+      "id": "minatomirai",
+      "name": "ローソン・ユナイテッドシネマ STYLE-S みなとみらい",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "united",
+      "id": "hiratsuka",
+      "name": "シネプレックス平塚",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "united",
+      "id": "niigata",
+      "name": "ユナイテッド・シネマ新潟",
+      "prefecture": "新潟県"
+    },
+    {
+      "chain_id": "united",
+      "id": "kanazawa",
+      "name": "ユナイテッド・シネマ金沢",
+      "prefecture": "石川県"
+    },
+    {
+      "chain_id": "united",
+      "id": "toyohashi",
+      "name": "ユナイテッド・シネマ豊橋18",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "united",
+      "id": "okazaki",
+      "name": "ローソン・ユナイテッドシネマ岡崎",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "united",
+      "id": "inazawa",
+      "name": "ユナイテッド・シネマ稲沢",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "united",
+      "id": "agui",
+      "name": "ユナイテッド・シネマ阿久比",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "united",
+      "id": "otsu",
+      "name": "ユナイテッド・シネマ大津",
+      "prefecture": "滋賀県"
+    },
+    {
+      "chain_id": "united",
+      "id": "kishiwada",
+      "name": "ローソン・ユナイテッドシネマ岸和田",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "united",
+      "id": "kashihara",
+      "name": "ユナイテッド・シネマ橿原",
+      "prefecture": "奈良県"
+    },
+    {
+      "chain_id": "united",
+      "id": "imabari",
+      "name": "ユナイテッド・シネマフジグラン今治",
+      "prefecture": "愛媛県"
+    },
+    {
+      "chain_id": "united",
+      "id": "kokura",
+      "name": "ローソン・ユナイテッドシネマ小倉",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "united",
+      "id": "canalcity",
+      "name": "ユナイテッド・シネマキャナルシティ13",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "united",
+      "id": "fukuokamomochi",
+      "name": "ユナイテッド・シネマ 福岡ももち",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "united",
+      "id": "nakama",
+      "name": "ユナイテッド・シネマなかま16",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "united",
+      "id": "hisayama",
+      "name": "ユナイテッド・シネマトリアス久山",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "united",
+      "id": "nagasaki",
+      "name": "ローソン・ユナイテッドシネマ長崎",
+      "prefecture": "長崎県"
+    },
+    {
+      "chain_id": "united",
+      "id": "urasoe",
+      "name": "ローソン・ユナイテッドシネマ PARCO CITY 浦添",
+      "prefecture": "沖縄県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "gdcs",
+      "name": "グランドシネマサンシャイン 池袋",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "heiwajima",
+      "name": "平和島",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "yukarigaoka",
+      "name": "ユーカリが丘",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "misato",
+      "name": "三郷",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "tsuchiura",
+      "name": "土浦",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "lalaportnumazu",
+      "name": "ららぽーと沼津",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "kahoku",
+      "name": "かほく",
+      "prefecture": "石川県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "yamatokoriyama",
+      "name": "大和郡山",
+      "prefecture": "奈良県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "shimonoseki",
+      "name": "下関",
+      "prefecture": "山口県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "kinuyama",
+      "name": "衣山",
+      "prefecture": "愛媛県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "shigenobu",
+      "name": "重信",
+      "prefecture": "愛媛県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "masaki",
+      "name": "エミフルMASAKI",
+      "prefecture": "愛媛県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "kitajima",
+      "name": "北島",
+      "prefecture": "徳島県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "iizuka",
+      "name": "飯塚",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "aira",
+      "name": "姶良",
+      "prefecture": "鹿児島県"
+    },
+    {
+      "chain_id": "sunshine",
+      "id": "tomakomai",
+      "name": "苫小牧",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_niigatabandai",
+      "name": "T・ジョイ新潟万代",
+      "prefecture": "新潟県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_nagaoka",
+      "name": "T・ジョイ長岡",
+      "prefecture": "新潟県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "shinjuku_wald9",
+      "name": "新宿バルト9",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_seibu_oizumi",
+      "name": "T・ジョイ SEIBU 大泉",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "tjoy-prince-shinagawa",
+      "name": "T・ジョイ PRINCE 品川",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "yokohama_burg13",
+      "name": "横浜ブルク13",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_yokohama",
+      "name": "T・ジョイ横浜",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_soga",
+      "name": "T・ジョイ蘇我",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "kounosu-cinema",
+      "name": "こうのすシネマ",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_emiterrace_tokorozawa",
+      "name": "T・ジョイ エミテラス所沢",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_umeda",
+      "name": "T・ジョイ梅田",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_kyoto",
+      "name": "T・ジョイ京都",
+      "prefecture": "京都府"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "hiroshima_wald11",
+      "name": "広島バルト11",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_higashihiroshima",
+      "name": "T・ジョイ東広島",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_izumo",
+      "name": "T・ジョイ出雲",
+      "prefecture": "島根県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_hakata",
+      "name": "T・ジョイ博多",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_kurume",
+      "name": "T・ジョイ久留米",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_riverwalk_kitakyusyu",
+      "name": "T・ジョイ リバーウォーク 北九州",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "t-joy_parkplace_oita",
+      "name": "T・ジョイ パークプレイス 大分",
+      "prefecture": "大分県"
+    },
+    {
+      "chain_id": "tjoy",
+      "id": "kagoshima_mitte10",
+      "name": "鹿児島ミッテ10",
+      "prefecture": "鹿児島県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "tomiya",
+      "name": "109シネマズ富谷",
+      "prefecture": "宮城県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "premiumshinjuku",
+      "name": "109シネマズプレミアム新宿",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "sano",
+      "name": "109シネマズ佐野",
+      "prefecture": "栃木県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "shobu",
+      "name": "109シネマズ菖蒲",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "kiba",
+      "name": "109シネマズ木場",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "futakotamagawa",
+      "name": "109シネマズ二子玉川",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "grandberrypark",
+      "name": "109シネマズグランベリーパーク",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "kohoku",
+      "name": "109シネマズ港北",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "kawasaki",
+      "name": "109シネマズ川崎",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "shonan",
+      "name": "109シネマズ湘南",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "yumegaoka",
+      "name": "109シネマズゆめが丘",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "nagoya",
+      "name": "109シネマズ名古屋",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "yokkaichi",
+      "name": "109シネマズ四日市",
+      "prefecture": "三重県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "meiwa",
+      "name": "109シネマズ明和",
+      "prefecture": "三重県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "osaka-expocity",
+      "name": "109シネマズ大阪エキスポシティ",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "minoh",
+      "name": "109シネマズ箕面",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "hatkobe",
+      "name": "109シネマズHAT神戸",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "hiroshima",
+      "name": "109シネマズ広島",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "109cinemas",
+      "id": "saga",
+      "name": "109シネマズ佐賀",
+      "prefecture": "佐賀県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "sendai",
+      "name": "MOVIX仙台",
+      "prefecture": "宮城県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "marunouchi",
+      "name": "丸の内ピカデリー",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "smt",
+      "id": "shinjuku",
+      "name": "新宿ピカデリー",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "smt",
+      "id": "togeki",
+      "name": "東劇",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "smt",
+      "id": "tsukuba",
+      "name": "MOVIXつくば",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "utsunomiya",
+      "name": "MOVIX宇都宮",
+      "prefecture": "栃木県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "isesaki",
+      "name": "MOVIX伊勢崎",
+      "prefecture": "群馬県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "saitama",
+      "name": "MOVIXさいたま",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "kawaguchi",
+      "name": "MOVIX川口",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "kashiwanoha",
+      "name": "MOVIX柏の葉",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "kameari",
+      "name": "MOVIX亀有",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "smt",
+      "id": "akishima",
+      "name": "MOVIX昭島",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "smt",
+      "id": "hashimoto",
+      "name": "MOVIX橋本",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "shimizu",
+      "name": "MOVIX清水",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "miyoshi",
+      "name": "MOVIX三好",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "yao",
+      "name": "MOVIX八尾",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "smt",
+      "id": "amagasaki",
+      "name": "MOVIXあまがさき",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "kyoto",
+      "name": "MOVIX京都",
+      "prefecture": "京都府"
+    },
+    {
+      "chain_id": "smt",
+      "id": "kurashiki",
+      "name": "MOVIX倉敷",
+      "prefecture": "岡山県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "hiezu",
+      "name": "MOVIX日吉津",
+      "prefecture": "鳥取県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "hiroshima",
+      "name": "MOVIX広島駅",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "shunan",
+      "name": "MOVIX周南",
+      "prefecture": "山口県"
+    },
+    {
+      "chain_id": "smt",
+      "id": "kumamoto",
+      "name": "熊本ピカデリー",
+      "prefecture": "熊本県"
+    },
+    {
+      "chain_id": "korona",
+      "id": "kom",
+      "name": "小牧コロナシネマワールド",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "korona",
+      "id": "tok",
+      "name": "豊川コロナシネマワールド",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "korona",
+      "id": "nak",
+      "name": "中川コロナシネマワールド",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "korona",
+      "id": "anj",
+      "name": "安城コロナシネマワールド",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "korona",
+      "id": "fuk",
+      "name": "福井コロナシネマワールド",
+      "prefecture": "福井県"
+    },
+    {
+      "chain_id": "korona",
+      "id": "odw",
+      "name": "小田原コロナシネマワールド",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "korona",
+      "id": "ogk",
+      "name": "大垣コロナシネマワールド",
+      "prefecture": "岐阜県"
+    },
+    {
+      "chain_id": "korona",
+      "id": "fuy",
+      "name": "福山コロナシネマワールド",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "korona",
+      "id": "kok",
+      "name": "小倉コロナシネマワールド",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "korona",
+      "id": "knz",
+      "name": "金沢コロナシネマワールド",
+      "prefecture": "石川県"
+    },
+    {
+      "chain_id": "korona",
+      "id": "laa",
+      "name": "シネマワールド ららぽーと安城",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "ttcg",
+      "id": "human_yurakucho",
+      "name": "ヒューマントラストシネマ有楽町",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "ttcg",
+      "id": "human_shibuya",
+      "name": "ヒューマントラストシネマ渋谷",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "ttcg",
+      "id": "theatre_shinjuku",
+      "name": "テアトル新宿",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "ttcg",
+      "id": "cineka_omori",
+      "name": "キネカ大森",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "ttcg",
+      "id": "ttcg_umeda",
+      "name": "テアトル梅田",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "ttcg",
+      "id": "cinelibre_kobe",
+      "name": "シネ・リーブル神戸",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "uscinemas",
+      "id": "kisarazu",
+      "name": "USシネマ木更津",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "uscinemas",
+      "id": "chiharadai",
+      "name": "USシネマちはら台",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "uscinemas",
+      "id": "chiban",
+      "name": "USシネマ千葉ニュータウン",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "uscinemas",
+      "id": "chibagekijo",
+      "name": "千葉劇場",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "uscinemas",
+      "id": "tsukuba",
+      "name": "USシネマつくば",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "uscinemas",
+      "id": "palnalnashiki",
+      "name": "USシネマパルナ稲敷",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "forum",
+      "id": "morioka",
+      "name": "フォーラム盛岡",
+      "prefecture": "岩手県"
+    },
+    {
+      "chain_id": "forum",
+      "id": "yamagata",
+      "name": "フォーラム山形",
+      "prefecture": "山形県"
+    },
+    {
+      "chain_id": "forum",
+      "id": "solaris",
+      "name": "ソラリス",
+      "prefecture": "山形県"
+    },
+    {
+      "chain_id": "forum",
+      "id": "higashine",
+      "name": "フォーラム東根",
+      "prefecture": "山形県"
+    },
+    {
+      "chain_id": "forum",
+      "id": "sendai",
+      "name": "フォーラム仙台",
+      "prefecture": "宮城県"
+    },
+    {
+      "chain_id": "forum",
+      "id": "fukushima",
+      "name": "フォーラム福島",
+      "prefecture": "福島県"
+    },
+    {
+      "chain_id": "forum",
+      "id": "nasushiobara",
+      "name": "フォーラム那須塩原",
+      "prefecture": "栃木県"
+    },
+    {
+      "chain_id": "kinocinema",
+      "id": "minatomirai",
+      "name": "kino cinéma横浜みなとみらい",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "kinocinema",
+      "id": "tachikawa",
+      "name": "kino cinéma立川髙島屋S.C.館",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "kinocinema",
+      "id": "shinjuku",
+      "name": "kino cinéma新宿",
+      "prefecture": "東京都"
+    },
+    {
+      "chain_id": "kinocinema",
+      "id": "shinsaibashi",
+      "name": "kino cinéma心斎橋",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "kinocinema",
+      "id": "kobekokusai",
+      "name": "kino cinéma神戸国際",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "kinocinema",
+      "id": "tenjin",
+      "name": "kino cinéma天神",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "oscc",
+      "name": "大阪ステーションシティシネマ",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "other",
+      "id": "namba",
+      "name": "なんばパークスシネマ",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "other",
+      "id": "sapporo_cf",
+      "name": "札幌シネマフロンティア",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "other",
+      "id": "midland_sq",
+      "name": "ミッドランドスクエア シネマ",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "midland_sq2",
+      "name": "ミッドランドスクエア シネマ2",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "os_mint_kobe",
+      "name": "OSシネマズミント神戸",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "os_harborland",
+      "name": "OSシネマズ神戸ハーバーランド",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "theaterkino",
+      "name": "シアターキノ",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_taiyo_obihiro",
+      "name": "シネマ太陽帯広",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_taiyo_hakodate",
+      "name": "シネマ太陽函館",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_iris",
+      "name": "シネマアイリス",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_taurus",
+      "name": "シネマトーラス",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "other",
+      "id": "new_chitose_airport",
+      "name": "新千歳空港シアター",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "other",
+      "id": "urakawa_daikokuza",
+      "name": "浦河大黒座",
+      "prefecture": "北海道"
+    },
+    {
+      "chain_id": "other",
+      "id": "le_cinema_quatre",
+      "name": "ル・シネマ・キャトル",
+      "prefecture": "北海道"
+    }
+  ]
+}

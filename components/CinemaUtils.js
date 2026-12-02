@@ -410,3 +410,266 @@ function normalizeAndFilterMovies(rawMovies, options) {
 
   return normalizedMovies;
 }
+
+// 地方ブロック定義 (設定モーダルの地方ピル用)
+var REGION_BLOCKS = [
+  {
+    id: "hokkaido_tohoku",
+    labelJa: "北海道・東北",
+    labelEn: "Hokkaido / Tohoku",
+    prefectures: ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県"]
+  },
+  {
+    id: "kanto",
+    labelJa: "関東",
+    labelEn: "Kanto",
+    prefectures: ["東京都", "神奈川県", "埼玉県", "千葉県", "茨城県", "栃木県", "群馬県"]
+  },
+  {
+    id: "chubu",
+    labelJa: "中部",
+    labelEn: "Chubu",
+    prefectures: ["愛知県", "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県"]
+  },
+  {
+    id: "kinki",
+    labelJa: "近畿",
+    labelEn: "Kinki",
+    prefectures: ["大阪府", "京都府", "兵庫県", "滋賀県", "奈良県", "和歌山県", "三重県"]
+  },
+  {
+    id: "chugoku_shikoku",
+    labelJa: "中国・四国",
+    labelEn: "Chugoku / Shikoku",
+    prefectures: ["広島県", "岡山県", "山口県", "鳥取県", "島根県", "香川県", "愛媛県", "徳島県", "高知県"]
+  },
+  {
+    id: "kyushu_okinawa",
+    labelJa: "九州・沖縄",
+    labelEn: "Kyushu / Okinawa",
+    prefectures: ["福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]
+  }
+];
+
+// 47都道府県メタデータ
+var PREFECTURES_META = {
+  "北海道": { id: "北海道", shortJa: "北海道", nameEn: "Hokkaido", regionId: "hokkaido_tohoku" },
+  "青森県": { id: "青森県", shortJa: "青森", nameEn: "Aomori", regionId: "hokkaido_tohoku" },
+  "岩手県": { id: "岩手県", shortJa: "岩手", nameEn: "Iwate", regionId: "hokkaido_tohoku" },
+  "宮城県": { id: "宮城県", shortJa: "宮城", nameEn: "Miyagi", regionId: "hokkaido_tohoku" },
+  "秋田県": { id: "秋田県", shortJa: "秋田", nameEn: "Akita", regionId: "hokkaido_tohoku" },
+  "山形県": { id: "山形県", shortJa: "山形", nameEn: "Yamagata", regionId: "hokkaido_tohoku" },
+  "福島県": { id: "福島県", shortJa: "福島", nameEn: "Fukushima", regionId: "hokkaido_tohoku" },
+  "茨城県": { id: "茨城県", shortJa: "茨城", nameEn: "Ibaraki", regionId: "kanto" },
+  "栃木県": { id: "栃木県", shortJa: "栃木", nameEn: "Tochigi", regionId: "kanto" },
+  "群馬県": { id: "群馬県", shortJa: "群馬", nameEn: "Gunma", regionId: "kanto" },
+  "埼玉県": { id: "埼玉県", shortJa: "埼玉", nameEn: "Saitama", regionId: "kanto" },
+  "千葉県": { id: "千葉県", shortJa: "千葉", nameEn: "Chiba", regionId: "kanto" },
+  "東京都": { id: "東京都", shortJa: "東京", nameEn: "Tokyo", regionId: "kanto" },
+  "神奈川県": { id: "神奈川県", shortJa: "神奈川", nameEn: "Kanagawa", regionId: "kanto" },
+  "新潟県": { id: "新潟県", shortJa: "新潟", nameEn: "Niigata", regionId: "chubu" },
+  "富山県": { id: "富山県", shortJa: "富山", nameEn: "Toyama", regionId: "chubu" },
+  "石川県": { id: "石川県", shortJa: "石川", nameEn: "Ishikawa", regionId: "chubu" },
+  "福井県": { id: "福井県", shortJa: "福井", nameEn: "Fukui", regionId: "chubu" },
+  "山梨県": { id: "山梨県", shortJa: "山梨", nameEn: "Yamanashi", regionId: "chubu" },
+  "長野県": { id: "長野県", shortJa: "長野", nameEn: "Nagano", regionId: "chubu" },
+  "岐阜県": { id: "岐阜県", shortJa: "岐阜", nameEn: "Gifu", regionId: "chubu" },
+  "静岡県": { id: "静岡県", shortJa: "静岡", nameEn: "Shizuoka", regionId: "chubu" },
+  "愛知県": { id: "愛知県", shortJa: "愛知", nameEn: "Aichi", regionId: "chubu" },
+  "三重県": { id: "三重県", shortJa: "三重", nameEn: "Mie", regionId: "kinki" },
+  "滋賀県": { id: "滋賀県", shortJa: "滋賀", nameEn: "Shiga", regionId: "kinki" },
+  "京都府": { id: "京都府", shortJa: "京都", nameEn: "Kyoto", regionId: "kinki" },
+  "大阪府": { id: "大阪府", shortJa: "大阪", nameEn: "Osaka", regionId: "kinki" },
+  "兵庫県": { id: "兵庫県", shortJa: "兵庫", nameEn: "Hyogo", regionId: "kinki" },
+  "奈良県": { id: "奈良県", shortJa: "奈良", nameEn: "Nara", regionId: "kinki" },
+  "和歌山県": { id: "和歌山県", shortJa: "和歌山", nameEn: "Wakayama", regionId: "kinki" },
+  "鳥取県": { id: "鳥取県", shortJa: "鳥取", nameEn: "Tottori", regionId: "chugoku_shikoku" },
+  "島根県": { id: "島根県", shortJa: "島根", nameEn: "Shimane", regionId: "chugoku_shikoku" },
+  "岡山県": { id: "岡山県", shortJa: "岡山", nameEn: "Okayama", regionId: "chugoku_shikoku" },
+  "広島県": { id: "広島県", shortJa: "広島", nameEn: "Hiroshima", regionId: "chugoku_shikoku" },
+  "山口県": { id: "山口県", shortJa: "山口", nameEn: "Yamaguchi", regionId: "chugoku_shikoku" },
+  "徳島県": { id: "徳島県", shortJa: "徳島", nameEn: "Tokushima", regionId: "chugoku_shikoku" },
+  "香川県": { id: "香川県", shortJa: "香川", nameEn: "Kagawa", regionId: "chugoku_shikoku" },
+  "愛媛県": { id: "愛媛県", shortJa: "愛媛", nameEn: "Ehime", regionId: "chugoku_shikoku" },
+  "高知県": { id: "高知県", shortJa: "高知", nameEn: "Kochi", regionId: "chugoku_shikoku" },
+  "福岡県": { id: "福岡県", shortJa: "福岡", nameEn: "Fukuoka", regionId: "kyushu_okinawa" },
+  "佐賀県": { id: "佐賀県", shortJa: "佐賀", nameEn: "Saga", regionId: "kyushu_okinawa" },
+  "長崎県": { id: "長崎県", shortJa: "長崎", nameEn: "Nagasaki", regionId: "kyushu_okinawa" },
+  "熊本県": { id: "熊本県", shortJa: "熊本", nameEn: "Kumamoto", regionId: "kyushu_okinawa" },
+  "大分県": { id: "大分県", shortJa: "大分", nameEn: "Oita", regionId: "kyushu_okinawa" },
+  "宮崎県": { id: "宮崎県", shortJa: "宮崎", nameEn: "Miyazaki", regionId: "kyushu_okinawa" },
+  "鹿児島県": { id: "鹿児島県", shortJa: "鹿児島", nameEn: "Kagoshima", regionId: "kyushu_okinawa" },
+  "沖縄県": { id: "沖縄県", shortJa: "沖縄", nameEn: "Okinawa", regionId: "kyushu_okinawa" }
+};
+
+var PREFECTURE_NAMES = Object.keys(PREFECTURES_META);
+
+// prefecture フィールド未付与のフォールバック用マッピング (scraper/area.py と同期)
+var UNITED_THEATER_PREFECTURES = {
+  "sapporo": "北海道", "asahikawa": "北海道", "ogawara": "宮城県",
+  "mito": "茨城県", "tsukuba": "茨城県", "ashikaga": "栃木県", "maebashi": "群馬県",
+  "urawa": "埼玉県", "minamifuruya": "埼玉県", "chichibu": "埼玉県", "kasukabe": "埼玉県",
+  "iruma": "埼玉県", "niza": "埼玉県", "satte": "埼玉県", "wakaba": "埼玉県", "kamisato": "埼玉県",
+  "makuhari": "千葉県", "matsudo": "千葉県",
+  "toyosu": "東京都", "ygc": "東京都", "toshimaen": "東京都",
+  "minatomirai": "神奈川県", "hiratsuka": "神奈川県",
+  "niigata": "新潟県", "kanazawa": "石川県",
+  "toyohashi": "愛知県", "okazaki": "愛知県", "inazawa": "愛知県", "agui": "愛知県",
+  "otsu": "滋賀県", "kishiwada": "大阪府", "kashihara": "奈良県", "imabari": "愛媛県",
+  "kokura": "福岡県", "canalcity": "福岡県", "fukuokamomochi": "福岡県", "nakama": "福岡県", "hisayama": "福岡県",
+  "nagasaki": "長崎県", "urasoe": "沖縄県"
+};
+
+var SUNSHINE_THEATER_PREFECTURES = {
+  "gdcs": "東京都", "heiwajima": "東京都", "yukarigaoka": "千葉県", "misato": "埼玉県",
+  "tsuchiura": "茨城県", "lalaportnumazu": "静岡県", "kahoku": "石川県", "yamatokoriyama": "奈良県",
+  "shimonoseki": "山口県", "kinuyama": "愛媛県", "shigenobu": "愛媛県", "masaki": "愛媛県",
+  "kitajima": "徳島県", "iizuka": "福岡県", "aira": "鹿児島県", "tomakomai": "北海道"
+};
+
+function normalizePrefecture(name) {
+  if (!name || typeof name !== "string") return "";
+  var cleaned = name.trim();
+  if (!cleaned) return "";
+  if (PREFECTURES_META[cleaned]) return cleaned;
+  for (var i = 0; i < PREFECTURE_NAMES.length; i++) {
+    var pref = PREFECTURE_NAMES[i];
+    if (pref.indexOf(cleaned) === 0) {
+      return pref;
+    }
+  }
+  return "";
+}
+
+function resolveTheaterPrefecture(chainId, theater) {
+  if (!theater) return "";
+  var explicitPref = normalizePrefecture(theater.prefecture || "");
+  if (explicitPref) return explicitPref;
+  var tid = theater.id || "";
+  if (chainId === "united" && UNITED_THEATER_PREFECTURES[tid]) {
+    return UNITED_THEATER_PREFECTURES[tid];
+  }
+  if (chainId === "sunshine" && SUNSHINE_THEATER_PREFECTURES[tid]) {
+    return SUNSHINE_THEATER_PREFECTURES[tid];
+  }
+  return normalizePrefecture(theater.region || theater.area || "");
+}
+
+function findRegionIdByPrefecture(prefecture) {
+  var norm = normalizePrefecture(prefecture);
+  if (norm && PREFECTURES_META[norm]) {
+    return PREFECTURES_META[norm].regionId;
+  }
+  return "kanto";
+}
+
+function getPrefectureChipLabel(prefecture, count, englishMode) {
+  var meta = PREFECTURES_META[prefecture];
+  var baseName = meta ? (englishMode ? meta.nameEn : meta.shortJa) : (prefecture || "");
+  return baseName + " (" + (count || 0) + ")";
+}
+
+function getPrefectureFullLabel(prefecture, englishMode) {
+  var meta = PREFECTURES_META[prefecture];
+  if (!meta) return prefecture || "";
+  return englishMode ? meta.nameEn : meta.id;
+}
+
+function countTheatersByPrefecture(allCrossTheaters) {
+  var counts = {};
+  for (var i = 0; i < PREFECTURE_NAMES.length; i++) {
+    counts[PREFECTURE_NAMES[i]] = 0;
+  }
+  if (!Array.isArray(allCrossTheaters)) return counts;
+  for (var j = 0; j < allCrossTheaters.length; j++) {
+    var item = allCrossTheaters[j];
+    if (!item) continue;
+    var pref = resolveTheaterPrefecture(item.chain_id || "", item);
+    if (pref && counts[pref] !== undefined) {
+      counts[pref] += 1;
+    }
+  }
+  return counts;
+}
+
+function findPrefectureForSelection(allCrossTheaters, chainId, theaterId, currentTheaterObj) {
+  if (Array.isArray(allCrossTheaters)) {
+    for (var i = 0; i < allCrossTheaters.length; i++) {
+      var item = allCrossTheaters[i];
+      if (item && item.chain_id === chainId && item.id === theaterId) {
+        var p = resolveTheaterPrefecture(chainId, item);
+        if (p) return p;
+      }
+    }
+  }
+  if (currentTheaterObj) {
+    var fallback = resolveTheaterPrefecture(chainId, currentTheaterObj);
+    if (fallback) return fallback;
+  }
+  return "";
+}
+
+function groupCrossTheatersByChain(allCrossTheaters, selectedPrefecture, searchText, englishMode) {
+  if (!Array.isArray(allCrossTheaters)) return [];
+  var targetPref = selectedPrefecture ? normalizePrefecture(selectedPrefecture) : "";
+  var filter = (searchText || "").trim().toLowerCase();
+  var byChain = {};
+
+  for (var i = 0; i < allCrossTheaters.length; i++) {
+    var item = allCrossTheaters[i];
+    if (!item) continue;
+    var cid = item.chain_id || "";
+    var pref = resolveTheaterPrefecture(cid, item);
+    if (targetPref && pref !== targetPref) continue;
+
+    if (filter !== "") {
+      var nameStr = (item.name || "").toLowerCase();
+      var idStr = (item.id || "").toLowerCase();
+      var prefStr = (pref || "").toLowerCase();
+      var chainEntry = findChainEntry(cid);
+      var chainMatch = chainEntry && (
+        (chainEntry.nameJa || "").toLowerCase().indexOf(filter) !== -1 ||
+        (chainEntry.nameEn || "").toLowerCase().indexOf(filter) !== -1 ||
+        (chainEntry.badgeJa || "").toLowerCase().indexOf(filter) !== -1 ||
+        (chainEntry.badgeEn || "").toLowerCase().indexOf(filter) !== -1
+      );
+      if (
+        nameStr.indexOf(filter) === -1 &&
+        idStr.indexOf(filter) === -1 &&
+        prefStr.indexOf(filter) === -1 &&
+        !chainMatch
+      ) {
+        continue;
+      }
+    }
+
+    if (!byChain[cid]) {
+      byChain[cid] = [];
+    }
+    byChain[cid].push(item);
+  }
+
+  var groups = [];
+  var seenChains = {};
+  for (var c = 0; c < AVAILABLE_CHAINS.length; c++) {
+    var chainId = AVAILABLE_CHAINS[c].id;
+    seenChains[chainId] = true;
+    if (byChain[chainId] && byChain[chainId].length > 0) {
+      groups.push({
+        chainId: chainId,
+        chainName: getChainDisplayName(chainId, englishMode),
+        theaters: byChain[chainId]
+      });
+    }
+  }
+  for (var extraId in byChain) {
+    if (!seenChains[extraId] && byChain[extraId] && byChain[extraId].length > 0) {
+      groups.push({
+        chainId: extraId,
+        chainName: getChainDisplayName(extraId, englishMode),
+        theaters: byChain[extraId]
+      });
+    }
+  }
+  return groups;
+}

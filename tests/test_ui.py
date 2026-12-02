@@ -518,6 +518,26 @@ ShellRoot {
             "Movie filter dropdown option must enforce Text.PlainText"
         )
 
+        # SettingsModal.qml の都道府県・系列横断検索関連 Text にも Text.PlainText が設定されていること
+        with open(os.path.join(self.components_dir, "SettingsModal.qml"), encoding="utf-8") as f:
+            settings_view_content = f.read()
+
+        self.assertRegex(
+            settings_view_content,
+            r'Text\s*\{[^}]*getPrefectureChipLabel[^}]*textFormat:\s*Text\.PlainText',
+            "SettingsModal prefecture chip label must enforce Text.PlainText"
+        )
+        self.assertRegex(
+            settings_view_content,
+            r'Text\s*\{[^}]*modelData\.chainName[^}]*textFormat:\s*Text\.PlainText',
+            "SettingsModal chain subheading must enforce Text.PlainText"
+        )
+        self.assertRegex(
+            settings_view_content,
+            r'Text\s*\{\s*id:\s*crossChipLabel[^}]*modelData\.name[^}]*textFormat:\s*Text\.PlainText',
+            "SettingsModal cross theater chip label must enforce Text.PlainText"
+        )
+
     def test_settings_modal_close_and_chain_dropdown(self):
         """SettingsModal の閉じる処理と系列ドロップダウンの高さ上限・スクロール対応を検証"""
         settings_qml_path = os.path.join(self.components_dir, "SettingsModal.qml")
@@ -872,6 +892,46 @@ ShellRoot {
         return;
       }
 
+      // 8. 都道府県正規化・解決・カウント・系列グルーピング
+      if (CinemaUtils.normalizePrefecture("東京") !== "東京都" ||
+          CinemaUtils.normalizePrefecture("京都") !== "京都府" ||
+          CinemaUtils.normalizePrefecture("北海道") !== "北海道" ||
+          CinemaUtils.normalizePrefecture("不明") !== "") {
+        console.log("[TEST_FAIL] normalizePrefecture mismatch");
+        Qt.quit();
+        return;
+      }
+      if (CinemaUtils.resolveTheaterPrefecture("united", { id: "sapporo", name: "UC札幌", region: "北海道地区" }) !== "北海道" ||
+          CinemaUtils.resolveTheaterPrefecture("sunshine", { id: "gdcs", name: "グランドシネマサンシャイン", area: "関東地区" }) !== "東京都" ||
+          CinemaUtils.resolveTheaterPrefecture("aeon", { id: "ebetsu", name: "江別", area: "北海道" }) !== "北海道") {
+        console.log("[TEST_FAIL] resolveTheaterPrefecture mismatch");
+        Qt.quit();
+        return;
+      }
+      var crossSample = [
+        { chain_id: "other", id: "le_cinema_quatre", name: "ル・シネマ・キャトル", prefecture: "北海道" },
+        { chain_id: "aeon", id: "ebetsu", name: "江別", prefecture: "北海道" },
+        { chain_id: "toho", id: "009", name: "TOHOシネマズ 新宿", prefecture: "東京都" }
+      ];
+      var prefCounts = CinemaUtils.countTheatersByPrefecture(crossSample);
+      if (prefCounts["北海道"] !== 2 || prefCounts["東京都"] !== 1 || prefCounts["宮崎県"] !== 0) {
+        console.log("[TEST_FAIL] countTheatersByPrefecture mismatch");
+        Qt.quit();
+        return;
+      }
+      var hokkaidoGroups = CinemaUtils.groupCrossTheatersByChain(crossSample, "北海道", "", false);
+      if (hokkaidoGroups.length !== 2 || hokkaidoGroups[0].chainId !== "aeon" || hokkaidoGroups[1].chainId !== "other") {
+        console.log("[TEST_FAIL] groupCrossTheatersByChain order mismatch");
+        Qt.quit();
+        return;
+      }
+      var chainFilterGroups = CinemaUtils.groupCrossTheatersByChain(crossSample, "北海道", "イオン", false);
+      if (chainFilterGroups.length !== 1 || chainFilterGroups[0].chainId !== "aeon" || chainFilterGroups[0].theaters[0].id !== "ebetsu") {
+        console.log("[TEST_FAIL] groupCrossTheatersByChain keyword search mismatch");
+        Qt.quit();
+        return;
+      }
+
       console.log("[TEST_CINEMA_UTILS_SUCCESS]");
       Qt.quit();
     }
@@ -1110,6 +1170,150 @@ ShellRoot {
             env_overrides={"QT_QPA_PLATFORM": "offscreen"},
         )
         self.assertIn("[TEST_CLOSED_DAY_MESSAGE_SUCCESS]", output)
+        self.assertNotIn("Failed to load configuration", output)
+        self.assertNotIn("Binding loop detected", output)
+
+    def test_settings_modal_prefecture_mode(self):
+        """SettingsModal の都道府県別・系列横断探索モードの同期・グルーピング・地方切替・検索・選択を検証"""
+        qml = """import QtQuick
+import Quickshell
+import "./components"
+
+ShellRoot {
+  FloatingWindow {
+    id: testWindow
+    implicitWidth: 440
+    implicitHeight: 620
+    visible: true
+    property var lastCrossSelection: null
+
+    SettingsModal {
+      id: modal
+      visible: false
+      bar: ({ foreground: "#ffffff", background: "#111111" })
+      filterMode: "prefecture"
+      selectedChain: "other"
+      selectedTheater: "le_cinema_quatre"
+      allCrossTheaters: [
+        { chain_id: "other", id: "le_cinema_quatre", name: "ル・シネマ・キャトル", prefecture: "北海道" },
+        { chain_id: "aeon", id: "asahikawa", name: "旭川駅前", prefecture: "北海道" },
+        { chain_id: "united", id: "asahikawa", name: "シネプレックス旭川", prefecture: "北海道" },
+        { chain_id: "toho", id: "009", name: "TOHOシネマズ 新宿", prefecture: "東京都" },
+        { chain_id: "ttcg", id: "theatre_shinjuku", name: "テアトル新宿", prefecture: "東京都" }
+      ]
+      onCrossTheaterSelected: function(chainId, theaterId, theaterName) {
+        testWindow.lastCrossSelection = { chainId: chainId, theaterId: theaterId, theaterName: theaterName };
+      }
+    }
+
+    function collectSelectedChipNames(item, outList) {
+      if (!item) return;
+      if (item.isSelected === true && item.children) {
+        for (var i = 0; i < item.children.length; i++) {
+          var child = item.children[i];
+          if (child && child.objectName === "" && typeof child.text === "string" && child.text.indexOf("(") === -1 &&
+              child.text !== "📍 都道府県から探す" && child.text !== "🏢 系列から探す") {
+            outList.push(child.text);
+          }
+        }
+      }
+      var kids = item.children || [];
+      for (var j = 0; j < kids.length; j++) {
+        collectSelectedChipNames(kids[j], outList);
+      }
+    }
+
+    Timer {
+      id: step1Timer
+      interval: 100
+      running: true
+      repeat: false
+      onTriggered: {
+        // 1. 現在選択中劇場 (other / le_cinema_quatre) に応じて北海道・北海道東北ブロックが自動選択されること
+        modal.visible = true;
+        step2Timer.start();
+      }
+    }
+
+    Timer {
+      id: step2Timer
+      interval: 100
+      repeat: false
+      onTriggered: {
+        if (modal.selectedPrefecture !== "北海道" || modal.selectedRegion !== "hokkaido_tohoku") {
+          console.log("[TEST_FAIL] Expected 北海道/hokkaido_tohoku, got " + modal.selectedPrefecture + "/" + modal.selectedRegion);
+          Qt.quit();
+          return;
+        }
+
+        // 2. groupedCrossTheaters が AVAILABLE_CHAINS 順 (aeon -> united -> other) でグルーピングされること
+        var groups = modal.groupedCrossTheaters;
+        if (groups.length !== 3 || groups[0].chainId !== "aeon" || groups[1].chainId !== "united" || groups[2].chainId !== "other") {
+          console.log("[TEST_FAIL] Unexpected group order: " + JSON.stringify(groups));
+          Qt.quit();
+          return;
+        }
+
+        // 3. 同一ID (aeon/asahikawa vs united/asahikawa) で別チェーンのチップが誤って選択扱いにならないこと
+        modal.selectedChain = "aeon";
+        modal.selectedTheater = "asahikawa";
+        step3Timer.start();
+      }
+    }
+
+    Timer {
+      id: step3Timer
+      interval: 100
+      repeat: false
+      onTriggered: {
+        var selectedNames = [];
+        testWindow.collectSelectedChipNames(modal, selectedNames);
+        if (selectedNames.indexOf("旭川駅前") === -1 || selectedNames.indexOf("シネプレックス旭川") !== -1) {
+          console.log("[TEST_FAIL] Duplicate ID highlight collision detected: " + JSON.stringify(selectedNames));
+          Qt.quit();
+          return;
+        }
+
+        // 4. 関東ブロックへ切り替えると東京都が自動選択されること
+        modal.selectRegionBlock("kanto");
+        if (modal.selectedRegion !== "kanto" || modal.selectedPrefecture !== "東京都") {
+          console.log("[TEST_FAIL] Expected kanto/東京都, got " + modal.selectedRegion + "/" + modal.selectedPrefecture);
+          Qt.quit();
+          return;
+        }
+
+        // 5. 選択都道府県内でキーワード絞り込みができること (テアトル -> ttcg のみ)
+        modal.theaterSearchText = "テアトル";
+        if (modal.groupedCrossTheaters.length !== 1 || modal.groupedCrossTheaters[0].chainId !== "ttcg") {
+          console.log("[TEST_FAIL] Cross theater keyword search failed");
+          Qt.quit();
+          return;
+        }
+
+        // 6. crossTheaterSelected シグナルの検証
+        modal.crossTheaterSelected("ttcg", "theatre_shinjuku", "テアトル新宿");
+        if (!testWindow.lastCrossSelection ||
+            testWindow.lastCrossSelection.chainId !== "ttcg" ||
+            testWindow.lastCrossSelection.theaterId !== "theatre_shinjuku" ||
+            testWindow.lastCrossSelection.theaterName !== "テアトル新宿") {
+          console.log("[TEST_FAIL] crossTheaterSelected signal mismatch");
+          Qt.quit();
+          return;
+        }
+
+        console.log("[TEST_PREFECTURE_MODE_SUCCESS]");
+        Qt.quit();
+      }
+    }
+  }
+}
+"""
+        output = self.run_qml_test(
+            qml,
+            timeout_sec=5.0,
+            env_overrides={"QT_QPA_PLATFORM": "offscreen"},
+        )
+        self.assertIn("[TEST_PREFECTURE_MODE_SUCCESS]", output)
         self.assertNotIn("Failed to load configuration", output)
         self.assertNotIn("Binding loop detected", output)
 
