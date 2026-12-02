@@ -1,4 +1,4 @@
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import io
 import unittest
 from unittest.mock import patch
@@ -15,15 +15,18 @@ from scraper.providers.other import (
     CinemaTaurusProvider,
     CineticketProvider,
     ImageScheduleProvider,
+    LeCinemaQuatreProvider,
     OsCinemasProvider,
     OtherCinemaProvider,
     SmartTheaterProvider,
     SmtLegacyProvider,
     TheaterKinoProvider,
     build_image_schedule_page_url,
+    build_lecinemaquatre_booking_url,
     clean_cinema_frontier_title,
     determine_smart_theater_seat_status,
     expand_theaterkino_dates,
+    is_lecinemaquatre_closed_date,
     map_cinema_frontier_seat_status,
     map_cineticket_seat_status,
     map_oscinemas_seat_status,
@@ -40,6 +43,8 @@ from scraper.providers.other import (
     parse_cinemataurus_schedule_html,
     parse_cineticket_schedule_html,
     parse_image_schedule_html,
+    parse_lecinemaquatre_movies_metadata,
+    parse_lecinemaquatre_schedule_html,
     parse_oscinemas_schedule_html,
     parse_smart_theater_work_schedule,
     parse_smt_legacy_schedule_html,
@@ -70,6 +75,7 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIn("cinemataurus", ADAPTER_REGISTRY)
         self.assertIn("smart_theater", ADAPTER_REGISTRY)
         self.assertIn("image_schedule", ADAPTER_REGISTRY)
+        self.assertIn("lecinemaquatre", ADAPTER_REGISTRY)
         self.assertIs(ADAPTER_REGISTRY["smt_legacy"], SmtLegacyProvider)
         self.assertIs(ADAPTER_REGISTRY["cinema_frontier"], CinemaFrontierProvider)
         self.assertIs(ADAPTER_REGISTRY["oscinemas"], OsCinemasProvider)
@@ -79,6 +85,7 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIs(ADAPTER_REGISTRY["cinemataurus"], CinemaTaurusProvider)
         self.assertIs(ADAPTER_REGISTRY["smart_theater"], SmartTheaterProvider)
         self.assertIs(ADAPTER_REGISTRY["image_schedule"], ImageScheduleProvider)
+        self.assertIs(ADAPTER_REGISTRY["lecinemaquatre"], LeCinemaQuatreProvider)
         for cls in ADAPTER_REGISTRY.values():
             self.assertTrue(issubclass(cls, BaseCinemaProvider))
 
@@ -132,6 +139,10 @@ class TestOtherCinemaProvider(unittest.TestCase):
         daikoku_info, daikoku_provider = provider._resolve_provider("urakawa_daikokuza")
         self.assertEqual(daikoku_info["adapter"], "image_schedule")
         self.assertIsInstance(daikoku_provider, ImageScheduleProvider)
+
+        lcq_info, lcq_provider = provider._resolve_provider("le_cinema_quatre")
+        self.assertEqual(lcq_info["adapter"], "lecinemaquatre")
+        self.assertIsInstance(lcq_provider, LeCinemaQuatreProvider)
 
     def test_unsupported_adapter_raises_value_error(self):
         provider = OtherCinemaProvider()
@@ -1790,6 +1801,232 @@ class TestOtherCinemaProvider(unittest.TestCase):
             with patch("urllib.request.urlopen", side_effect=http_404):
                 resp_404 = provider.get_schedule_response("urakawa_daikokuza", date(2026, 12, 1))
                 self.assertEqual(resp_404.schedule_images, [])
+        finally:
+            http_404.close()
+
+    def test_lecinemaquatre_booking_url_and_metadata(self):
+        # Google フォーム予約 URL の正規化（クエリ除去）と不正パス/ドメイン拒否
+        self.assertEqual(
+            build_lecinemaquatre_booking_url(
+                "https://docs.google.com/forms/d/e/1FAIpQLSeTestFormId123/viewform?usp=dialog"
+            ),
+            "https://docs.google.com/forms/d/e/1FAIpQLSeTestFormId123/viewform",
+        )
+        self.assertEqual(
+            build_lecinemaquatre_booking_url(
+                "https://docs.google.com/document/d/12345/edit"
+            ),
+            "",
+        )
+        self.assertEqual(
+            build_lecinemaquatre_booking_url(
+                "http://docs.google.com/forms/d/e/1FAIpQLSeTestFormId123/viewform"
+            ),
+            "",
+        )
+        self.assertEqual(
+            build_lecinemaquatre_booking_url(
+                "https://docs.google.com/forms/d/e/../secret/viewform"
+            ),
+            "",
+        )
+        self.assertEqual(
+            build_lecinemaquatre_booking_url("https://evil.example.com/viewform"),
+            "",
+        )
+        self.assertEqual(build_lecinemaquatre_booking_url("#schedule"), "")
+
+        sample_html = """
+        <section id="movie">
+          <div class="movie-item">
+            <div class="movie-title-area title-add-info">
+              <p class="movie-title">愛し合ってるかい？<br><span>忌野清志郎が教えてくれた</span></p>
+              <img class="special-screening-film" src="/images/special-screening-film.png" alt="特別興行作品">
+            </div>
+            <div class="movie-text">
+              <p class="movie-text-extra-top">特別興行作品</p>
+              <ul class="movie-details">
+                <li>2025年／日本／124分</li>
+              </ul>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSeKiyoshiro/viewform?usp=dialog" class="btn btn-reserve">予約</a>
+            </div>
+          </div>
+          <div class="movie-item">
+            <p class="movie-title">スクール・オブ・ロック</p>
+            <ul class="movie-details">
+              <li>2003年／108分／アメリカ</li>
+              <li>原題：School of Rock</li>
+            </ul>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeSchoolOfRock/viewform" class="btn btn-reserve">予約</a>
+          </div>
+          <div class="movie-item">
+            <p class="movie-title">海辺の一日</p>
+            <ul class="movie-details">
+              <li>1983年／167分／台湾</li>
+              <li>原題：海灘的一天</li>
+            </ul>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeBeach/viewform" class="btn btn-reserve">予約</a>
+          </div>
+          <div class="movie-item">
+            <p class="movie-title">恐怖分子</p>
+            <ul class="movie-details">
+              <li>1986年／香港・台湾／109分</li>
+              <li>英題：The Terrorizers</li>
+            </ul>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeTerrorizers/viewform" class="btn btn-reserve">予約</a>
+          </div>
+        </section>
+        """
+        by_key, by_url = parse_lecinemaquatre_movies_metadata(sample_html)
+        kiyoshiro = by_key["愛し合ってるかい?忌野清志郎が教えてくれた"]
+        self.assertEqual(kiyoshiro["runtime_minutes"], 124)
+        self.assertEqual(kiyoshiro["extra_tags"], ["特別興行"])
+        self.assertIsNone(kiyoshiro["movie_title_en"])
+        self.assertEqual(
+            kiyoshiro["booking_url"],
+            "https://docs.google.com/forms/d/e/1FAIpQLSeKiyoshiro/viewform",
+        )
+        self.assertEqual(by_key["スクール・オブ・ロック"]["movie_title_en"], "School of Rock")
+        self.assertIsNone(by_key["海辺の一日"]["movie_title_en"])
+        self.assertEqual(by_key["恐怖分子"]["movie_title_en"], "The Terrorizers")
+        self.assertIn(
+            "https://docs.google.com/forms/d/e/1FAIpQLSeTerrorizers/viewform",
+            by_url,
+        )
+
+    def test_parse_lecinemaquatre_schedule_html_and_cutoff(self):
+        sample_html = """
+        <section id="movie">
+          <div class="movie-item">
+            <p class="movie-title">愛し合ってるかい？<br><span>忌野清志郎が教えてくれた</span></p>
+            <img class="special-screening-film" src="/images/special-screening-film.png" alt="特別興行作品">
+            <ul class="movie-details"><li>2025年／日本／124分</li></ul>
+          </div>
+          <div class="movie-item">
+            <p class="movie-title">恐怖分子</p>
+            <ul class="movie-details">
+              <li>1986年／香港・台湾／109分</li>
+              <li>英題：The Terrorizers</li>
+            </ul>
+          </div>
+        </section>
+        <section id="schedule">
+          <table class="schedule-table">
+            <thead><tr><th>Date</th><th></th><th>Time</th><th>Title</th><th>Reserve</th></tr></thead>
+            <tbody>
+              <tr data-date="2026-11-30">
+                <td data-title="Date">11/30</td>
+                <td data-title="Day-of-week">月</td>
+                <td data-title="Time">15:30〜</td>
+                <td data-title="Title">ハンナ・アーレント</td>
+                <td data-title="Reserve"><a href="https://docs.google.com/forms/d/e/1FAIpQLScHannah/viewform">予約フォーム</a></td>
+              </tr>
+              <tr data-date="2026-12-01">
+                <td data-title="Date">12/1</td>
+                <td data-title="Day-of-week">火</td>
+                <td data-title="Time">10:00〜</td>
+                <td data-title="Title">愛し合ってるかい？　<br class="sp-only">忌野清志郎が教えてくれた<span>※トークイベント</span></td>
+                <td data-title="Reserve"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeKiyoshiro/viewform?usp=dialog">予約フォーム</a></td>
+              </tr>
+              <tr data-date="2026-12-01">
+                <td data-title="Date">12/1</td>
+                <td data-title="Day-of-week">火</td>
+                <td data-title="Time">13:30〜</td>
+                <td data-title="Title">恐怖分子<span>残席わずか</span></td>
+                <td data-title="Reserve"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeTerrorizers/viewform">予約フォーム</a></td>
+              </tr>
+              <tr data-date="2026-12-01">
+                <td data-title="Date">12/1</td>
+                <td data-title="Day-of-week">火</td>
+                <td data-title="Time">16:45〜</td>
+                <td data-title="Title">恐怖分子<span>満席</span></td>
+                <td data-title="Reserve"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeTerrorizers/viewform">予約フォーム</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        """
+        jst = timezone(timedelta(hours=9))
+        # 12/1 10:00 の回は 08:00 以降なので締切 (booking_url=""), 13:30 の回は 11:30 前なので予約可能
+        now_1030 = datetime(2026, 12, 1, 10, 30, tzinfo=jst)
+        movies = parse_lecinemaquatre_schedule_html(
+            html=sample_html,
+            target_date=date(2026, 12, 1),
+            now_jst=now_1030,
+        )
+        self.assertEqual([m.movie_title for m in movies], ["愛し合ってるかい？ 忌野清志郎が教えてくれた", "恐怖分子"])
+
+        m_kiyoshiro, m_terror = movies
+        self.assertEqual(m_kiyoshiro.info_url, "https://lecinemaquatre.com/")
+        self.assertEqual(m_kiyoshiro.screenings[0].start_time, "10:00")
+        self.assertEqual(m_kiyoshiro.screenings[0].end_time, "12:04")
+        self.assertEqual(m_kiyoshiro.screenings[0].booking_url, "")
+        self.assertIn("特別興行", m_kiyoshiro.screenings[0].tags)
+        self.assertIn("トークイベント", m_kiyoshiro.screenings[0].tags)
+
+        self.assertEqual(m_terror.movie_title_en, "The Terrorizers")
+        self.assertEqual(len(m_terror.screenings), 2)
+        s_few, s_full = m_terror.screenings
+        self.assertEqual((s_few.start_time, s_few.end_time, s_few.seat_status), ("13:30", "15:19", SeatStatus.FEW))
+        self.assertEqual(
+            s_few.booking_url,
+            "https://docs.google.com/forms/d/e/1FAIpQLSeTerrorizers/viewform",
+        )
+        self.assertEqual((s_full.start_time, s_full.end_time, s_full.seat_status, s_full.booking_url), ("16:45", "18:34", SeatStatus.FULL, ""))
+
+        # #movie 未掲載の過去作品でも時刻計算失敗せず end_time="" で返ること
+        movies_past = parse_lecinemaquatre_schedule_html(
+            html=sample_html,
+            target_date=date(2026, 11, 30),
+            now_jst=datetime(2026, 11, 30, 10, 0, tzinfo=jst),
+        )
+        self.assertEqual(len(movies_past), 1)
+        self.assertEqual(movies_past[0].movie_title, "ハンナ・アーレント")
+        self.assertEqual(movies_past[0].screenings[0].end_time, "")
+        self.assertEqual(
+            movies_past[0].screenings[0].booking_url,
+            "https://docs.google.com/forms/d/e/1FAIpQLScHannah/viewform",
+        )
+
+        # 公開月内の休映日は message="休館日です"、上映日/未公開将来月/HTTP 404 は message=None
+        self.assertTrue(is_lecinemaquatre_closed_date(sample_html, date(2026, 12, 2)))
+        self.assertFalse(is_lecinemaquatre_closed_date(sample_html, date(2027, 6, 1)))
+        self.assertEqual(
+            parse_lecinemaquatre_schedule_html(html=sample_html, target_date=date(2026, 12, 2), now_jst=now_1030),
+            [],
+        )
+
+        def make_resp(text):
+            r = unittest.mock.MagicMock()
+            r.read.return_value = text.encode("utf-8")
+            r.__enter__.return_value = r
+            r.__exit__.return_value = False
+            return r
+
+        provider = OtherCinemaProvider()
+        with patch("urllib.request.urlopen", side_effect=[make_resp(sample_html)]):
+            closed_resp = provider.get_schedule_response("le_cinema_quatre", date(2026, 12, 2))
+            self.assertEqual(closed_resp.movies, [])
+            self.assertEqual(closed_resp.message, "休館日です")
+
+        with patch("urllib.request.urlopen", side_effect=[make_resp(sample_html)]):
+            open_resp = provider.get_schedule_response("le_cinema_quatre", date(2026, 12, 1))
+            self.assertEqual(len(open_resp.movies), 2)
+            self.assertIsNone(open_resp.message)
+
+        with patch("urllib.request.urlopen", side_effect=[make_resp(sample_html)]):
+            future_resp = provider.get_schedule_response("le_cinema_quatre", date(2027, 6, 1))
+            self.assertEqual(future_resp.movies, [])
+            self.assertIsNone(future_resp.message)
+
+        http_404 = urllib.error.HTTPError(
+            "https://lecinemaquatre.com/", 404, "Not Found", {}, io.BytesIO(b"")
+        )
+        try:
+            with patch("urllib.request.urlopen", side_effect=http_404):
+                resp_404 = provider.get_schedule_response("le_cinema_quatre", date(2026, 12, 1))
+                self.assertEqual(resp_404.movies, [])
+                self.assertIsNone(resp_404.message)
         finally:
             http_404.close()
 

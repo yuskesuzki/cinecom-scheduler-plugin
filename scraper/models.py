@@ -62,6 +62,7 @@ class TheaterScheduleResponse:
     schedule_images: List[str] = field(default_factory=list)
     schedule_period_text: Optional[str] = None
     schedule_source_url: Optional[str] = None
+    message: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)

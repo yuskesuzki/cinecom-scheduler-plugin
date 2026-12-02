@@ -35,6 +35,13 @@ from .image_schedule import (
     parse_image_schedule_html,
     sanitize_schedule_image_url,
 )
+from .lecinemaquatre import (
+    LeCinemaQuatreProvider,
+    build_lecinemaquatre_booking_url,
+    is_lecinemaquatre_closed_date,
+    parse_lecinemaquatre_movies_metadata,
+    parse_lecinemaquatre_schedule_html,
+)
 from .oscinemas import (
     OsCinemasProvider,
     map_oscinemas_seat_status,
@@ -68,6 +75,7 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     CinemaTaurusProvider.ADAPTER_ID: CinemaTaurusProvider,
     SmartTheaterProvider.ADAPTER_ID: SmartTheaterProvider,
     ImageScheduleProvider.ADAPTER_ID: ImageScheduleProvider,
+    LeCinemaQuatreProvider.ADAPTER_ID: LeCinemaQuatreProvider,
 }
 
 
@@ -148,15 +156,18 @@ __all__ = [
     "CinemaTaurusProvider",
     "CineticketProvider",
     "ImageScheduleProvider",
+    "LeCinemaQuatreProvider",
     "OsCinemasProvider",
     "OtherCinemaProvider",
     "SmartTheaterProvider",
     "SmtLegacyProvider",
     "TheaterKinoProvider",
     "build_image_schedule_page_url",
+    "build_lecinemaquatre_booking_url",
     "clean_cinema_frontier_title",
     "determine_smart_theater_seat_status",
     "expand_theaterkino_dates",
+    "is_lecinemaquatre_closed_date",
     "map_cinema_frontier_seat_status",
     "map_cineticket_seat_status",
     "map_oscinemas_seat_status",
@@ -173,6 +184,8 @@ __all__ = [
     "parse_cinemataurus_schedule_html",
     "parse_cineticket_schedule_html",
     "parse_image_schedule_html",
+    "parse_lecinemaquatre_movies_metadata",
+    "parse_lecinemaquatre_schedule_html",
     "parse_oscinemas_schedule_html",
     "parse_smart_theater_work_schedule",
     "parse_smt_legacy_schedule_html",

@@ -110,6 +110,9 @@ class TestCrossTheaterSearch(unittest.TestCase):
         self.assertTrue(
             any(t["chain_id"] == "other" and t["theater_id"] == "urakawa_daikokuza" for t in hokkaido_theaters)
         )
+        self.assertTrue(
+            any(t["chain_id"] == "other" and t["theater_id"] == "le_cinema_quatre" for t in hokkaido_theaters)
+        )
 
         # 愛知県に ミッドランドスクエア シネマ / 2 (other) が含まれること
         aichi_theaters = get_theaters_by_area("愛知県")

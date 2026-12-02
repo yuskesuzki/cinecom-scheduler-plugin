@@ -408,11 +408,59 @@ Column {
     font.pixelSize: Style.font ? Style.font.caption : 12
   }
 
-  // 5. 上映作品リスト
+  // 5. 作品が0件の場合のメッセージ (movieFlickable 外に配置して高さ0クリップを防止)
+  Item {
+    id: emptyStateBox
+    width: parent.width
+    implicitHeight: Style.space(110)
+    height: implicitHeight
+    visible: !rootScheduleView.loading && rootScheduleView.filteredMovies.length === 0 && rootScheduleView.errorMessage === ""
+
+    Column {
+      anchors.centerIn: parent
+      width: parent.width - Style.space(16)
+      spacing: Style.space(6)
+      Text {
+        anchors.horizontalCenter: parent.horizontalCenter
+        text: "🎬"
+        font.pixelSize: 24
+      }
+      Text {
+        width: parent.width
+        horizontalAlignment: Text.AlignHCenter
+        wrapMode: Text.WordWrap
+        text: {
+          if (rootScheduleView.payloadMessage) {
+            if (rootScheduleView.englishMode && rootScheduleView.payloadMessage === "休館日です") {
+              return "Closed"
+            }
+            return rootScheduleView.payloadMessage
+          }
+          if (rootScheduleView.moviesData.length > 0 && rootScheduleView.selectedMovieFilter !== "") {
+            return rootScheduleView.englishMode ? "No showtimes for selected movie" : "選択した作品の上映枠はありません"
+          }
+          if (rootScheduleView.selectedDate === "tomorrow") {
+            return rootScheduleView.englishMode ? "No showtimes available for tomorrow" : "明日の上映作品はありません"
+          } else if (rootScheduleView.showAllDayToday) {
+            return rootScheduleView.englishMode ? "No showtimes available today" : "今日の上映作品はありません"
+          } else {
+            return rootScheduleView.englishMode ? "No upcoming showtimes within window" : "直近の上映作品はありません"
+          }
+        }
+        textFormat: Text.PlainText
+        color: Util.alpha(rootScheduleView.bar ? rootScheduleView.bar.foreground : Color.foreground, 0.6)
+        font.pixelSize: Style.font ? Style.font.body : 12
+      }
+    }
+  }
+
+  // 6. 上映作品リスト
   Flickable {
     id: movieFlickable
     width: parent.width
-    height: Math.min(Style.space(360), movieColumn.implicitHeight)
+    visible: rootScheduleView.filteredMovies.length > 0
+    implicitHeight: Math.min(Style.space(360), movieColumn.implicitHeight)
+    height: implicitHeight
     contentHeight: movieColumn.implicitHeight
     clip: true
     boundsBehavior: Flickable.StopAtBounds
@@ -421,42 +469,6 @@ Column {
 
     ScrollBar.vertical: ScrollBar {
       policy: movieFlickable.contentHeight > movieFlickable.height ? ScrollBar.AlwaysOn : ScrollBar.AsNeeded
-    }
-
-    // 作品が0件の場合
-    Item {
-      width: parent.width
-      height: Style.space(110)
-      visible: !rootScheduleView.loading && rootScheduleView.filteredMovies.length === 0 && rootScheduleView.errorMessage === ""
-
-      Column {
-        anchors.centerIn: parent
-        spacing: Style.space(6)
-        Text {
-          anchors.horizontalCenter: parent.horizontalCenter
-          text: "🎬"
-          font.pixelSize: 24
-        }
-        Text {
-          anchors.horizontalCenter: parent.horizontalCenter
-          text: {
-            if (rootScheduleView.payloadMessage) return rootScheduleView.payloadMessage
-            if (rootScheduleView.moviesData.length > 0 && rootScheduleView.selectedMovieFilter !== "") {
-              return rootScheduleView.englishMode ? "No showtimes for selected movie" : "選択した作品の上映枠はありません"
-            }
-            if (rootScheduleView.selectedDate === "tomorrow") {
-              return rootScheduleView.englishMode ? "No showtimes available for tomorrow" : "明日の上映作品はありません"
-            } else if (rootScheduleView.showAllDayToday) {
-              return rootScheduleView.englishMode ? "No showtimes available today" : "今日の上映作品はありません"
-            } else {
-              return rootScheduleView.englishMode ? "No upcoming showtimes within window" : "直近の上映作品はありません"
-            }
-          }
-          textFormat: Text.PlainText
-          color: Util.alpha(rootScheduleView.bar ? rootScheduleView.bar.foreground : Color.foreground, 0.6)
-          font.pixelSize: Style.font ? Style.font.body : 12
-        }
-      }
     }
 
     Column {

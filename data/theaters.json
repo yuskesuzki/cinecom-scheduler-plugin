@@ -38087,6 +38087,28 @@
               }
             ]
           }
+        },
+        {
+          "id": "le_cinema_quatre",
+          "code": "le_cinema_quatre",
+          "name": "ル・シネマ・キャトル",
+          "region": "北海道",
+          "adapter": "lecinemaquatre",
+          "base_url": "https://lecinemaquatre.com",
+          "official_url": "https://lecinemaquatre.com/",
+          "facility": {
+            "url": "https://lecinemaquatre.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 20,
+                "seats": {
+                  "一般座席": 20
+                }
+              }
+            ]
+          }
         }
       ]
     }

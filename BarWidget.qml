@@ -155,6 +155,9 @@ BarWidget {
     if (root.hasImageSchedule) {
       return englishMode ? "Timetable" : "時刻表"
     }
+    if (!root.isImageScheduleMode && root.payloadMessage === "休館日です") {
+      return englishMode ? "Closed" : "休館日"
+    }
     return englishMode ? "0 movies" : "0本"
   }
 
@@ -873,6 +876,8 @@ BarWidget {
         onDateChanged: function(newDate) {
           root.selectedDate = newDate
           root.rawMoviesData = []
+          root.moviesData = []
+          root.payloadMessage = ""
           root.selectedMovieFilter = ""
           root.movieFilterDropdownOpen = false
           root.refresh()

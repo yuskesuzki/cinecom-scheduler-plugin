@@ -212,10 +212,70 @@ Column {
   }
 
   // 4. 検索結果リスト
+  // 0件表示 (searchFlickable 外に配置して高さ0クリップを防止)
+  Item {
+    id: searchEmptyStateBox
+    width: parent.width
+    implicitHeight: Style.space(120)
+    height: implicitHeight
+    visible: !rootSearchResultView.loading && rootSearchResultView.groupedTheaters.length === 0 && rootSearchResultView.errorMessage === ""
+
+    Column {
+      anchors.centerIn: parent
+      width: parent.width - Style.space(16)
+      spacing: Style.space(8)
+
+      Text {
+        anchors.horizontalCenter: parent.horizontalCenter
+        text: "🎬"
+        font.pixelSize: 26
+      }
+
+      Text {
+        width: parent.width
+        horizontalAlignment: Text.AlignHCenter
+        wrapMode: Text.WordWrap
+        text: rootSearchResultView.englishMode
+          ? "No showtimes found for the specified conditions"
+          : "指定された条件に一致する上映回は見つかりませんでした"
+        textFormat: Text.PlainText
+        color: Util.alpha(rootSearchResultView.bar ? rootSearchResultView.bar.foreground : Color.foreground, 0.7)
+        font.pixelSize: Style.font ? Style.font.body : 12
+      }
+
+      Rectangle {
+        anchors.horizontalCenter: parent.horizontalCenter
+        radius: Style.space(4)
+        color: retryHover.containsMouse ? Color.accent : Util.alpha(rootSearchResultView.bar ? rootSearchResultView.bar.foreground : Color.foreground, 0.1)
+        implicitWidth: retryTxt.implicitWidth + Style.space(16)
+        implicitHeight: Style.space(26)
+
+        Text {
+          id: retryTxt
+          anchors.centerIn: parent
+          text: rootSearchResultView.englishMode ? "🔍 Change Search Conditions" : "🔍 条件を変えて再検索"
+          color: retryHover.containsMouse ? Color.background : (rootSearchResultView.bar ? rootSearchResultView.bar.foreground : Color.foreground)
+          font.pixelSize: Style.font ? Style.font.caption : 11
+          font.bold: true
+        }
+
+        MouseArea {
+          id: retryHover
+          anchors.fill: parent
+          hoverEnabled: true
+          cursorShape: Qt.PointingHandCursor
+          onClicked: rootSearchResultView.rerunSearchRequested()
+        }
+      }
+    }
+  }
+
   Flickable {
     id: searchFlickable
     width: parent.width
-    height: Math.min(Style.space(380), theaterGroupCol.implicitHeight)
+    visible: rootSearchResultView.groupedTheaters.length > 0
+    implicitHeight: Math.min(Style.space(380), theaterGroupCol.implicitHeight)
+    height: implicitHeight
     contentHeight: theaterGroupCol.implicitHeight
     clip: true
     boundsBehavior: Flickable.StopAtBounds
@@ -224,58 +284,6 @@ Column {
 
     ScrollBar.vertical: ScrollBar {
       policy: searchFlickable.contentHeight > searchFlickable.height ? ScrollBar.AlwaysOn : ScrollBar.AsNeeded
-    }
-
-    // 0件表示
-    Item {
-      width: parent.width
-      height: Style.space(120)
-      visible: !rootSearchResultView.loading && rootSearchResultView.groupedTheaters.length === 0 && rootSearchResultView.errorMessage === ""
-
-      Column {
-        anchors.centerIn: parent
-        spacing: Style.space(8)
-
-        Text {
-          anchors.horizontalCenter: parent.horizontalCenter
-          text: "🎬"
-          font.pixelSize: 26
-        }
-
-        Text {
-          anchors.horizontalCenter: parent.horizontalCenter
-          text: rootSearchResultView.englishMode
-            ? "No showtimes found for the specified conditions"
-            : "指定された条件に一致する上映回は見つかりませんでした"
-          color: Util.alpha(rootSearchResultView.bar ? rootSearchResultView.bar.foreground : Color.foreground, 0.7)
-          font.pixelSize: Style.font ? Style.font.body : 12
-        }
-
-        Rectangle {
-          anchors.horizontalCenter: parent.horizontalCenter
-          radius: Style.space(4)
-          color: retryHover.containsMouse ? Color.accent : Util.alpha(rootSearchResultView.bar ? rootSearchResultView.bar.foreground : Color.foreground, 0.1)
-          implicitWidth: retryTxt.implicitWidth + Style.space(16)
-          implicitHeight: Style.space(26)
-
-          Text {
-            id: retryTxt
-            anchors.centerIn: parent
-            text: rootSearchResultView.englishMode ? "🔍 Change Search Conditions" : "🔍 条件を変えて再検索"
-            color: retryHover.containsMouse ? Color.background : (rootSearchResultView.bar ? rootSearchResultView.bar.foreground : Color.foreground)
-            font.pixelSize: Style.font ? Style.font.caption : 11
-            font.bold: true
-          }
-
-          MouseArea {
-            id: retryHover
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: rootSearchResultView.rerunSearchRequested()
-          }
-        }
-      }
     }
 
     // 劇場グループリスト

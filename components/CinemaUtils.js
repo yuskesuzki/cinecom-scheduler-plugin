@@ -56,6 +56,8 @@ var ALLOWED_CINEMA_DOMAINS = [
   "cts-theater.hokkaido-airports.com",
   "www.daikokuza.com",
   "image.jimcdn.com",
+  "lecinemaquatre.com",
+  "docs.google.com",
   "cinema.korona.co.jp",
   "login.member.korona.co.jp",
   "reserve.smart-theater.com",

@@ -1038,6 +1038,81 @@ ShellRoot {
         self.assertNotIn("Failed to load configuration", output)
         self.assertNotIn("Binding loop detected", output)
 
+    def test_movie_schedule_view_closed_day_message(self):
+        """MovieScheduleView.qml で payloadMessage='休館日です' の日英表示切替を検証"""
+        qml = """import QtQuick
+import Quickshell
+import "./components"
+
+ShellRoot {
+  FloatingWindow {
+    id: testWindow
+    implicitWidth: 440
+    implicitHeight: 520
+    visible: true
+
+    MovieScheduleView {
+      id: view
+      width: 416
+      visible: true
+      bar: ({ foreground: "#ffffff", background: "#111111" })
+      englishMode: false
+      selectedDate: "today"
+      loading: false
+      errorMessage: ""
+      payloadMessage: "休館日です"
+      moviesData: []
+      filteredMovies: []
+    }
+
+    function hasVisibleText(item, expected) {
+      if (!item || !item.visible || item.height <= 0) return false;
+      if (item.text === expected) return true;
+      var kids = item.children || [];
+      for (var i = 0; i < kids.length; i++) {
+        if (hasVisibleText(kids[i], expected)) return true;
+      }
+      return false;
+    }
+
+    Timer {
+      id: checkTimer
+      interval: 100
+      running: true
+      repeat: false
+      onTriggered: {
+        if (view.implicitHeight < 150) {
+          console.log("[TEST_FAIL] Expected view.implicitHeight >= 150, got: " + view.implicitHeight);
+          Qt.quit();
+          return;
+        }
+        if (!testWindow.hasVisibleText(view, "休館日です")) {
+          console.log("[TEST_FAIL] Expected visible Japanese closed-day message '休館日です'");
+          Qt.quit();
+          return;
+        }
+        view.englishMode = true;
+        if (!testWindow.hasVisibleText(view, "Closed")) {
+          console.log("[TEST_FAIL] Expected visible English closed-day message 'Closed'");
+          Qt.quit();
+          return;
+        }
+        console.log("[TEST_CLOSED_DAY_MESSAGE_SUCCESS]");
+        Qt.quit();
+      }
+    }
+  }
+}
+"""
+        output = self.run_qml_test(
+            qml,
+            timeout_sec=5.0,
+            env_overrides={"QT_QPA_PLATFORM": "offscreen"},
+        )
+        self.assertIn("[TEST_CLOSED_DAY_MESSAGE_SUCCESS]", output)
+        self.assertNotIn("Failed to load configuration", output)
+        self.assertNotIn("Binding loop detected", output)
+
 
 if __name__ == "__main__":
     unittest.main()
