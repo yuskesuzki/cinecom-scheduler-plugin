@@ -44,6 +44,8 @@ ALLOWED_DOMAINS: Set[str] = {
     "image.jimcdn.com",
     "lecinemaquatre.com",
     "docs.google.com",
+    "saihoku-cinema.com",
+    "www.saihoku-cinema.com",
     "cinema.korona.co.jp",
     "login.member.korona.co.jp",
     "reserve.smart-theater.com",

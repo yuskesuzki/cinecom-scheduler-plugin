@@ -42,6 +42,7 @@ from scraper.providers.other import (
     parse_cinemataurus_period,
     parse_cinemataurus_schedule_html,
     parse_cineticket_schedule_html,
+    parse_image_schedule_details,
     parse_image_schedule_html,
     parse_lecinemaquatre_movies_metadata,
     parse_lecinemaquatre_schedule_html,
@@ -139,6 +140,10 @@ class TestOtherCinemaProvider(unittest.TestCase):
         daikoku_info, daikoku_provider = provider._resolve_provider("urakawa_daikokuza")
         self.assertEqual(daikoku_info["adapter"], "image_schedule")
         self.assertIsInstance(daikoku_provider, ImageScheduleProvider)
+
+        wakkanai_info, wakkanai_provider = provider._resolve_provider("tjoy_wakkanai")
+        self.assertEqual(wakkanai_info["adapter"], "image_schedule")
+        self.assertIsInstance(wakkanai_provider, ImageScheduleProvider)
 
         lcq_info, lcq_provider = provider._resolve_provider("le_cinema_quatre")
         self.assertEqual(lcq_info["adapter"], "lecinemaquatre")
@@ -1803,6 +1808,79 @@ class TestOtherCinemaProvider(unittest.TestCase):
                 self.assertEqual(resp_404.schedule_images, [])
         finally:
             http_404.close()
+
+    def test_tjoy_wakkanai_smartslider_image_schedule(self):
+        """T・ジョイ稚内の Smart Slider 3 画像・期間ラベル抽出とその他画像除外を検証"""
+        saihoku_html = """
+        <html>
+          <body>
+            <header><img src="https://saihoku-cinema.com/wp-content/uploads/2021/04/logo_wakkanai-2.gif" /></header>
+            <article class="group post-2277 page">
+              <div class="n2-ss-slider" id="n2-ss-2">
+                <div class="n2-ss-slide-backgrounds">
+                  <div class="n2-ss-slide-background" data-public-id="1">
+                    <div class="n2-ss-slide-background-image">
+                      <picture><img src="//saihoku-cinema.com/wp-content/uploads/2021/04/20261125152448_00001-scaled.jpg" /></picture>
+                    </div>
+                  </div>
+                  <div class="n2-ss-slide-background" data-public-id="2">
+                    <div class="n2-ss-slide-background-image">
+                      <picture><img src="//saihoku-cinema.com/wp-content/uploads/2021/04/20261201222422_00001-scaled.jpg" /></picture>
+                    </div>
+                  </div>
+                </div>
+                <div class="n2-ss-slider-4">
+                  <div class="n2-ss-slide" data-slide-public-id="1" data-title="11月27日(金)～12月3日(木)"></div>
+                  <div class="n2-ss-slide" data-slide-public-id="2" data-title="12月4日(金)～12月10日(木)"></div>
+                </div>
+                <div class="n2-ss-slider-controls">
+                  <img src="data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=" />
+                </div>
+              </div>
+              <figure class="wp-block-image">
+                <img src="https://saihoku-cinema.com/wp-content/uploads/2021/04/%E3%81%8A%E5%BE%97%E8%A1%A8-.gif" />
+              </figure>
+            </article>
+          </body>
+        </html>
+        """
+
+        images, labels, period_text = parse_image_schedule_details(
+            saihoku_html, base_url="https://saihoku-cinema.com"
+        )
+        self.assertEqual(
+            images,
+            [
+                "https://saihoku-cinema.com/wp-content/uploads/2021/04/20261125152448_00001-scaled.jpg",
+                "https://saihoku-cinema.com/wp-content/uploads/2021/04/20261201222422_00001-scaled.jpg",
+            ],
+        )
+        self.assertEqual(labels, ["11月27日(金)~12月3日(木)", "12月4日(金)~12月10日(木)"])
+        self.assertEqual(period_text, "11月27日(金)~12月3日(木)")
+
+        def make_resp(text):
+            r = unittest.mock.MagicMock()
+            r.read.return_value = text.encode("utf-8")
+            r.__enter__.return_value = r
+            r.__exit__.return_value = False
+            return r
+
+        provider = OtherCinemaProvider()
+        with patch("urllib.request.urlopen", side_effect=[make_resp(saihoku_html)]) as mock_open:
+            resp = provider.get_schedule_response("tjoy_wakkanai", date(2026, 12, 2))
+            self.assertEqual(mock_open.call_count, 1)
+            self.assertEqual(
+                mock_open.call_args[0][0].full_url,
+                "https://saihoku-cinema.com/cinemaschedule",
+            )
+            self.assertEqual(resp.chain_id, "other")
+            self.assertEqual(resp.theater_id, "tjoy_wakkanai")
+            self.assertEqual(resp.theater_name, "T・ジョイ稚内")
+            self.assertEqual(resp.movies, [])
+            self.assertEqual(resp.schedule_images, images)
+            self.assertEqual(resp.schedule_image_labels, labels)
+            self.assertEqual(resp.schedule_period_text, "11月27日(金)~12月3日(木)")
+            self.assertEqual(resp.schedule_source_url, "https://saihoku-cinema.com/cinemaschedule")
 
     def test_lecinemaquatre_booking_url_and_metadata(self):
         # Google フォーム予約 URL の正規化（クエリ除去）と不正パス/ドメイン拒否

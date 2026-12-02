@@ -1188,6 +1188,49 @@
         ]
       },
       "prefecture": "北海道"
+    },
+    {
+      "id": "tjoy_wakkanai",
+      "code": "tjoy_wakkanai",
+      "name": "T・ジョイ稚内",
+      "region": "北海道",
+      "adapter": "image_schedule",
+      "base_url": "https://saihoku-cinema.com",
+      "schedule_path": "cinemaschedule",
+      "official_url": "https://saihoku-cinema.com/",
+      "facility": {
+        "url": "https://saihoku-cinema.com/facility/",
+        "screens": [
+          {
+            "name": "シアター1",
+            "features": [],
+            "total_seats": 65,
+            "seats": {
+              "一般座席": 65,
+              "車椅子席": 1
+            }
+          },
+          {
+            "name": "シアター2",
+            "features": [],
+            "total_seats": 85,
+            "seats": {
+              "一般座席": 85,
+              "車椅子席": 1
+            }
+          },
+          {
+            "name": "シアター3",
+            "features": [],
+            "total_seats": 97,
+            "seats": {
+              "一般座席": 97,
+              "車椅子席": 1
+            }
+          }
+        ]
+      },
+      "prefecture": "北海道"
     }
   ]
 }

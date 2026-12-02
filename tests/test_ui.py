@@ -992,7 +992,12 @@ ShellRoot {
       scheduleImages: [
         "https://image.jimcdn.com/app/cms/image/transf/none/path/s78/image/test1/version/1/image.jpg",
         "https://evil.example.com/malicious.jpg",
-        "https://www.daikokuza.com/schedule/page2.png"
+        "https://saihoku-cinema.com/wp-content/uploads/2021/04/20261125152448_00001-scaled.jpg"
+      ]
+      scheduleImageLabels: [
+        "11/28(土)〜12/4(金)",
+        "",
+        "12/5(土)〜12/11(金)"
       ]
       schedulePeriodText: "11/28(土)〜12/4(金)"
       scheduleSourceUrl: "https://www.daikokuza.com/%E4%B8%8A%E6%98%A0%E4%BA%88%E5%AE%9A-%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB"
@@ -1061,11 +1066,21 @@ ShellRoot {
           Qt.quit();
           return;
         }
+        if (view.activeSlidePeriodText !== "") {
+          console.log("[TEST_FAIL] Empty label for index 1 should produce empty activeSlidePeriodText");
+          Qt.quit();
+          return;
+        }
 
-        // 4. 3枚目 (www.daikokuza.com) は許可されること + 外部URL・設備シグナル発火確認
+        // 4. 3枚目 (saihoku-cinema.com) は許可され、スライド別ラベルが切り替わること + 外部URL・設備シグナル発火確認
         view.currentImageIndex = 2;
         if (view.safeCurrentImageUrl !== view.scheduleImages[2]) {
-          console.log("[TEST_FAIL] Valid daikokuza image should be accepted");
+          console.log("[TEST_FAIL] Valid saihoku-cinema image should be accepted");
+          Qt.quit();
+          return;
+        }
+        if (view.activeSlidePeriodText !== "12/5(土)〜12/11(金)") {
+          console.log("[TEST_FAIL] Expected activeSlidePeriodText to switch to 12/5(土)〜12/11(金), got: " + view.activeSlidePeriodText);
           Qt.quit();
           return;
         }

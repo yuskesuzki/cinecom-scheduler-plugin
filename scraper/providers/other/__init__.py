@@ -32,6 +32,7 @@ from .cineticket import (
 from .image_schedule import (
     ImageScheduleProvider,
     build_image_schedule_page_url,
+    parse_image_schedule_details,
     parse_image_schedule_html,
     sanitize_schedule_image_url,
 )
@@ -183,6 +184,7 @@ __all__ = [
     "parse_cinemataurus_period",
     "parse_cinemataurus_schedule_html",
     "parse_cineticket_schedule_html",
+    "parse_image_schedule_details",
     "parse_image_schedule_html",
     "parse_lecinemaquatre_movies_metadata",
     "parse_lecinemaquatre_schedule_html",

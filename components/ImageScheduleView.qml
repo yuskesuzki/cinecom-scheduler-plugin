@@ -17,6 +17,7 @@ Column {
   property string errorMessage: ""
   property string payloadMessage: ""
   property var scheduleImages: []
+  property var scheduleImageLabels: []
   property string schedulePeriodText: ""
   property string scheduleSourceUrl: ""
   property var theaterObj: null
@@ -78,6 +79,13 @@ Column {
     return res.ok ? res.url : ""
   }
 
+  readonly property string activeSlidePeriodText: (
+    Array.isArray(rootImageView.scheduleImageLabels)
+    && rootImageView.currentImageIndex >= 0
+    && rootImageView.currentImageIndex < rootImageView.scheduleImageLabels.length
+    && rootImageView.scheduleImageLabels[rootImageView.currentImageIndex]
+  ) ? String(rootImageView.scheduleImageLabels[rootImageView.currentImageIndex]) : ""
+
   readonly property var theaterScreens: {
     if (rootImageView.theaterObj && rootImageView.theaterObj.facility && Array.isArray(rootImageView.theaterObj.facility.screens)) {
       return rootImageView.theaterObj.facility.screens
@@ -93,8 +101,8 @@ Column {
     Text {
       Layout.fillWidth: true
       textFormat: Text.PlainText
-      text: rootImageView.schedulePeriodText !== ""
-        ? ("🗓 " + rootImageView.schedulePeriodText)
+      text: (rootImageView.activeSlidePeriodText !== "" ? rootImageView.activeSlidePeriodText : rootImageView.schedulePeriodText) !== ""
+        ? ("🗓 " + (rootImageView.activeSlidePeriodText !== "" ? rootImageView.activeSlidePeriodText : rootImageView.schedulePeriodText))
         : (rootImageView.englishMode ? "🗓 Official Timetable (Image)" : "🗓 公式タイムテーブル（画像）")
       color: Util.alpha(rootImageView.bar ? rootImageView.bar.foreground : Color.foreground, 0.85)
       font.pixelSize: Style.font ? Style.font.caption : 12
@@ -238,7 +246,20 @@ Column {
           id: tabLabel
           anchors.centerIn: parent
           textFormat: Text.PlainText
-          text: rootImageView.englishMode ? ("Image " + (index + 1)) : ("画像 " + (index + 1))
+          text: {
+            var slideLabel = (
+              Array.isArray(rootImageView.scheduleImageLabels)
+              && index >= 0
+              && index < rootImageView.scheduleImageLabels.length
+              && rootImageView.scheduleImageLabels[index]
+            ) ? String(rootImageView.scheduleImageLabels[index]) : ""
+            if (slideLabel !== "") {
+              return rootImageView.englishMode
+                ? ("Image " + (index + 1) + " (" + slideLabel + ")")
+                : slideLabel
+            }
+            return rootImageView.englishMode ? ("Image " + (index + 1)) : ("画像 " + (index + 1))
+          }
           color: parent.isSelected ? Color.background : (rootImageView.bar ? rootImageView.bar.foreground : Color.foreground)
           font.pixelSize: Style.font ? Style.font.caption : 10
           font.bold: parent.isSelected

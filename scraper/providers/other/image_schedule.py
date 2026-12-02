@@ -1,6 +1,6 @@
 from datetime import date
 import re
-from typing import List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 import unicodedata
 import urllib.parse
 
@@ -11,10 +11,23 @@ from ..html_utils import clean_text, extract_balanced_elements, get_attr
 
 _CONTROL_CHARS_RE = re.compile(r"[\x00-\x1f\x7f]")
 _ALLOWED_IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp", ".gif")
+_MAX_SCHEDULE_IMAGES = 12
 _ARCHIVE_LINK_RE = re.compile(r"20\d{2}年の(?:手書き|上映)スケジュール")
 _DATE_RANGE_RE = re.compile(
     r"\d{1,2}\s*[月/]\s*\d{1,2}\s*日?(?:\s*\([^)]*\))?\s*[~〜～\-⇒→]+\s*"
     r"(?:\d{1,2}\s*[月/]\s*)?\d{1,2}\s*日?(?:\s*\([^)]*\))?"
+)
+_SMARTSLIDER_CONTAINER_RE = re.compile(
+    r'<div\b([^>]*\bclass=["\'](?:[^"\']*\s)?n2-ss-slider(?:\s[^"\']*)?["\'][^>]*)>',
+    re.IGNORECASE,
+)
+_SMARTSLIDER_BG_RE = re.compile(
+    r'<div\b([^>]*\bclass=["\'](?:[^"\']*\s)?n2-ss-slide-background(?:\s[^"\']*)?["\'][^>]*)>',
+    re.IGNORECASE,
+)
+_SMARTSLIDER_SLIDE_RE = re.compile(
+    r'<div\b([^>]*\bclass=["\'](?:[^"\']*\s)?n2-ss-slide(?:\s[^"\']*)?["\'][^>]*)>',
+    re.IGNORECASE,
 )
 
 
@@ -264,18 +277,103 @@ def _extract_period_text(content_html: str) -> Optional[str]:
     return None
 
 
-def parse_image_schedule_html(
+def _normalize_slide_label(raw_label: str) -> str:
+    """Smart Slider のスライドタイトル等を安全に正規化・長さ制限する。"""
+    if not raw_label or _CONTROL_CHARS_RE.search(raw_label):
+        return ""
+    norm = unicodedata.normalize("NFKC", clean_text(raw_label)).strip()
+    if not norm or _CONTROL_CHARS_RE.search(norm):
+        return ""
+    return norm[:80]
+
+
+def _parse_smartslider_slides(
+    content_html: str, base_url: str
+) -> Tuple[List[str], List[str]]:
+    """
+    Smart Slider 3 (n2-ss-slider) からスライド画像 URL と各スライドの期間ラベルを抽出する。
+    """
+    slider_containers = extract_balanced_elements(
+        content_html, "div", _SMARTSLIDER_CONTAINER_RE
+    )
+    if not slider_containers:
+        return [], []
+
+    images: List[str] = []
+    labels: List[str] = []
+    seen = set()
+
+    for _, slider_html in slider_containers:
+        label_by_id: Dict[str, str] = {}
+        ordered_labels: List[str] = []
+
+        for idx, (slide_attrs, _) in enumerate(
+            extract_balanced_elements(slider_html, "div", _SMARTSLIDER_SLIDE_RE)
+        ):
+            label = _normalize_slide_label(get_attr(slide_attrs, "data-title"))
+            ordered_labels.append(label)
+            pub_id = get_attr(slide_attrs, "data-slide-public-id")
+            if pub_id and pub_id not in label_by_id:
+                label_by_id[pub_id] = label
+            elif str(idx + 1) not in label_by_id:
+                label_by_id[str(idx + 1)] = label
+
+        bg_blocks = extract_balanced_elements(slider_html, "div", _SMARTSLIDER_BG_RE)
+        for idx, (bg_attrs, bg_inner) in enumerate(bg_blocks):
+            if len(images) >= _MAX_SCHEDULE_IMAGES:
+                break
+            pub_id = get_attr(bg_attrs, "data-public-id")
+            slide_label = label_by_id.get(pub_id, "")
+            if not slide_label and idx < len(ordered_labels):
+                slide_label = ordered_labels[idx]
+
+            for raw_cand in _extract_image_candidates_from_block(bg_inner):
+                safe_url = sanitize_schedule_image_url(raw_cand, base_url=base_url)
+                if safe_url and safe_url not in seen:
+                    seen.add(safe_url)
+                    images.append(safe_url)
+                    labels.append(slide_label)
+                    break
+
+        if len(images) >= _MAX_SCHEDULE_IMAGES:
+            break
+
+    return images, labels
+
+
+def parse_image_schedule_details(
     html: str,
     base_url: str,
     content_container_id: str = "content_area",
-) -> Tuple[List[str], Optional[str]]:
+) -> Tuple[List[str], List[str], Optional[str]]:
     """
-    画像ベースの上映スケジュールページ HTML から安全な画像 URL 一覧と期間テキストを抽出する。
+    画像ベースの上映スケジュールページ HTML から安全な画像 URL 一覧・画像別ラベル・期間テキストを抽出する。
     """
     if not html or not html.strip():
-        return [], None
+        return [], [], None
 
     content_html = _extract_main_content_html(html, content_container_id)
+
+    slider_images, slider_labels = _parse_smartslider_slides(
+        content_html, base_url=base_url
+    )
+    if slider_images:
+        has_any_label = any(bool(lbl) for lbl in slider_labels)
+        image_labels = slider_labels if has_any_label else []
+        period_text: Optional[str] = None
+        for lbl in image_labels:
+            if lbl and _DATE_RANGE_RE.search(lbl):
+                period_text = lbl
+                break
+        if not period_text:
+            for lbl in image_labels:
+                if lbl:
+                    period_text = lbl
+                    break
+        if not period_text:
+            period_text = _extract_period_text(content_html)
+        return slider_images, image_labels, period_text
+
     figures = extract_balanced_elements(
         content_html,
         "figure",
@@ -292,6 +390,8 @@ def parse_image_schedule_html(
     images: List[str] = []
     seen = set()
     for block_html in blocks:
+        if len(images) >= _MAX_SCHEDULE_IMAGES:
+            break
         for raw_cand in _extract_image_candidates_from_block(block_html):
             safe_url = sanitize_schedule_image_url(raw_cand, base_url=base_url)
             if safe_url and safe_url not in seen:
@@ -300,6 +400,22 @@ def parse_image_schedule_html(
                 break
 
     period_text = _extract_period_text(content_html)
+    return images, [], period_text
+
+
+def parse_image_schedule_html(
+    html: str,
+    base_url: str,
+    content_container_id: str = "content_area",
+) -> Tuple[List[str], Optional[str]]:
+    """
+    画像ベースの上映スケジュールページ HTML から安全な画像 URL 一覧と期間テキストを抽出する。
+    """
+    images, _, period_text = parse_image_schedule_details(
+        html,
+        base_url=base_url,
+        content_container_id=content_container_id,
+    )
     return images, period_text
 
 
@@ -341,7 +457,7 @@ class ImageScheduleProvider(BaseCinemaProvider):
         html = self._fetch_html(
             schedule_url, encoding="utf-8", context=safe_theater
         )
-        images, period_text = parse_image_schedule_html(
+        images, image_labels, period_text = parse_image_schedule_details(
             html,
             base_url=base_url,
             content_container_id=container_id,
@@ -354,6 +470,7 @@ class ImageScheduleProvider(BaseCinemaProvider):
             target_date=target_date.isoformat(),
             movies=[],
             schedule_images=images,
+            schedule_image_labels=image_labels,
             schedule_period_text=period_text,
             schedule_source_url=schedule_url,
         )

@@ -32,6 +32,7 @@ BarWidget {
   property var rawMoviesData: []
   property var moviesData: []
   property var scheduleImages: []
+  property var scheduleImageLabels: []
   property string schedulePeriodText: ""
   property string scheduleSourceUrl: ""
   readonly property bool hasImageSchedule: Array.isArray(root.scheduleImages) && root.scheduleImages.length > 0
@@ -226,6 +227,7 @@ BarWidget {
           root.theaterDisplayName = payload.theater_name || payload.theater || root.selectedTheater
           root.rawMoviesData = payload.movies || []
           root.scheduleImages = Array.isArray(payload.schedule_images) ? payload.schedule_images : []
+          root.scheduleImageLabels = Array.isArray(payload.schedule_image_labels) ? payload.schedule_image_labels : []
           root.schedulePeriodText = payload.schedule_period_text || ""
           root.scheduleSourceUrl = payload.schedule_source_url || ""
           root.payloadMessage = payload.message || ""
@@ -559,6 +561,7 @@ BarWidget {
     root.rawMoviesData = []
     root.moviesData = []
     root.scheduleImages = []
+    root.scheduleImageLabels = []
     root.schedulePeriodText = ""
     root.scheduleSourceUrl = ""
     root.errorMessage = ""
@@ -576,6 +579,7 @@ BarWidget {
     rawMoviesData = []
     moviesData = []
     scheduleImages = []
+    scheduleImageLabels = []
     schedulePeriodText = ""
     scheduleSourceUrl = ""
     errorMessage = ""
@@ -594,6 +598,7 @@ BarWidget {
     rawMoviesData = []
     moviesData = []
     scheduleImages = []
+    scheduleImageLabels = []
     schedulePeriodText = ""
     scheduleSourceUrl = ""
     errorMessage = ""
@@ -992,6 +997,7 @@ BarWidget {
         errorMessage: root.errorMessage
         payloadMessage: root.payloadMessage
         scheduleImages: root.scheduleImages
+        scheduleImageLabels: root.scheduleImageLabels
         schedulePeriodText: root.schedulePeriodText
         scheduleSourceUrl: root.scheduleSourceUrl
         theaterObj: root.findCurrentTheater()

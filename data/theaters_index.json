@@ -2051,6 +2051,12 @@
       "id": "le_cinema_quatre",
       "name": "ル・シネマ・キャトル",
       "prefecture": "北海道"
+    },
+    {
+      "chain_id": "other",
+      "id": "tjoy_wakkanai",
+      "name": "T・ジョイ稚内",
+      "prefecture": "北海道"
     }
   ]
 }
