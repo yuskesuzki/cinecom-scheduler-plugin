@@ -1746,6 +1746,104 @@
         ]
       },
       "prefecture": "山形県"
+    },
+    {
+      "id": "cinema_rione_furukawa",
+      "code": "cinema_rione_furukawa",
+      "name": "シネマ・リオーネ古川",
+      "region": "宮城県",
+      "adapter": "cinema_rione",
+      "base_url": "http://www.cinema-rione.jp",
+      "official_url": "http://www.cinema-rione.jp/",
+      "facility": {
+        "url": "http://www.cinema-rione.jp/gaiyou/gaiyou.htm",
+        "screens": [
+          {
+            "name": "シアター1",
+            "features": [],
+            "total_seats": 305,
+            "seats": {
+              "一般座席": 303,
+              "車椅子席": 2
+            },
+            "sound": "TMCN.dts / SRD-EX"
+          },
+          {
+            "name": "シアター2",
+            "features": [],
+            "total_seats": 132,
+            "seats": {
+              "一般座席": 131,
+              "車椅子席": 1
+            },
+            "sound": "dts / SRD-EX"
+          },
+          {
+            "name": "シアター3",
+            "features": [],
+            "total_seats": 114,
+            "seats": {
+              "一般座席": 113,
+              "車椅子席": 1
+            },
+            "sound": "dts / SRD-EX"
+          },
+          {
+            "name": "シアター4",
+            "features": [],
+            "total_seats": 114,
+            "seats": {
+              "一般座席": 113,
+              "車椅子席": 1
+            },
+            "sound": "dts / SRD-EX"
+          },
+          {
+            "name": "シアター5",
+            "features": [],
+            "total_seats": 236,
+            "seats": {
+              "一般座席": 235,
+              "車椅子席": 1
+            },
+            "sound": "TMCN.dts / SRD-EX"
+          },
+          {
+            "name": "シアター6",
+            "features": [],
+            "total_seats": 116,
+            "seats": {
+              "一般座席": 115,
+              "車椅子席": 1
+            },
+            "sound": "dts / SRD-EX"
+          }
+        ]
+      },
+      "prefecture": "宮城県"
+    },
+    {
+      "id": "theater_kinematica",
+      "code": "theater_kinematica",
+      "name": "シアターキネマティカ",
+      "region": "宮城県",
+      "adapter": "official_link",
+      "base_url": "https://www.r-ishinomaki.com",
+      "official_url": "https://www.r-ishinomaki.com/kinematica",
+      "facility": {
+        "url": "https://www.r-ishinomaki.com/kinematica",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": [],
+            "total_seats": 30,
+            "seats": {
+              "一般座席": 30
+            }
+          }
+        ]
+      },
+      "prefecture": "宮城県"
     }
   ]
 }

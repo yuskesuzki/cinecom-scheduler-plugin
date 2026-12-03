@@ -86,11 +86,17 @@ ALLOWED_DOMAINS: Set[str] = {
     "tsuruokamachikine.sboticket.net",
     "www.machikine.net",
     "machikine.net",
+    "www.cinema-rione.jp",
+    "cinema-rione.jp",
+    "www.r-ishinomaki.com",
+    "r-ishinomaki.com",
 }
 
 # 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)
 LEGACY_HTTP_ALLOWED_DOMAINS: Set[str] = {
     "onariza.oodate.or.jp",
+    "www.cinema-rione.jp",
+    "cinema-rione.jp",
 }
 
 # 制御文字の検出パターン

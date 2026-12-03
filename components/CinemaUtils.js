@@ -99,12 +99,18 @@ var ALLOWED_CINEMA_DOMAINS = [
   "www.movieon.jp",
   "tsuruokamachikine.sboticket.net",
   "www.machikine.net",
-  "machikine.net"
+  "machikine.net",
+  "www.cinema-rione.jp",
+  "cinema-rione.jp",
+  "www.r-ishinomaki.com",
+  "r-ishinomaki.com"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)
 var LEGACY_HTTP_CINEMA_DOMAINS = [
-  "onariza.oodate.or.jp"
+  "onariza.oodate.or.jp",
+  "www.cinema-rione.jp",
+  "cinema-rione.jp"
 ];
 
 function findChainEntry(chainId) {

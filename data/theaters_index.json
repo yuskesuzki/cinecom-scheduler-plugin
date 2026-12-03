@@ -2129,6 +2129,18 @@
       "id": "tsuruoka_machikine",
       "name": "鶴岡まちなかキネマ",
       "prefecture": "山形県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_rione_furukawa",
+      "name": "シネマ・リオーネ古川",
+      "prefecture": "宮城県"
+    },
+    {
+      "chain_id": "other",
+      "id": "theater_kinematica",
+      "name": "シアターキネマティカ",
+      "prefecture": "宮城県"
     }
   ]
 }

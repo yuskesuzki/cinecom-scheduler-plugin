@@ -15,6 +15,7 @@ from scraper.providers.other import (
     CinemaDictProvider,
     CinemaFrontierProvider,
     CinemaIrisProvider,
+    CinemaRioneProvider,
     CinemaTaurusProvider,
     CinemaVillage8Provider,
     CineticketProvider,
@@ -36,9 +37,11 @@ from scraper.providers.other import (
     build_morioka_lumiere_info_url,
     clean_alve_movie_title,
     clean_cinema_frontier_title,
+    clean_cinema_rione_title,
     determine_smart_theater_seat_status,
     expand_theaterkino_dates,
     is_chugeki_closed_date,
+    is_cinema_rione_closed_date,
     is_cinemadict_closed_date,
     is_lecinemaquatre_closed_date,
     is_morioka_lumiere_closed_date,
@@ -56,6 +59,7 @@ from scraper.providers.other import (
     parse_alve_schedule_json,
     parse_chugeki_schedule_html,
     parse_cinema_frontier_schedule_html,
+    parse_cinema_rione_schedule_html,
     parse_cinemadict_schedule_html,
     parse_cinemairis_period,
     parse_cinemairis_schedule_html,
@@ -115,6 +119,7 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIn("official_link", ADAPTER_REGISTRY)
         self.assertIn("alve_theater", ADAPTER_REGISTRY)
         self.assertIn("sboticket", ADAPTER_REGISTRY)
+        self.assertIn("cinema_rione", ADAPTER_REGISTRY)
         self.assertIs(ADAPTER_REGISTRY["smt_legacy"], SmtLegacyProvider)
         self.assertIs(ADAPTER_REGISTRY["cinema_frontier"], CinemaFrontierProvider)
         self.assertIs(ADAPTER_REGISTRY["oscinemas"], OsCinemasProvider)
@@ -133,6 +138,7 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIs(ADAPTER_REGISTRY["official_link"], OfficialLinkProvider)
         self.assertIs(ADAPTER_REGISTRY["alve_theater"], AlveTheaterProvider)
         self.assertIs(ADAPTER_REGISTRY["sboticket"], SboTicketProvider)
+        self.assertIs(ADAPTER_REGISTRY["cinema_rione"], CinemaRioneProvider)
         for cls in ADAPTER_REGISTRY.values():
             self.assertTrue(issubclass(cls, BaseCinemaProvider))
 
@@ -3282,6 +3288,169 @@ class TestYamagataTheaters(unittest.TestCase):
             )
             self.assertEqual(resp_unannounced.movies, [])
             self.assertIsNone(resp_unannounced.message)
+
+
+class TestMiyagiTheaters(unittest.TestCase):
+    def test_cinema_rione_schedule_parsing_multi_screen_and_legacy_http(self):
+        from scraper.sanitizer import UnsafeUrlError, build_safe_url
+
+        self.assertEqual(
+            clean_cinema_rione_title("汝、星のごとく&lt;PG12&gt;"),
+            "汝、星のごとく",
+        )
+        self.assertEqual(
+            clean_cinema_rione_title("バイオハザード&lt;R15＋&gt;【吹替】"),
+            "バイオハザード【吹替】",
+        )
+
+        # ネストした <table><tr>...</tr></table> を2列目に含む view_today.cgi HTML + 複数スクリーン統合
+        sample_html = """
+        <table width="800"><tr><td>
+          <table width="100%" cellspacing="1" cellpadding="0">
+            <tr><td colspan="7"><font size="4">12月 3日（木）</font></td></tr>
+            <tr><td bgcolor="#bbbbff"><font size="3">ゴジラ-0.0</font> <font size="2">(140分)</font></td></tr>
+            <tr>
+              <td align="center">1</td>
+              <td><table border="0"><tr><td><img src="./data/a.jpg"></td><td><a href="https://godzilla.example/">info</a></td></tr></table></td>
+              <td colspan="5">
+                <div><font size="2">9:50<br>～12:10</font></div>
+                <div><font size="2">15:10<br>～17:30</font></div>
+              </td>
+            </tr>
+            <tr><td bgcolor="#bbbbff"><font size="3">汝、星のごとく&lt;PG12&gt;</font> <font size="2">(140分)</font></td></tr>
+            <tr>
+              <td align="center">3</td>
+              <td><table border="0"><tr><td><img src="./data/b.jpg"></td></tr></table></td>
+              <td colspan="5">
+                <div><font size="2">12:25<br>～14:45</font></div>
+              </td>
+            </tr>
+            <tr><td bgcolor="#bbbbff"><font size="3">ゴジラ-0.0</font> <font size="2">(140分)</font></td></tr>
+            <tr>
+              <td align="center">5</td>
+              <td><table border="0"><tr><td><img src="./data/a.jpg"></td></tr></table></td>
+              <td colspan="5">
+                <div><font size="2">10:50<br>～13:10</font></div>
+              </td>
+            </tr>
+            <tr><td bgcolor="#bbbbff"><font size="3">バイオハザード&lt;R15＋&gt;【吹替】</font> <font size="2">(100分)</font></td></tr>
+            <tr>
+              <td align="center">4</td>
+              <td><table border="0"><tr><td><img src="./data/c.jpg"></td></tr></table></td>
+              <td colspan="5">
+                <div><font size="2">21:05<br>～22:45</font></div>
+              </td>
+            </tr>
+          </table>
+        </td></tr></table>
+        """
+
+        movies = parse_cinema_rione_schedule_html(
+            html=sample_html,
+            target_date=date(2026, 12, 3),
+            theater_id="cinema_rione_furukawa",
+            info_url="http://www.cinema-rione.jp/",
+        )
+        self.assertEqual(
+            [m.movie_title for m in movies],
+            ["ゴジラ-0.0", "汝、星のごとく", "バイオハザード【吹替】"],
+        )
+        m_godzilla = movies[0]
+        self.assertEqual(m_godzilla.info_url, "http://www.cinema-rione.jp/")
+        self.assertEqual(
+            [(s.screen_name, s.start_time, s.end_time, s.seat_status, s.booking_url) for s in m_godzilla.screenings],
+            [
+                ("シアター1", "09:50", "12:10", SeatStatus.UNKNOWN, ""),
+                ("シアター5", "10:50", "13:10", SeatStatus.UNKNOWN, ""),
+                ("シアター1", "15:10", "17:30", SeatStatus.UNKNOWN, ""),
+            ],
+        )
+        self.assertEqual(movies[1].screenings[0].screen_name, "シアター3")
+        self.assertEqual(movies[2].screenings[0].screen_name, "シアター4")
+
+        # 日付ヘッダ不一致時は空リスト
+        self.assertEqual(
+            parse_cinema_rione_schedule_html(sample_html, date(2026, 12, 4)),
+            [],
+        )
+
+        # 元旦等のネスト <font color=#ff0000> ヘッダでも日付抽出できること
+        holiday_html = """
+        <table width="100%">
+          <tr><td colspan="7"><font size="4">1月<font color="#ff0000"> 1日（金）</font></font></td></tr>
+          <tr><td bgcolor="#bbbbff"><font size="3">特別上映作品</font> <font size="2">(90分)</font></td></tr>
+          <tr><td>2</td><td><table border="0"><tr><td>x</td></tr></table></td><td colspan="5">10:00 ～ 11:30</td></tr>
+        </table>
+        """
+        holiday_movies = parse_cinema_rione_schedule_html(
+            holiday_html, date(2026, 1, 1)
+        )
+        self.assertEqual(len(holiday_movies), 1)
+        self.assertEqual(
+            (holiday_movies[0].screenings[0].screen_name, holiday_movies[0].screenings[0].start_time),
+            ("シアター2", "10:00"),
+        )
+
+        # 未発表の空スケジュール日 vs 明示的な休館日表記の切り分け
+        unannounced_html = """
+        <table width="100%">
+          <tr><td colspan="7"><font size="4">12月25日（金）</font></td></tr>
+        </table>
+        """
+        closed_html = """
+        <table width="100%">
+          <tr><td colspan="7"><font size="4">12月25日（金）</font></td></tr>
+          <tr><td colspan="7">本日は法定点検のため休館日となります。</td></tr>
+        </table>
+        """
+        self.assertFalse(is_cinema_rione_closed_date(unannounced_html, date(2026, 12, 25)))
+        self.assertTrue(is_cinema_rione_closed_date(closed_html, date(2026, 12, 25)))
+
+        provider = OtherCinemaProvider()
+        with patch.object(CinemaRioneProvider, "_fetch_html", return_value=closed_html):
+            resp_closed = provider.get_schedule_response(
+                "cinema_rione_furukawa", date(2026, 12, 25)
+            )
+            self.assertEqual(resp_closed.movies, [])
+            self.assertEqual(resp_closed.message, "休館日です")
+
+        with patch.object(
+            CinemaRioneProvider, "_fetch_html", return_value=unannounced_html
+        ):
+            resp_empty = provider.get_schedule_response(
+                "cinema_rione_furukawa", date(2026, 12, 25)
+            )
+            self.assertEqual(resp_empty.movies, [])
+            self.assertIsNone(resp_empty.message)
+
+        # レガシーHTTP例外は www.cinema-rione.jp のみ許可、r-ishinomaki.com の http:// は拒否
+        self.assertEqual(
+            build_safe_url(
+                "http://www.cinema-rione.jp/main/view_today.cgi",
+                query_params={"date": "20261203"},
+            ),
+            "http://www.cinema-rione.jp/main/view_today.cgi?date=20261203",
+        )
+        with self.assertRaises(UnsafeUrlError):
+            build_safe_url("http://www.r-ishinomaki.com/kinematica")
+
+    def test_theater_kinematica_official_link_no_network_calls(self):
+        provider = OtherCinemaProvider()
+        with patch(
+            "urllib.request.urlopen",
+            side_effect=AssertionError("OfficialLinkProvider must not perform network requests"),
+        ):
+            self.assertEqual(
+                provider.fetch_movies("theater_kinematica", date(2026, 12, 3)), []
+            )
+            resp = provider.get_schedule_response(
+                "theater_kinematica", date(2026, 12, 3)
+            )
+            self.assertEqual(resp.movies, [])
+            self.assertEqual(
+                resp.schedule_source_url, "https://www.r-ishinomaki.com/kinematica"
+            )
+            self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
 
 
 if __name__ == "__main__":

@@ -23,6 +23,12 @@ from .cinema_frontier import (
     normalize_cinema_frontier_screen_name,
     parse_cinema_frontier_schedule_html,
 )
+from .cinema_rione import (
+    CinemaRioneProvider,
+    clean_cinema_rione_title,
+    is_cinema_rione_closed_date,
+    parse_cinema_rione_schedule_html,
+)
 from .cinemadict import (
     CinemaDictProvider,
     build_cinemadict_info_url,
@@ -131,6 +137,7 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     OfficialLinkProvider.ADAPTER_ID: OfficialLinkProvider,
     AlveTheaterProvider.ADAPTER_ID: AlveTheaterProvider,
     SboTicketProvider.ADAPTER_ID: SboTicketProvider,
+    CinemaRioneProvider.ADAPTER_ID: CinemaRioneProvider,
 }
 
 
@@ -211,6 +218,7 @@ __all__ = [
     "CinemaDictProvider",
     "CinemaFrontierProvider",
     "CinemaIrisProvider",
+    "CinemaRioneProvider",
     "CinemaTaurusProvider",
     "CinemaVillage8Provider",
     "CineticketProvider",
@@ -232,9 +240,11 @@ __all__ = [
     "build_morioka_lumiere_info_url",
     "clean_alve_movie_title",
     "clean_cinema_frontier_title",
+    "clean_cinema_rione_title",
     "determine_smart_theater_seat_status",
     "expand_theaterkino_dates",
     "is_chugeki_closed_date",
+    "is_cinema_rione_closed_date",
     "is_cinemadict_closed_date",
     "is_lecinemaquatre_closed_date",
     "is_morioka_lumiere_closed_date",
@@ -252,6 +262,7 @@ __all__ = [
     "parse_alve_schedule_json",
     "parse_chugeki_schedule_html",
     "parse_cinema_frontier_schedule_html",
+    "parse_cinema_rione_schedule_html",
     "parse_cinemadict_schedule_html",
     "parse_cinemairis_period",
     "parse_cinemairis_schedule_html",

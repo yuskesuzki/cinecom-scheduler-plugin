@@ -812,6 +812,13 @@ ShellRoot {
         Qt.quit();
         return;
       }
+      if (!CinemaUtils.validateExternalUrl("http://www.cinema-rione.jp/").ok ||
+          !CinemaUtils.validateExternalUrl("https://www.r-ishinomaki.com/kinematica").ok ||
+          CinemaUtils.validateExternalUrl("http://www.r-ishinomaki.com/kinematica").reason !== "non_https") {
+        console.log("[TEST_FAIL] Miyagi theater URL validation mismatch");
+        Qt.quit();
+        return;
+      }
       if (CinemaUtils.validateExternalUrl("https://evil.example.com/").reason !== "unauthorized_domain") {
         console.log("[TEST_FAIL] Unauthorized domain should fail");
         Qt.quit();
