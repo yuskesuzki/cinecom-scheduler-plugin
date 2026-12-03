@@ -10,6 +10,7 @@ from scraper.providers import get_provider
 from scraper.providers.base import BaseCinemaProvider
 from scraper.providers.other import (
     ADAPTER_REGISTRY,
+    ChugekiProvider,
     CinemaDictProvider,
     CinemaFrontierProvider,
     CinemaIrisProvider,
@@ -18,6 +19,9 @@ from scraper.providers.other import (
     CineticketProvider,
     ImageScheduleProvider,
     LeCinemaQuatreProvider,
+    MoriokaLumiereProvider,
+    OFFICIAL_LINK_MESSAGE,
+    OfficialLinkProvider,
     OsCinemasProvider,
     OtherCinemaProvider,
     ShochikuAmzeProvider,
@@ -27,11 +31,14 @@ from scraper.providers.other import (
     build_cinemadict_info_url,
     build_image_schedule_page_url,
     build_lecinemaquatre_booking_url,
+    build_morioka_lumiere_info_url,
     clean_cinema_frontier_title,
     determine_smart_theater_seat_status,
     expand_theaterkino_dates,
+    is_chugeki_closed_date,
     is_cinemadict_closed_date,
     is_lecinemaquatre_closed_date,
+    is_morioka_lumiere_closed_date,
     is_shochiku_amze_closed_date,
     map_cinema_frontier_seat_status,
     map_cineticket_seat_status,
@@ -40,6 +47,7 @@ from scraper.providers.other import (
     normalize_cinema_frontier_screen_name,
     normalize_cineticket_screen_name,
     normalize_smart_theater_screen_name,
+    parse_chugeki_schedule_html,
     parse_cinema_frontier_schedule_html,
     parse_cinemadict_schedule_html,
     parse_cinemairis_period,
@@ -55,6 +63,7 @@ from scraper.providers.other import (
     parse_image_schedule_html,
     parse_lecinemaquatre_movies_metadata,
     parse_lecinemaquatre_schedule_html,
+    parse_morioka_lumiere_schedule_html,
     parse_oscinemas_schedule_html,
     parse_shochiku_amze_schedule_html,
     parse_smart_theater_work_schedule,
@@ -63,6 +72,7 @@ from scraper.providers.other import (
     parse_theaterkino_schedule_html,
     resolve_shochiku_amze_month_day,
     sanitize_schedule_image_url,
+    validate_chugeki_booking_url,
 )
 
 
@@ -91,6 +101,9 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIn("shochiku_amze", ADAPTER_REGISTRY)
         self.assertIn("cinemadict", ADAPTER_REGISTRY)
         self.assertIn("cinemavillage8", ADAPTER_REGISTRY)
+        self.assertIn("chugeki", ADAPTER_REGISTRY)
+        self.assertIn("morioka_lumiere", ADAPTER_REGISTRY)
+        self.assertIn("official_link", ADAPTER_REGISTRY)
         self.assertIs(ADAPTER_REGISTRY["smt_legacy"], SmtLegacyProvider)
         self.assertIs(ADAPTER_REGISTRY["cinema_frontier"], CinemaFrontierProvider)
         self.assertIs(ADAPTER_REGISTRY["oscinemas"], OsCinemasProvider)
@@ -104,6 +117,9 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIs(ADAPTER_REGISTRY["shochiku_amze"], ShochikuAmzeProvider)
         self.assertIs(ADAPTER_REGISTRY["cinemadict"], CinemaDictProvider)
         self.assertIs(ADAPTER_REGISTRY["cinemavillage8"], CinemaVillage8Provider)
+        self.assertIs(ADAPTER_REGISTRY["chugeki"], ChugekiProvider)
+        self.assertIs(ADAPTER_REGISTRY["morioka_lumiere"], MoriokaLumiereProvider)
+        self.assertIs(ADAPTER_REGISTRY["official_link"], OfficialLinkProvider)
         for cls in ADAPTER_REGISTRY.values():
             self.assertTrue(issubclass(cls, BaseCinemaProvider))
 
@@ -177,6 +193,19 @@ class TestOtherCinemaProvider(unittest.TestCase):
         cv8_info, cv8_provider = provider._resolve_provider("cinemavillage8")
         self.assertEqual(cv8_info["adapter"], "cinemavillage8")
         self.assertIsInstance(cv8_provider, CinemaVillage8Provider)
+
+        chugeki_info, chugeki_provider = provider._resolve_provider("morioka_chugeki")
+        self.assertEqual(chugeki_info["adapter"], "chugeki")
+        self.assertIsInstance(chugeki_provider, ChugekiProvider)
+
+        lumiere_info, lumiere_provider = provider._resolve_provider("morioka_lumiere")
+        self.assertEqual(lumiere_info["adapter"], "morioka_lumiere")
+        self.assertIsInstance(lumiere_provider, MoriokaLumiereProvider)
+
+        for ol_tid in ("ichinoseki_cineplaza", "cinema_de_aeru"):
+            ol_info, ol_provider = provider._resolve_provider(ol_tid)
+            self.assertEqual(ol_info["adapter"], "official_link")
+            self.assertIsInstance(ol_provider, OfficialLinkProvider)
 
     def test_unsupported_adapter_raises_value_error(self):
         provider = OtherCinemaProvider()
@@ -2518,6 +2547,236 @@ class TestAomoriTheaters(unittest.TestCase):
                 )
         finally:
             http_404.close()
+
+
+class TestIwateTheaters(unittest.TestCase):
+    def test_chugeki_schedule_booking_and_closed_days(self):
+        self.assertEqual(
+            validate_chugeki_booking_url(
+                "https://app.eigaland.com/booking?&scheduleId=6b0cd1cf31a52422e254c06f"
+            ),
+            "https://app.eigaland.com/booking?scheduleId=6b0cd1cf31a52422e254c06f",
+        )
+        self.assertEqual(
+            validate_chugeki_booking_url("https://evil.example.com/booking?scheduleId=abc"),
+            "",
+        )
+        self.assertEqual(validate_chugeki_booking_url("#"), "")
+
+        sample_html = """
+        <div class="panel tab-0 is-show">
+          <h3 id="day0">2026/12/03(木)</h3>
+          <div>只今システムの調整中です。</div>
+        </div>
+        <div class="panel tab-1">
+          <h3 id="day1">2026/12/04(金)</h3>
+          <div>
+            <div>
+              <h4 id="6b0cd1cf" class="movietitle">侍タイムスリッパー</h4>
+              <p class="min">上映時間：132分</p>
+              <ul class="timetable">
+                <li><div><span class="starttime">14:30</span> ～ <span class="endtime">16:45</span></div>
+                    <div><a class="ticketbtn ticketbtn1" href="https://app.eigaland.com/booking?&scheduleId=6b0cd1cf31a52422e254c06f">チケット購入</a></div>
+                </li>
+              </ul>
+              <h4 id="6b0cd2b1" class="movietitle">アメリカン・ユートピア</h4>
+              <p class="min">上映時間：106分</p>
+              <ul class="timetable">
+                <li><div><span class="starttime">18:45</span> ～ <span class="endtime">20:35</span></div>
+                    <div>【字幕】<a class="ticketbtn ticketbtn1" href="https://app.eigaland.com/booking?&scheduleId=6b0cd2b13cbf37648cfa437b">チケット購入</a></div>
+                </li>
+                <li><div><span class="starttime">20:45</span> ～ <span class="endtime">22:50</span></div>
+                    <div>【字幕】<a class="ticketbtn ticketbtn2" href="#">販売時間外</a></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="panel tab-2">
+          <h3 id="day2">2026/12/05(土)</h3>
+          <div>本日は休館日です。</div>
+        </div>
+        """
+
+        # システム調整中日は休館扱いせず movies=[], message=None
+        self.assertEqual(
+            parse_chugeki_schedule_html(sample_html, date(2026, 12, 3)), []
+        )
+        self.assertFalse(is_chugeki_closed_date(sample_html, date(2026, 12, 3)))
+
+        # 明示的休館日
+        self.assertTrue(is_chugeki_closed_date(sample_html, date(2026, 12, 5)))
+
+        # 上映日 (12/4): 予約URL、販売時間外(UNSOLD)、【字幕】タイトル付与を検証
+        dec4 = parse_chugeki_schedule_html(sample_html, date(2026, 12, 4))
+        self.assertEqual(
+            [m.movie_title for m in dec4],
+            ["侍タイムスリッパー", "アメリカン・ユートピア（字幕）"],
+        )
+        m_samurai, m_utopia = dec4
+        self.assertEqual(m_samurai.info_url, "https://chugeki.jp/")
+        self.assertEqual(
+            m_samurai.screenings[0].booking_url,
+            "https://app.eigaland.com/booking?scheduleId=6b0cd1cf31a52422e254c06f",
+        )
+        self.assertEqual(m_samurai.screenings[0].seat_status, SeatStatus.UNKNOWN)
+
+        self.assertEqual(len(m_utopia.screenings), 2)
+        self.assertEqual(
+            m_utopia.screenings[0].booking_url,
+            "https://app.eigaland.com/booking?scheduleId=6b0cd2b13cbf37648cfa437b",
+        )
+        self.assertEqual(m_utopia.screenings[1].seat_status, SeatStatus.UNSOLD)
+        self.assertEqual(m_utopia.screenings[1].booking_url, "")
+
+        def make_resp(text):
+            r = unittest.mock.MagicMock()
+            r.read.return_value = text.encode("utf-8")
+            r.__enter__.return_value = r
+            r.__exit__.return_value = False
+            return r
+
+        provider = OtherCinemaProvider()
+        with patch("urllib.request.urlopen", side_effect=[make_resp(sample_html)]):
+            closed_resp = provider.get_schedule_response("morioka_chugeki", date(2026, 12, 5))
+            self.assertEqual(closed_resp.movies, [])
+            self.assertEqual(closed_resp.message, "休館日です")
+
+        with patch("urllib.request.urlopen", side_effect=[make_resp(sample_html)]):
+            adj_resp = provider.get_schedule_response("morioka_chugeki", date(2026, 12, 3))
+            self.assertEqual(adj_resp.movies, [])
+            self.assertIsNone(adj_resp.message)
+
+    def test_morioka_lumiere_schedule_en_dash_and_url_sanitizer(self):
+        self.assertEqual(
+            build_morioka_lumiere_info_url(
+                "https://nanbukogyo.jp",
+                "https://nanbukogyo.jp/morioka/movie/movie-6511/",
+                fallback="https://nanbukogyo.jp/morioka/",
+            ),
+            "https://nanbukogyo.jp/morioka/movie/movie-6511/",
+        )
+        self.assertEqual(
+            build_morioka_lumiere_info_url(
+                "https://nanbukogyo.jp",
+                "https://evil.example.com/movie-6511/",
+                fallback="https://nanbukogyo.jp/morioka/",
+            ),
+            "https://nanbukogyo.jp/morioka/",
+        )
+
+        sample_html = """
+        <div class="sche-box">
+          <h3>
+            <span class="sc-new">NEW!!</span>
+            <a href="https://nanbukogyo.jp/morioka/movie/movie-6511/">NOFX：40 Years of Fuckin’ Up<span class="movie-kubun">R15+</span></a>
+          </h3>
+          <p class="mv-hbn cf">
+            <span class="m-rumi">盛岡ルミエール1</span>
+            <span class="mv-maintime">＜上映時間126分＞</span>
+          </p>
+          <div class="sc-list-wrap">
+            <ul class="sc-list cf">
+              <li>
+                <div class="days"><div class="days-in">12/3<span>(木)</span></div></div>
+                <div class="thanks"><span>休館日</span></div>
+              </li>
+              <li>
+                <div class="days"><div class="days-in">12/4<span>(金)</span></div></div>
+                <div class="thanks"></div>
+                <ul class="time">
+                  <li>12:20 &#8211; <span>14:30</span></li>
+                  <li>14:50 &#8211; <span>17:00</span></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="sche-box">
+          <h3>
+            <a href="https://nanbukogyo.jp/morioka/movie/movie-6657/">【小西晴子監督舞台挨拶】ロンガの海<span class="movie-kubun">G</span></a>
+          </h3>
+          <p class="mv-hbn cf">
+            <span class="m-rumi-2">盛岡ルミエール2</span>
+            <span class="mv-maintime">＜上映時間83分＞</span>
+          </p>
+          <p class="mv-text">※12/5（土）小西晴子監督 舞台挨拶付上映</p>
+          <div class="sc-list-wrap">
+            <ul class="sc-list cf">
+              <li>
+                <div class="days"><div class="days-in">12/3<span>(木)</span></div></div>
+                <div class="thanks"></div>
+                <ul class="time">
+                  <li>14:10 &#8211; <span>15:40</span></li>
+                </ul>
+              </li>
+              <li>
+                <div class="days"><div class="days-in">12/4<span>(金)</span></div></div>
+                <div class="thanks"></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        """
+
+        dec3 = parse_morioka_lumiere_schedule_html(sample_html, date(2026, 12, 3))
+        self.assertEqual(len(dec3), 1)
+        self.assertEqual(dec3[0].movie_title, "【小西晴子監督舞台挨拶】ロンガの海")
+        self.assertEqual(dec3[0].screenings[0].screen_name, "盛岡ルミエール2")
+        self.assertEqual(
+            (dec3[0].screenings[0].start_time, dec3[0].screenings[0].end_time),
+            ("14:10", "15:40"),
+        )
+        self.assertIn("舞台挨拶", dec3[0].screenings[0].tags)
+
+        dec4 = parse_morioka_lumiere_schedule_html(sample_html, date(2026, 12, 4))
+        self.assertEqual(len(dec4), 1)
+        self.assertEqual(dec4[0].movie_title, "NOFX：40 Years of Fuckin’ Up")
+        self.assertEqual(dec4[0].screenings[0].screen_name, "盛岡ルミエール1")
+        self.assertEqual(
+            [(s.start_time, s.end_time) for s in dec4[0].screenings],
+            [("12:20", "14:30"), ("14:50", "17:00")],
+        )
+        self.assertEqual(
+            dec4[0].info_url, "https://nanbukogyo.jp/morioka/movie/movie-6511/"
+        )
+
+        # 全ボックスが特定日で休館表記のみなら休館判定されること
+        closed_html = sample_html.split('<div class="sche-box">', 2)[1]
+        closed_only = '<div class="sche-box">' + closed_html
+        self.assertTrue(is_morioka_lumiere_closed_date(closed_only, date(2026, 12, 3)))
+        self.assertFalse(is_morioka_lumiere_closed_date(closed_only, date(2026, 12, 4)))
+
+    def test_official_link_provider_no_network_calls(self):
+        provider = OtherCinemaProvider()
+        with patch(
+            "urllib.request.urlopen",
+            side_effect=AssertionError("OfficialLinkProvider must not perform network requests"),
+        ):
+            self.assertEqual(
+                provider.fetch_movies("ichinoseki_cineplaza", date(2026, 12, 3)), []
+            )
+            self.assertEqual(
+                provider.fetch_movies("cinema_de_aeru", date(2026, 12, 3)), []
+            )
+
+            resp_ichinoseki = provider.get_schedule_response(
+                "ichinoseki_cineplaza", date(2026, 12, 3)
+            )
+            self.assertEqual(resp_ichinoseki.movies, [])
+            self.assertEqual(
+                resp_ichinoseki.schedule_source_url, "https://x.com/339kWJ7OsjUkGns"
+            )
+            self.assertEqual(resp_ichinoseki.message, OFFICIAL_LINK_MESSAGE)
+
+            resp_aeru = provider.get_schedule_response(
+                "cinema_de_aeru", date(2026, 12, 3)
+            )
+            self.assertEqual(resp_aeru.movies, [])
+            self.assertEqual(
+                resp_aeru.schedule_source_url, "https://www.cinemadeaeru.com/"
+            )
+            self.assertEqual(resp_aeru.message, OFFICIAL_LINK_MESSAGE)
 
 
 if __name__ == "__main__":

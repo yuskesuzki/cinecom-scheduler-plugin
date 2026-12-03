@@ -68,6 +68,13 @@ ALLOWED_DOMAINS: Set[str] = {
     "cinemadict.com",
     "www.cinemavillage8.com",
     "cinemavillage8.com",
+    "chugeki.jp",
+    "www.chugeki.jp",
+    "nanbukogyo.jp",
+    "www.nanbukogyo.jp",
+    "www.cinemadeaeru.com",
+    "cinemadeaeru.com",
+    "x.com",
 }
 
 # 制御文字の検出パターン

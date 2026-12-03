@@ -81,7 +81,14 @@ var ALLOWED_CINEMA_DOMAINS = [
   "www.cinemadict.com",
   "cinemadict.com",
   "www.cinemavillage8.com",
-  "cinemavillage8.com"
+  "cinemavillage8.com",
+  "chugeki.jp",
+  "www.chugeki.jp",
+  "nanbukogyo.jp",
+  "www.nanbukogyo.jp",
+  "www.cinemadeaeru.com",
+  "cinemadeaeru.com",
+  "x.com"
 ];
 
 function findChainEntry(chainId) {

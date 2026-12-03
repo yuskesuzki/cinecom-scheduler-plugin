@@ -41,6 +41,11 @@ BarWidget {
     var current = root.findCurrentTheater()
     return Boolean(current && current.adapter === "image_schedule")
   }
+  readonly property bool isOfficialLinkMode: {
+    var current = root.findCurrentTheater()
+    if (current && current.adapter === "official_link") return true
+    return root.payloadMessage === "公式ページにてスケジュールをご確認ください"
+  }
   property var allChains: []
   property var allTheaters: []
   property var allCrossTheaters: []
@@ -162,6 +167,9 @@ BarWidget {
     if (!root.isImageScheduleMode && root.payloadMessage === "休館日です") {
       return englishMode ? "Closed" : "休館日"
     }
+    if (root.isOfficialLinkMode) {
+      return englishMode ? "Official" : "公式案内"
+    }
     return englishMode ? "0 movies" : "0本"
   }
 
@@ -169,13 +177,15 @@ BarWidget {
     var title = root.getChainDisplayName()
     var dateLabel = root.isImageScheduleMode
       ? (englishMode ? "Image timetable" : "画像タイムテーブル")
-      : (selectedDate === "yesterday"
-          ? (englishMode ? "Yesterday" : "昨日")
-          : (selectedDate === "tomorrow"
-              ? (englishMode ? "Tomorrow" : "明日")
-              : (showAllDayToday
-                  ? (englishMode ? "All day" : "終日")
-                  : (englishMode ? (withinHours + "h window") : (withinHours + "時間以内")))))
+      : (root.isOfficialLinkMode
+          ? (englishMode ? "Official link" : "公式リンク案内")
+          : (selectedDate === "yesterday"
+              ? (englishMode ? "Yesterday" : "昨日")
+              : (selectedDate === "tomorrow"
+                  ? (englishMode ? "Tomorrow" : "明日")
+                  : (showAllDayToday
+                      ? (englishMode ? "All day" : "終日")
+                      : (englishMode ? (withinHours + "h window") : (withinHours + "時間以内"))))))
     return title + " - " + theaterDisplayName + " (" + dateLabel + ")"
   }
 
@@ -956,6 +966,9 @@ BarWidget {
         selectedDate: root.selectedDate
         withinHours: root.withinHours
         showAllDayToday: root.showAllDayToday
+        isOfficialLinkMode: root.isOfficialLinkMode
+        scheduleSourceUrl: root.scheduleSourceUrl
+        theaterObj: root.findCurrentTheater()
         loading: root.loading
         errorMessage: root.errorMessage
         payloadMessage: root.payloadMessage

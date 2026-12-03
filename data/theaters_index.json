@@ -2075,6 +2075,30 @@
       "id": "cinemavillage8",
       "name": "シネマヴィレッジ8・イオン柏",
       "prefecture": "青森県"
+    },
+    {
+      "chain_id": "other",
+      "id": "morioka_chugeki",
+      "name": "中央映画劇場",
+      "prefecture": "岩手県"
+    },
+    {
+      "chain_id": "other",
+      "id": "morioka_lumiere",
+      "name": "盛岡ルミエール",
+      "prefecture": "岩手県"
+    },
+    {
+      "chain_id": "other",
+      "id": "ichinoseki_cineplaza",
+      "name": "一関シネプラザ",
+      "prefecture": "岩手県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_de_aeru",
+      "name": "シネマ・デ・アエル",
+      "prefecture": "岩手県"
     }
   ]
 }

@@ -38631,6 +38631,122 @@
             ]
           },
           "prefecture": "青森県"
+        },
+        {
+          "id": "morioka_chugeki",
+          "code": "morioka_chugeki",
+          "name": "中央映画劇場",
+          "region": "岩手県",
+          "adapter": "chugeki",
+          "base_url": "https://chugeki.jp",
+          "official_url": "https://chugeki.jp/",
+          "facility": {
+            "url": "https://chugeki.jp/information.php",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 173,
+                "seats": {
+                  "一般座席": 173
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 74,
+                "seats": {
+                  "一般座席": 74
+                }
+              }
+            ]
+          },
+          "prefecture": "岩手県"
+        },
+        {
+          "id": "morioka_lumiere",
+          "code": "morioka_lumiere",
+          "name": "盛岡ルミエール",
+          "region": "岩手県",
+          "adapter": "morioka_lumiere",
+          "base_url": "https://nanbukogyo.jp",
+          "official_url": "https://nanbukogyo.jp/morioka/",
+          "facility": {
+            "url": "https://nanbukogyo.jp/morioka/theater",
+            "screens": [
+              {
+                "name": "盛岡ルミエール1",
+                "features": [],
+                "total_seats": 78,
+                "seats": {
+                  "一般座席": 78
+                }
+              },
+              {
+                "name": "盛岡ルミエール2",
+                "features": [],
+                "total_seats": 69,
+                "seats": {
+                  "一般座席": 69
+                }
+              }
+            ]
+          },
+          "prefecture": "岩手県"
+        },
+        {
+          "id": "ichinoseki_cineplaza",
+          "code": "ichinoseki_cineplaza",
+          "name": "一関シネプラザ",
+          "region": "岩手県",
+          "adapter": "official_link",
+          "base_url": "https://x.com",
+          "official_url": "https://x.com/339kWJ7OsjUkGns",
+          "facility": {
+            "url": "https://x.com/339kWJ7OsjUkGns",
+            "screens": [
+              {
+                "name": "シネプラザ1",
+                "features": [],
+                "total_seats": 140,
+                "seats": {
+                  "一般座席": 140
+                }
+              },
+              {
+                "name": "シネプラザ2",
+                "features": [],
+                "total_seats": 84,
+                "seats": {
+                  "一般座席": 84
+                }
+              }
+            ]
+          },
+          "prefecture": "岩手県"
+        },
+        {
+          "id": "cinema_de_aeru",
+          "code": "cinema_de_aeru",
+          "name": "シネマ・デ・アエル",
+          "region": "岩手県",
+          "adapter": "official_link",
+          "base_url": "https://www.cinemadeaeru.com",
+          "official_url": "https://www.cinemadeaeru.com/",
+          "facility": {
+            "url": "https://www.cinemadeaeru.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 40,
+                "seats": {
+                  "一般座席": 40
+                }
+              }
+            ]
+          },
+          "prefecture": "岩手県"
         }
       ]
     }

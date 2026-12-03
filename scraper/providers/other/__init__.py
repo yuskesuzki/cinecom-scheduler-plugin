@@ -4,6 +4,12 @@ from typing import Any, Dict, List, Optional, Tuple, Type
 from ...models import MovieSchedule, TheaterScheduleResponse
 from ...sanitizer import sanitize_identifier
 from ..base import BaseCinemaProvider
+from .chugeki import (
+    ChugekiProvider,
+    is_chugeki_closed_date,
+    parse_chugeki_schedule_html,
+    validate_chugeki_booking_url,
+)
 from .cinema_frontier import (
     CinemaFrontierProvider,
     clean_cinema_frontier_title,
@@ -54,6 +60,16 @@ from .lecinemaquatre import (
     parse_lecinemaquatre_movies_metadata,
     parse_lecinemaquatre_schedule_html,
 )
+from .morioka_lumiere import (
+    MoriokaLumiereProvider,
+    build_morioka_lumiere_info_url,
+    is_morioka_lumiere_closed_date,
+    parse_morioka_lumiere_schedule_html,
+)
+from .official_link import (
+    OFFICIAL_LINK_MESSAGE,
+    OfficialLinkProvider,
+)
 from .oscinemas import (
     OsCinemasProvider,
     map_oscinemas_seat_status,
@@ -97,6 +113,9 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     ShochikuAmzeProvider.ADAPTER_ID: ShochikuAmzeProvider,
     CinemaDictProvider.ADAPTER_ID: CinemaDictProvider,
     CinemaVillage8Provider.ADAPTER_ID: CinemaVillage8Provider,
+    ChugekiProvider.ADAPTER_ID: ChugekiProvider,
+    MoriokaLumiereProvider.ADAPTER_ID: MoriokaLumiereProvider,
+    OfficialLinkProvider.ADAPTER_ID: OfficialLinkProvider,
 }
 
 
@@ -172,6 +191,7 @@ class OtherCinemaProvider(BaseCinemaProvider):
 
 __all__ = [
     "ADAPTER_REGISTRY",
+    "ChugekiProvider",
     "CinemaDictProvider",
     "CinemaFrontierProvider",
     "CinemaIrisProvider",
@@ -180,6 +200,9 @@ __all__ = [
     "CineticketProvider",
     "ImageScheduleProvider",
     "LeCinemaQuatreProvider",
+    "MoriokaLumiereProvider",
+    "OFFICIAL_LINK_MESSAGE",
+    "OfficialLinkProvider",
     "OsCinemasProvider",
     "OtherCinemaProvider",
     "ShochikuAmzeProvider",
@@ -189,11 +212,14 @@ __all__ = [
     "build_cinemadict_info_url",
     "build_image_schedule_page_url",
     "build_lecinemaquatre_booking_url",
+    "build_morioka_lumiere_info_url",
     "clean_cinema_frontier_title",
     "determine_smart_theater_seat_status",
     "expand_theaterkino_dates",
+    "is_chugeki_closed_date",
     "is_cinemadict_closed_date",
     "is_lecinemaquatre_closed_date",
+    "is_morioka_lumiere_closed_date",
     "is_shochiku_amze_closed_date",
     "map_cinema_frontier_seat_status",
     "map_cineticket_seat_status",
@@ -202,6 +228,7 @@ __all__ = [
     "normalize_cinema_frontier_screen_name",
     "normalize_cineticket_screen_name",
     "normalize_smart_theater_screen_name",
+    "parse_chugeki_schedule_html",
     "parse_cinema_frontier_schedule_html",
     "parse_cinemadict_schedule_html",
     "parse_cinemairis_period",
@@ -217,6 +244,7 @@ __all__ = [
     "parse_image_schedule_html",
     "parse_lecinemaquatre_movies_metadata",
     "parse_lecinemaquatre_schedule_html",
+    "parse_morioka_lumiere_schedule_html",
     "parse_oscinemas_schedule_html",
     "parse_shochiku_amze_schedule_html",
     "parse_smart_theater_work_schedule",
@@ -225,4 +253,5 @@ __all__ = [
     "parse_theaterkino_schedule_html",
     "resolve_shochiku_amze_month_day",
     "sanitize_schedule_image_url",
+    "validate_chugeki_booking_url",
 ]

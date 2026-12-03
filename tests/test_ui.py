@@ -1332,6 +1332,123 @@ ShellRoot {
         self.assertNotIn("Failed to load configuration", output)
         self.assertNotIn("Binding loop detected", output)
 
+    def test_movie_schedule_view_official_link_mode(self):
+        """MovieScheduleView.qml で公式リンク案内専用モードのUI表示・URL検証・スクリーン詳細発火を検証"""
+        qml = """import QtQuick
+import Quickshell
+import "./components"
+
+ShellRoot {
+  FloatingWindow {
+    id: testWindow
+    implicitWidth: 440
+    implicitHeight: 520
+    visible: true
+    property string lastOpenedUrl: ""
+    property string lastScreenName: ""
+
+    MovieScheduleView {
+      id: view
+      width: 416
+      visible: true
+      bar: ({ foreground: "#ffffff", background: "#111111" })
+      englishMode: false
+      isOfficialLinkMode: true
+      scheduleSourceUrl: "https://www.cinemadeaeru.com/"
+      payloadMessage: "公式ページにてスケジュールをご確認ください"
+      theaterObj: ({
+        id: "cinema_de_aeru",
+        name: "シネマ・デ・アエル",
+        adapter: "official_link",
+        official_url: "https://www.cinemadeaeru.com/",
+        facility: {
+          screens: [{ name: "スクリーン1", features: [], total_seats: 40, seats: { "一般座席": 40 } }]
+        }
+      })
+      loading: false
+      errorMessage: ""
+      moviesData: []
+      filteredMovies: []
+      openExternalUrl: function(url) { testWindow.lastOpenedUrl = url; }
+      onScreenDetailsRequested: function(screenName, facilityData) {
+        testWindow.lastScreenName = screenName;
+      }
+    }
+
+    function hasVisibleText(item, expected) {
+      if (!item || !item.visible || item.height <= 0) return false;
+      if (item.text === expected) return true;
+      var kids = item.children || [];
+      for (var i = 0; i < kids.length; i++) {
+        if (hasVisibleText(kids[i], expected)) return true;
+      }
+      return false;
+    }
+
+    Timer {
+      id: checkTimer
+      interval: 100
+      running: true
+      repeat: false
+      onTriggered: {
+        if (view.safeOfficialLinkUrl !== "https://www.cinemadeaeru.com/") {
+          console.log("[TEST_FAIL] Unexpected safeOfficialLinkUrl: " + view.safeOfficialLinkUrl);
+          Qt.quit();
+          return;
+        }
+        if (!testWindow.hasVisibleText(view, "公式ページにてスケジュールをご確認ください") ||
+            !testWindow.hasVisibleText(view, "🔗 公式ページを開く")) {
+          console.log("[TEST_FAIL] Missing Japanese official link message or button");
+          Qt.quit();
+          return;
+        }
+
+        view.englishMode = true;
+        if (!testWindow.hasVisibleText(view, "Please check the official page for showtimes.") ||
+            !testWindow.hasVisibleText(view, "🔗 Open Official Page")) {
+          console.log("[TEST_FAIL] Missing English official link message or button");
+          Qt.quit();
+          return;
+        }
+
+        view.openExternalUrl(view.safeOfficialLinkUrl);
+        if (testWindow.lastOpenedUrl !== "https://www.cinemadeaeru.com/") {
+          console.log("[TEST_FAIL] openExternalUrl failed");
+          Qt.quit();
+          return;
+        }
+
+        view.screenDetailsRequested("スクリーン1", view.theaterObj.facility.screens[0]);
+        if (testWindow.lastScreenName !== "スクリーン1") {
+          console.log("[TEST_FAIL] screenDetailsRequested failed");
+          Qt.quit();
+          return;
+        }
+
+        // 不正ドメインはブロックされること
+        view.scheduleSourceUrl = "https://evil.example.com/bad";
+        if (view.safeOfficialLinkUrl !== "") {
+          console.log("[TEST_FAIL] Unauthorized official link should be blocked, got: " + view.safeOfficialLinkUrl);
+          Qt.quit();
+          return;
+        }
+
+        console.log("[TEST_OFFICIAL_LINK_MODE_SUCCESS]");
+        Qt.quit();
+      }
+    }
+  }
+}
+"""
+        output = self.run_qml_test(
+            qml,
+            timeout_sec=5.0,
+            env_overrides={"QT_QPA_PLATFORM": "offscreen"},
+        )
+        self.assertIn("[TEST_OFFICIAL_LINK_MODE_SUCCESS]", output)
+        self.assertNotIn("Failed to load configuration", output)
+        self.assertNotIn("Binding loop detected", output)
+
 
 if __name__ == "__main__":
     unittest.main()

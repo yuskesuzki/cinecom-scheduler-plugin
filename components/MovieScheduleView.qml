@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import qs.Commons
 import qs.Ui
+import "CinemaUtils.js" as CinemaUtils
 
 Column {
   id: rootScheduleView
@@ -15,6 +16,9 @@ Column {
   property string selectedDate: "today"
   property real withinHours: 3.0
   property bool showAllDayToday: false
+  property bool isOfficialLinkMode: false
+  property string scheduleSourceUrl: ""
+  property var theaterObj: null
   property bool loading: false
   property string errorMessage: ""
   property string payloadMessage: ""
@@ -23,6 +27,21 @@ Column {
   property var uniqueMovieTitles: []
   property string selectedMovieFilter: ""
   property bool movieFilterDropdownOpen: false
+
+  readonly property string safeOfficialLinkUrl: {
+    var candidate = rootScheduleView.scheduleSourceUrl
+      || ((rootScheduleView.theaterObj && rootScheduleView.theaterObj.official_url) ? rootScheduleView.theaterObj.official_url : "")
+    if (!candidate) return ""
+    var res = CinemaUtils.validateExternalUrl(candidate)
+    return res.ok ? res.url : ""
+  }
+
+  readonly property var theaterScreens: {
+    if (rootScheduleView.theaterObj && rootScheduleView.theaterObj.facility && Array.isArray(rootScheduleView.theaterObj.facility.screens)) {
+      return rootScheduleView.theaterObj.facility.screens
+    }
+    return []
+  }
 
   // ヘルパー関数（バインド用）
   property var getTargetDateFormatted: function() { return "" }
@@ -40,6 +59,7 @@ Column {
   RowLayout {
     width: parent.width
     spacing: Style.space(6)
+    visible: !rootScheduleView.isOfficialLinkMode
 
     Repeater {
       model: [
@@ -84,6 +104,7 @@ Column {
   RowLayout {
     width: parent.width
     spacing: Style.space(8)
+    visible: !rootScheduleView.isOfficialLinkMode
 
     Text {
       Layout.fillWidth: true
@@ -412,17 +433,19 @@ Column {
   Item {
     id: emptyStateBox
     width: parent.width
-    implicitHeight: Style.space(110)
+    implicitHeight: Math.max(Style.space(rootScheduleView.isOfficialLinkMode ? 170 : 110), emptyStateCol.implicitHeight + Style.space(20))
     height: implicitHeight
     visible: !rootScheduleView.loading && rootScheduleView.filteredMovies.length === 0 && rootScheduleView.errorMessage === ""
 
     Column {
+      id: emptyStateCol
       anchors.centerIn: parent
       width: parent.width - Style.space(16)
-      spacing: Style.space(6)
+      spacing: Style.space(8)
       Text {
         anchors.horizontalCenter: parent.horizontalCenter
-        text: "🎬"
+        text: rootScheduleView.isOfficialLinkMode ? "🔗" : "🎬"
+        textFormat: Text.PlainText
         font.pixelSize: 24
       }
       Text {
@@ -434,7 +457,13 @@ Column {
             if (rootScheduleView.englishMode && rootScheduleView.payloadMessage === "休館日です") {
               return "Closed"
             }
+            if (rootScheduleView.englishMode && rootScheduleView.payloadMessage === "公式ページにてスケジュールをご確認ください") {
+              return "Please check the official page for showtimes."
+            }
             return rootScheduleView.payloadMessage
+          }
+          if (rootScheduleView.isOfficialLinkMode) {
+            return rootScheduleView.englishMode ? "Please check the official page for showtimes." : "公式ページにてスケジュールをご確認ください"
           }
           if (rootScheduleView.moviesData.length > 0 && rootScheduleView.selectedMovieFilter !== "") {
             return rootScheduleView.englishMode ? "No showtimes for selected movie" : "選択した作品の上映枠はありません"
@@ -448,8 +477,86 @@ Column {
           }
         }
         textFormat: Text.PlainText
-        color: Util.alpha(rootScheduleView.bar ? rootScheduleView.bar.foreground : Color.foreground, 0.6)
+        color: Util.alpha(rootScheduleView.bar ? rootScheduleView.bar.foreground : Color.foreground, 0.7)
         font.pixelSize: Style.font ? Style.font.body : 12
+      }
+
+      // 公式ページを開くボタン (公式リンク案内専用劇場向け)
+      Rectangle {
+        visible: rootScheduleView.isOfficialLinkMode && rootScheduleView.safeOfficialLinkUrl !== ""
+        anchors.horizontalCenter: parent.horizontalCenter
+        radius: Style.space(4)
+        color: officialLinkHover.containsMouse ? Color.accent : Util.alpha(Color.accent, 0.16)
+        border.color: Color.accent
+        border.width: 1
+        implicitWidth: officialLinkTxt.implicitWidth + Style.space(16)
+        implicitHeight: Style.space(28)
+
+        Text {
+          id: officialLinkTxt
+          anchors.centerIn: parent
+          text: rootScheduleView.englishMode ? "🔗 Open Official Page" : "🔗 公式ページを開く"
+          textFormat: Text.PlainText
+          color: officialLinkHover.containsMouse ? Color.background : Color.accent
+          font.pixelSize: Style.font ? Style.font.caption : 11
+          font.bold: true
+        }
+
+        MouseArea {
+          id: officialLinkHover
+          anchors.fill: parent
+          hoverEnabled: true
+          cursorShape: Qt.PointingHandCursor
+          onClicked: rootScheduleView.openExternalUrl(rootScheduleView.safeOfficialLinkUrl)
+        }
+      }
+
+      // スクリーン設備一覧 (公式リンク案内専用劇場向け)
+      Flow {
+        visible: rootScheduleView.isOfficialLinkMode && rootScheduleView.theaterScreens.length > 0
+        width: parent.width
+        spacing: Style.space(6)
+
+        Repeater {
+          model: rootScheduleView.theaterScreens
+
+          delegate: Rectangle {
+            radius: Style.space(4)
+            color: officialScreenHover.containsMouse
+              ? Util.alpha(Color.accent, 0.2)
+              : Util.alpha(rootScheduleView.bar ? rootScheduleView.bar.foreground : Color.foreground, 0.08)
+            border.color: officialScreenHover.containsMouse
+              ? Color.accent
+              : Util.alpha(rootScheduleView.bar ? rootScheduleView.bar.foreground : Color.foreground, 0.16)
+            border.width: 1
+            implicitWidth: officialScreenTxt.implicitWidth + Style.space(12)
+            implicitHeight: Style.space(24)
+
+            Text {
+              id: officialScreenTxt
+              anchors.centerIn: parent
+              textFormat: Text.PlainText
+              text: {
+                var sName = rootScheduleView.getScreenDisplayName(modelData.name || "")
+                var seats = modelData.total_seats
+                  ? (rootScheduleView.englishMode ? (" (" + modelData.total_seats + " seats)") : (" (" + modelData.total_seats + "席)"))
+                  : ""
+                return "🎦 " + sName + seats
+              }
+              color: officialScreenHover.containsMouse ? Color.accent : (rootScheduleView.bar ? rootScheduleView.bar.foreground : Color.foreground)
+              font.pixelSize: Style.font ? Style.font.caption : 11
+              font.bold: true
+            }
+
+            MouseArea {
+              id: officialScreenHover
+              anchors.fill: parent
+              hoverEnabled: true
+              cursorShape: Qt.PointingHandCursor
+              onClicked: rootScheduleView.screenDetailsRequested(modelData.name || "", modelData)
+            }
+          }
+        }
       }
     }
   }

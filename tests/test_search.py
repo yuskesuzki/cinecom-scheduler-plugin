@@ -135,6 +135,24 @@ class TestCrossTheaterSearch(unittest.TestCase):
                 f"Missing {expected_chain}/{expected_tid} in 青森県",
             )
 
+        # 岩手県に 既存シネコン2館 + 中央映画劇場・盛岡ルミエール・一関シネプラザ・シネマ・デ・アエル (other) が含まれること
+        iwate_theaters = get_theaters_by_area("岩手県")
+        for expected_chain, expected_tid in (
+            ("aeon", "ezuriko"),
+            ("forum", "morioka"),
+            ("other", "morioka_chugeki"),
+            ("other", "morioka_lumiere"),
+            ("other", "ichinoseki_cineplaza"),
+            ("other", "cinema_de_aeru"),
+        ):
+            self.assertTrue(
+                any(
+                    t["chain_id"] == expected_chain and t["theater_id"] == expected_tid
+                    for t in iwate_theaters
+                ),
+                f"Missing {expected_chain}/{expected_tid} in 岩手県",
+            )
+
         # 愛知県に ミッドランドスクエア シネマ / 2 (other) が含まれること
         aichi_theaters = get_theaters_by_area("愛知県")
         self.assertTrue(
