@@ -93,7 +93,13 @@ var ALLOWED_CINEMA_DOMAINS = [
   "www.alvetheater.com",
   "storage.eigaland.com",
   "cinema.outcrop.jp",
-  "onariza.oodate.or.jp"
+  "onariza.oodate.or.jp",
+  "movieon.cineticket.jp",
+  "movieon.jp",
+  "www.movieon.jp",
+  "tsuruokamachikine.sboticket.net",
+  "www.machikine.net",
+  "machikine.net"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)
@@ -206,7 +212,7 @@ function normalizeScreenText(str) {
 
 function extractScreenNumber(str) {
   var norm = normalizeScreenText(str);
-  var m = norm.match(/(?:シアター|screen|スクリーン|cinema|シネマ)\s*(\d+)/i) || norm.match(/\b(\d+)\b/) || norm.match(/(\d+)/);
+  var m = norm.match(/(?:シアター|screen|スクリーン|cinema|シネマ|キネマ)\s*(\d+)/i) || norm.match(/\b(\d+)\b/) || norm.match(/(\d+)/);
   return m ? parseInt(m[1], 10) : null;
 }
 

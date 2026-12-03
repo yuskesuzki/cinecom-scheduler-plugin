@@ -2117,6 +2117,18 @@
       "id": "outcrop_cinema",
       "name": "アウトクロップ・シネマ",
       "prefecture": "秋田県"
+    },
+    {
+      "chain_id": "other",
+      "id": "movieon_yamagata",
+      "name": "MOVIE ON やまがた",
+      "prefecture": "山形県"
+    },
+    {
+      "chain_id": "other",
+      "id": "tsuruoka_machikine",
+      "name": "鶴岡まちなかキネマ",
+      "prefecture": "山形県"
     }
   ]
 }

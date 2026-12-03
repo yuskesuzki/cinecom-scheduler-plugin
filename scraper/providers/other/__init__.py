@@ -81,6 +81,13 @@ from .oscinemas import (
     map_oscinemas_seat_status,
     parse_oscinemas_schedule_html,
 )
+from .sboticket import (
+    SboTicketProvider,
+    is_sboticket_closed_date,
+    map_sboticket_seat_status,
+    parse_sboticket_schedule_html,
+    validate_sboticket_booking_url,
+)
 from .shochiku_amze import (
     ShochikuAmzeProvider,
     is_shochiku_amze_closed_date,
@@ -123,6 +130,7 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     MoriokaLumiereProvider.ADAPTER_ID: MoriokaLumiereProvider,
     OfficialLinkProvider.ADAPTER_ID: OfficialLinkProvider,
     AlveTheaterProvider.ADAPTER_ID: AlveTheaterProvider,
+    SboTicketProvider.ADAPTER_ID: SboTicketProvider,
 }
 
 
@@ -213,6 +221,7 @@ __all__ = [
     "OfficialLinkProvider",
     "OsCinemasProvider",
     "OtherCinemaProvider",
+    "SboTicketProvider",
     "ShochikuAmzeProvider",
     "SmartTheaterProvider",
     "SmtLegacyProvider",
@@ -229,11 +238,13 @@ __all__ = [
     "is_cinemadict_closed_date",
     "is_lecinemaquatre_closed_date",
     "is_morioka_lumiere_closed_date",
+    "is_sboticket_closed_date",
     "is_shochiku_amze_closed_date",
     "map_alve_seat_status",
     "map_cinema_frontier_seat_status",
     "map_cineticket_seat_status",
     "map_oscinemas_seat_status",
+    "map_sboticket_seat_status",
     "map_smt_legacy_seat_status",
     "normalize_cinema_frontier_screen_name",
     "normalize_cineticket_screen_name",
@@ -257,6 +268,7 @@ __all__ = [
     "parse_lecinemaquatre_schedule_html",
     "parse_morioka_lumiere_schedule_html",
     "parse_oscinemas_schedule_html",
+    "parse_sboticket_schedule_html",
     "parse_shochiku_amze_schedule_html",
     "parse_smart_theater_work_schedule",
     "parse_smt_legacy_schedule_html",
@@ -265,4 +277,5 @@ __all__ = [
     "resolve_shochiku_amze_month_day",
     "sanitize_schedule_image_url",
     "validate_chugeki_booking_url",
+    "validate_sboticket_booking_url",
 ]

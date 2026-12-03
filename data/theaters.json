@@ -38840,6 +38840,139 @@
             ]
           },
           "prefecture": "秋田県"
+        },
+        {
+          "id": "movieon_yamagata",
+          "code": "yamagata",
+          "name": "MOVIE ON やまがた",
+          "region": "山形県",
+          "adapter": "cineticket",
+          "base_url": "https://movieon.cineticket.jp",
+          "schedule_path_prefix": "theater/yamagata",
+          "official_url": "https://movieon.jp/",
+          "facility": {
+            "url": "https://movieon.jp/about/",
+            "screens": [
+              {
+                "name": "シアター1",
+                "features": [],
+                "total_seats": 331,
+                "seats": {
+                  "一般座席": 331
+                },
+                "screen_size": "17m × 6.9m"
+              },
+              {
+                "name": "シアター2",
+                "features": [
+                  "MX4D"
+                ],
+                "total_seats": 112,
+                "seats": {
+                  "一般座席": 112
+                }
+              },
+              {
+                "name": "シアター3",
+                "features": [],
+                "total_seats": 208,
+                "seats": {
+                  "一般座席": 208
+                }
+              },
+              {
+                "name": "シアター4",
+                "features": [],
+                "total_seats": 138,
+                "seats": {
+                  "一般座席": 138
+                }
+              },
+              {
+                "name": "シアター5",
+                "features": [],
+                "total_seats": 136,
+                "seats": {
+                  "一般座席": 136
+                }
+              },
+              {
+                "name": "シアター6",
+                "features": [],
+                "total_seats": 84,
+                "seats": {
+                  "一般座席": 84
+                }
+              },
+              {
+                "name": "シアター7",
+                "features": [],
+                "total_seats": 84,
+                "seats": {
+                  "一般座席": 84
+                }
+              },
+              {
+                "name": "シアター8",
+                "features": [],
+                "total_seats": 62,
+                "seats": {
+                  "一般座席": 62
+                }
+              },
+              {
+                "name": "シアター9",
+                "features": [],
+                "total_seats": 62,
+                "seats": {
+                  "一般座席": 62
+                }
+              },
+              {
+                "name": "シアター10",
+                "features": [],
+                "total_seats": 93,
+                "seats": {
+                  "一般座席": 93
+                }
+              }
+            ]
+          },
+          "prefecture": "山形県"
+        },
+        {
+          "id": "tsuruoka_machikine",
+          "code": "tsuruoka_machikine",
+          "name": "鶴岡まちなかキネマ",
+          "region": "山形県",
+          "adapter": "sboticket",
+          "base_url": "https://tsuruokamachikine.sboticket.net",
+          "official_url": "https://www.machikine.net/",
+          "closed_weekdays": [
+            1
+          ],
+          "facility": {
+            "url": "https://www.machikine.net/%E5%8A%87%E5%A0%B4%E6%A1%88%E5%86%85/",
+            "screens": [
+              {
+                "name": "キネマ3",
+                "features": [],
+                "total_seats": 80,
+                "seats": {
+                  "一般座席": 80
+                }
+              },
+              {
+                "name": "キネマ4",
+                "features": [],
+                "total_seats": 40,
+                "seats": {
+                  "一般座席": 40
+                }
+              }
+            ]
+          },
+          "prefecture": "山形県"
         }
       ]
     }

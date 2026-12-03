@@ -6,6 +6,7 @@ import unicodedata
 
 from ...models import MovieSchedule, Screening, SeatStatus
 from ...sanitizer import UnsafeUrlError, build_safe_url, sanitize_identifier
+from ..aeon import match_screen_facility
 from ..base import BaseCinemaProvider
 from ..html_utils import (
     clean_text,
@@ -76,6 +77,7 @@ def parse_cineticket_schedule_html(
     availability_items: Optional[Sequence[Dict[str, Any]]] = None,
     booking_url_builder: Optional[Callable[[str, str, Optional[Dict[str, str]]], str]] = None,
     info_url: Optional[str] = None,
+    theater_info: Optional[Dict[str, Any]] = None,
 ) -> List[MovieSchedule]:
     """
     cineticket (taiyo.cineticket.jp 等) の schedule HTML と
@@ -116,6 +118,7 @@ def parse_cineticket_schedule_html(
         re.IGNORECASE,
     )
 
+    fac_screens = ((theater_info or {}).get("facility") or {}).get("screens")
     movies: List[MovieSchedule] = []
     day_html = date_blocks[0][1]
     panels = extract_balanced_elements(day_html, "div", panel_re)
@@ -201,7 +204,9 @@ def parse_cineticket_schedule_html(
                 except UnsafeUrlError:
                     booking_url = ""
 
-            tags = extract_special_tags(title_ja, raw_screen_name, screen_name, biko)
+            scr_fac = match_screen_facility(screen_name, fac_screens)
+            fac_features = list(scr_fac.get("features", [])) if scr_fac else []
+            tags = extract_special_tags(title_ja, raw_screen_name, screen_name, biko, *fac_features)
             screenings.append(
                 Screening(
                     event_id=event_id,
@@ -237,7 +242,7 @@ def parse_cineticket_schedule_html(
 
 class CineticketProvider(BaseCinemaProvider):
     """
-    cineticket (シネマ太陽帯広・函館等) 向け Provider。
+    cineticket (シネマ太陽帯広・函館・MOVIE ON やまがた等) 向け Provider。
     """
 
     CHAIN_ID: str = "other"
@@ -355,4 +360,5 @@ class CineticketProvider(BaseCinemaProvider):
             availability_items=availability_items,
             booking_url_builder=self.build_booking_url,
             info_url=info_url,
+            theater_info=theater_info,
         )

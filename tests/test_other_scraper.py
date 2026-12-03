@@ -25,6 +25,7 @@ from scraper.providers.other import (
     OfficialLinkProvider,
     OsCinemasProvider,
     OtherCinemaProvider,
+    SboTicketProvider,
     ShochikuAmzeProvider,
     SmartTheaterProvider,
     SmtLegacyProvider,
@@ -41,11 +42,13 @@ from scraper.providers.other import (
     is_cinemadict_closed_date,
     is_lecinemaquatre_closed_date,
     is_morioka_lumiere_closed_date,
+    is_sboticket_closed_date,
     is_shochiku_amze_closed_date,
     map_alve_seat_status,
     map_cinema_frontier_seat_status,
     map_cineticket_seat_status,
     map_oscinemas_seat_status,
+    map_sboticket_seat_status,
     map_smt_legacy_seat_status,
     normalize_cinema_frontier_screen_name,
     normalize_cineticket_screen_name,
@@ -69,6 +72,7 @@ from scraper.providers.other import (
     parse_lecinemaquatre_schedule_html,
     parse_morioka_lumiere_schedule_html,
     parse_oscinemas_schedule_html,
+    parse_sboticket_schedule_html,
     parse_shochiku_amze_schedule_html,
     parse_smart_theater_work_schedule,
     parse_smt_legacy_schedule_html,
@@ -77,6 +81,7 @@ from scraper.providers.other import (
     resolve_shochiku_amze_month_day,
     sanitize_schedule_image_url,
     validate_chugeki_booking_url,
+    validate_sboticket_booking_url,
 )
 
 
@@ -109,6 +114,7 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIn("morioka_lumiere", ADAPTER_REGISTRY)
         self.assertIn("official_link", ADAPTER_REGISTRY)
         self.assertIn("alve_theater", ADAPTER_REGISTRY)
+        self.assertIn("sboticket", ADAPTER_REGISTRY)
         self.assertIs(ADAPTER_REGISTRY["smt_legacy"], SmtLegacyProvider)
         self.assertIs(ADAPTER_REGISTRY["cinema_frontier"], CinemaFrontierProvider)
         self.assertIs(ADAPTER_REGISTRY["oscinemas"], OsCinemasProvider)
@@ -126,6 +132,7 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIs(ADAPTER_REGISTRY["morioka_lumiere"], MoriokaLumiereProvider)
         self.assertIs(ADAPTER_REGISTRY["official_link"], OfficialLinkProvider)
         self.assertIs(ADAPTER_REGISTRY["alve_theater"], AlveTheaterProvider)
+        self.assertIs(ADAPTER_REGISTRY["sboticket"], SboTicketProvider)
         for cls in ADAPTER_REGISTRY.values():
             self.assertTrue(issubclass(cls, BaseCinemaProvider))
 
@@ -2980,6 +2987,301 @@ class TestAkitaTheaters(unittest.TestCase):
                 resp_outcrop.schedule_source_url, "https://cinema.outcrop.jp/"
             )
             self.assertEqual(resp_outcrop.message, OFFICIAL_LINK_MESSAGE)
+
+
+class TestYamagataTheaters(unittest.TestCase):
+    def test_movieon_yamagata_cineticket_dispatch_and_mx4d_tags(self):
+        provider = OtherCinemaProvider()
+        info, sub_provider = provider._resolve_provider("movieon_yamagata")
+        self.assertEqual(info["adapter"], "cineticket")
+        self.assertEqual(info["base_url"], "https://movieon.cineticket.jp")
+        self.assertEqual(info["schedule_path_prefix"], "theater/yamagata")
+        self.assertIsInstance(sub_provider, CineticketProvider)
+        self.assertEqual(
+            sub_provider.resolve_movie_info_url("movieon_yamagata"),
+            "https://movieon.jp/",
+        )
+
+        sample_html = """
+        <div id="dateJouei20261204">
+          <div class="movie-panel">
+            <div class="title-jp">【4D】ゴジラ-0.0</div>
+            <div class="movie-schedule" data-screen="20" data-date="20261204" data-title-full="1742-0" data-start="1735">
+              <span class="movie-schedule-begin">17:35</span>
+              <span class="movie-schedule-end">19:45</span>
+              <span class="screen-name">シアター２</span>
+            </div>
+            <div class="movie-schedule" data-screen="100" data-date="20261204" data-title-full="1742-1" data-start="2010">
+              <span class="movie-schedule-begin">20:10</span>
+              <span class="movie-schedule-end">22:20</span>
+              <span class="screen-name">シアタｰ10</span>
+            </div>
+          </div>
+        </div>
+        """
+        availability = [
+            {
+                "screen_code": 20,
+                "date_jouei": "20261204",
+                "title_full": "1742-0",
+                "time_begin": "1735",
+                "in_time": "1",
+                "is_empty": "",
+                "is_window": "",
+                "is_few": "",
+                "is_not_sell": "",
+            },
+            {
+                "screen_code": 100,
+                "date_jouei": "20261204",
+                "title_full": "1742-1",
+                "time_begin": "2010",
+                "in_time": "1",
+                "is_empty": "",
+                "is_window": "",
+                "is_few": "1",
+                "is_not_sell": "",
+            },
+        ]
+
+        movies = parse_cineticket_schedule_html(
+            html=sample_html,
+            target_date=date(2026, 12, 4),
+            theater_id="movieon_yamagata",
+            availability_items=availability,
+            booking_url_builder=sub_provider.build_booking_url,
+            info_url=sub_provider.resolve_movie_info_url("movieon_yamagata"),
+            theater_info=info,
+        )
+        self.assertEqual(len(movies), 1)
+        m = movies[0]
+        self.assertEqual(m.info_url, "https://movieon.jp/")
+        self.assertEqual(len(m.screenings), 2)
+
+        s_mx4d, s_t10 = m.screenings
+        self.assertEqual(s_mx4d.screen_name, "シアター2")
+        self.assertIn("MX4D", s_mx4d.tags)
+        self.assertEqual(s_mx4d.seat_status, SeatStatus.AVAILABLE)
+        self.assertEqual(
+            s_mx4d.booking_url,
+            "https://movieon.cineticket.jp/theater/yamagata/screen/20/select_seat_pre?date=20261204&title=1742-0&start=1735&early=0",
+        )
+
+        self.assertEqual(s_t10.screen_name, "シアター10")
+        self.assertNotIn("MX4D", s_t10.tags)
+        self.assertEqual(s_t10.seat_status, SeatStatus.FEW)
+        self.assertEqual(
+            s_t10.booking_url,
+            "https://movieon.cineticket.jp/theater/yamagata/screen/100/select_seat_pre?date=20261204&title=1742-1&start=2010&early=0",
+        )
+
+    def test_sboticket_parsing_statuses_security_and_closed_days(self):
+        base_url = "https://tsuruokamachikine.sboticket.net"
+
+        # ステータス判定網羅
+        self.assertEqual(
+            map_sboticket_seat_status(
+                '<span>◎</span><a href="https://tsuruokamachikine.sboticket.net/reserve?schedule=15195">購入する</a>'
+            ),
+            (
+                SeatStatus.AVAILABLE,
+                True,
+                "https://tsuruokamachikine.sboticket.net/reserve?schedule=15195",
+            ),
+        )
+        self.assertEqual(
+            map_sboticket_seat_status(
+                '<span>○</span><a href="/reserve?schedule=15196">購入する</a>'
+            ),
+            (SeatStatus.AVAILABLE, True, "/reserve?schedule=15196"),
+        )
+        self.assertEqual(
+            map_sboticket_seat_status(
+                '<span>△</span><a href="/reserve?schedule=15197">購入する</a>'
+            ),
+            (SeatStatus.FEW, True, "/reserve?schedule=15197"),
+        )
+        self.assertEqual(
+            map_sboticket_seat_status(
+                '<span>◎</span><span class="counterSales">窓口販売</span>'
+            ),
+            (SeatStatus.AVAILABLE, False, ""),
+        )
+        self.assertEqual(
+            map_sboticket_seat_status(
+                '<span>×</span><span class="counterSales">販売終了</span>'
+            ),
+            (SeatStatus.FULL, False, ""),
+        )
+        self.assertEqual(
+            map_sboticket_seat_status("<span></span>"),
+            (SeatStatus.UNSOLD, False, ""),
+        )
+
+        # URLサニタイズ検証
+        self.assertEqual(
+            validate_sboticket_booking_url(
+                base_url,
+                "https://tsuruokamachikine.sboticket.net/reserve?schedule=15195",
+            ),
+            (
+                "https://tsuruokamachikine.sboticket.net/reserve?schedule=15195",
+                "15195",
+            ),
+        )
+        self.assertEqual(
+            validate_sboticket_booking_url(
+                base_url, "https://evil.example.com/reserve?schedule=1"
+            ),
+            ("", ""),
+        )
+        self.assertEqual(
+            validate_sboticket_booking_url(
+                base_url, "http://tsuruokamachikine.sboticket.net/reserve?schedule=1"
+            ),
+            ("", ""),
+        )
+        self.assertEqual(
+            validate_sboticket_booking_url(base_url, "/reserve?schedule=../bad"),
+            ("", ""),
+        )
+
+        sample_html = """
+        <article id="schedule">
+          <div id="scheduleByDay">
+            <div class="content" data-date="20261203">
+              <h3 data-content-id="1" data-date="20261203" data-day="木">12/3(木)</h3>
+              <div data-content-id="1">
+                <section>
+                  <div class="title_rating">わたしの知らない子どもたち</div>
+                  <div class="title_rating_area"><p class="rating_icon">PG12</p></div>
+                  <ul class="time">
+                    <li>
+                      <div class="timeTxt">09:10 〜 11:44 </div>
+                      <div class="ticket"><span></span></div>
+                    </li>
+                    <li>
+                      <div class="timeTxt">18:55 〜 20:34 </div>
+                      <div class="ticket">
+                        <span>◎</span>
+                        <a href="https://tsuruokamachikine.sboticket.net/reserve?schedule=15195">購入する</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+              </div>
+              <div data-content-id="1">
+                <section>
+                  <div class="title">またまたあぶない刑事 4Kデジタルリマスター</div>
+                  <ul class="time">
+                    <li>
+                      <div class="timeTxt">11:20 〜 12:59 </div>
+                      <div class="ticket">
+                        <span>◎</span>
+                        <span class="counterSales">窓口販売</span>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+            <div class="content" data-date="20261208">
+              <h3 data-content-id="6" data-date="20261208" data-day="火">12/8(火)</h3>
+              <div data-content-id="6" class="emp"></div>
+            </div>
+            <div class="content" data-date="20261209">
+              <h3 data-content-id="7" data-date="20261209" data-day="水">12/9(水)</h3>
+              <div data-content-id="7">
+                <section>
+                  <div class="title">クイーン：ブダペスト</div>
+                  <ul class="time">
+                    <li>
+                      <div class="timeTxt">13:10 〜 14:49 </div>
+                      <div class="ticket">
+                        <span>△</span>
+                        <a href="https://tsuruokamachikine.sboticket.net/reserve?schedule=15210">購入する</a>
+                      </div>
+                    </li>
+                  </ul>
+                </section>
+              </div>
+            </div>
+            <div class="content" data-date="20261215">
+              <h3 data-content-id="13" data-date="20261215" data-day="火">12/15(火)</h3>
+              <div data-content-id="13" class="emp"></div>
+            </div>
+          </div>
+        </article>
+        """
+
+        movies_dec3 = parse_sboticket_schedule_html(
+            html=sample_html,
+            target_date=date(2026, 12, 3),
+            theater_id="tsuruoka_machikine",
+            base_url=base_url,
+            info_url="https://www.machikine.net/",
+        )
+        self.assertEqual(
+            [m.movie_title for m in movies_dec3],
+            [
+                "わたしの知らない子どもたち",
+                "またまたあぶない刑事 4Kデジタルリマスター",
+            ],
+        )
+        self.assertEqual(movies_dec3[0].info_url, "https://www.machikine.net/")
+        s_unsold, s_buy = movies_dec3[0].screenings
+        self.assertEqual(
+            (s_unsold.start_time, s_unsold.end_time, s_unsold.seat_status, s_unsold.booking_url),
+            ("09:10", "11:44", SeatStatus.UNSOLD, ""),
+        )
+        self.assertEqual(
+            (s_buy.start_time, s_buy.end_time, s_buy.seat_status, s_buy.booking_url),
+            (
+                "18:55",
+                "20:34",
+                SeatStatus.AVAILABLE,
+                "https://tsuruokamachikine.sboticket.net/reserve?schedule=15195",
+            ),
+        )
+        s_counter = movies_dec3[1].screenings[0]
+        self.assertEqual(
+            (s_counter.seat_status, s_counter.booking_url, s_counter.screen_name),
+            (SeatStatus.AVAILABLE, "", "スクリーン未定"),
+        )
+
+        # 休館日判定 (公開範囲内の火曜 12/8 は休館日、範囲外未発表 12/15 は非休館日)
+        self.assertTrue(
+            is_sboticket_closed_date(sample_html, date(2026, 12, 8), [1])
+        )
+        self.assertFalse(
+            is_sboticket_closed_date(sample_html, date(2026, 12, 9), [1])
+        )
+        self.assertFalse(
+            is_sboticket_closed_date(sample_html, date(2026, 12, 15), [1])
+        )
+
+        provider = OtherCinemaProvider()
+        with patch.object(
+            SboTicketProvider, "_fetch_html", return_value=sample_html
+        ):
+            resp_closed = provider.get_schedule_response(
+                "tsuruoka_machikine", date(2026, 12, 8)
+            )
+            self.assertEqual(resp_closed.movies, [])
+            self.assertEqual(resp_closed.message, "休館日です")
+
+            resp_open = provider.get_schedule_response(
+                "tsuruoka_machikine", date(2026, 12, 9)
+            )
+            self.assertEqual(len(resp_open.movies), 1)
+            self.assertIsNone(resp_open.message)
+            self.assertEqual(resp_open.movies[0].screenings[0].seat_status, SeatStatus.FEW)
+
+            resp_unannounced = provider.get_schedule_response(
+                "tsuruoka_machikine", date(2026, 12, 15)
+            )
+            self.assertEqual(resp_unannounced.movies, [])
+            self.assertIsNone(resp_unannounced.message)
 
 
 if __name__ == "__main__":

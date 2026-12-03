@@ -80,6 +80,12 @@ ALLOWED_DOMAINS: Set[str] = {
     "storage.eigaland.com",
     "cinema.outcrop.jp",
     "onariza.oodate.or.jp",
+    "movieon.cineticket.jp",
+    "movieon.jp",
+    "www.movieon.jp",
+    "tsuruokamachikine.sboticket.net",
+    "www.machikine.net",
+    "machikine.net",
 }
 
 # 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)

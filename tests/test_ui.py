@@ -799,6 +799,19 @@ ShellRoot {
         Qt.quit();
         return;
       }
+      if (!CinemaUtils.validateExternalUrl("https://movieon.cineticket.jp/theater/yamagata/screen/40/select_seat_pre?date=20261204&title=1682-0&start=1120&early=0").ok ||
+          !CinemaUtils.validateExternalUrl("https://movieon.jp/").ok ||
+          !CinemaUtils.validateExternalUrl("https://tsuruokamachikine.sboticket.net/reserve?schedule=15195").ok ||
+          !CinemaUtils.validateExternalUrl("https://www.machikine.net/").ok) {
+        console.log("[TEST_FAIL] Yamagata theater URLs rejected");
+        Qt.quit();
+        return;
+      }
+      if (CinemaUtils.extractScreenNumber("キネマ3") !== 3) {
+        console.log("[TEST_FAIL] Kinema screen number extraction failed");
+        Qt.quit();
+        return;
+      }
       if (CinemaUtils.validateExternalUrl("https://evil.example.com/").reason !== "unauthorized_domain") {
         console.log("[TEST_FAIL] Unauthorized domain should fail");
         Qt.quit();
