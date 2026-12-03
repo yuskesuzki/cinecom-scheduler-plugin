@@ -10,6 +10,7 @@ from scraper.providers import get_provider
 from scraper.providers.base import BaseCinemaProvider
 from scraper.providers.other import (
     ADAPTER_REGISTRY,
+    AlveTheaterProvider,
     ChugekiProvider,
     CinemaDictProvider,
     CinemaFrontierProvider,
@@ -32,6 +33,7 @@ from scraper.providers.other import (
     build_image_schedule_page_url,
     build_lecinemaquatre_booking_url,
     build_morioka_lumiere_info_url,
+    clean_alve_movie_title,
     clean_cinema_frontier_title,
     determine_smart_theater_seat_status,
     expand_theaterkino_dates,
@@ -40,6 +42,7 @@ from scraper.providers.other import (
     is_lecinemaquatre_closed_date,
     is_morioka_lumiere_closed_date,
     is_shochiku_amze_closed_date,
+    map_alve_seat_status,
     map_cinema_frontier_seat_status,
     map_cineticket_seat_status,
     map_oscinemas_seat_status,
@@ -47,6 +50,7 @@ from scraper.providers.other import (
     normalize_cinema_frontier_screen_name,
     normalize_cineticket_screen_name,
     normalize_smart_theater_screen_name,
+    parse_alve_schedule_json,
     parse_chugeki_schedule_html,
     parse_cinema_frontier_schedule_html,
     parse_cinemadict_schedule_html,
@@ -104,6 +108,7 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIn("chugeki", ADAPTER_REGISTRY)
         self.assertIn("morioka_lumiere", ADAPTER_REGISTRY)
         self.assertIn("official_link", ADAPTER_REGISTRY)
+        self.assertIn("alve_theater", ADAPTER_REGISTRY)
         self.assertIs(ADAPTER_REGISTRY["smt_legacy"], SmtLegacyProvider)
         self.assertIs(ADAPTER_REGISTRY["cinema_frontier"], CinemaFrontierProvider)
         self.assertIs(ADAPTER_REGISTRY["oscinemas"], OsCinemasProvider)
@@ -120,6 +125,7 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIs(ADAPTER_REGISTRY["chugeki"], ChugekiProvider)
         self.assertIs(ADAPTER_REGISTRY["morioka_lumiere"], MoriokaLumiereProvider)
         self.assertIs(ADAPTER_REGISTRY["official_link"], OfficialLinkProvider)
+        self.assertIs(ADAPTER_REGISTRY["alve_theater"], AlveTheaterProvider)
         for cls in ADAPTER_REGISTRY.values():
             self.assertTrue(issubclass(cls, BaseCinemaProvider))
 
@@ -202,10 +208,19 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertEqual(lumiere_info["adapter"], "morioka_lumiere")
         self.assertIsInstance(lumiere_provider, MoriokaLumiereProvider)
 
-        for ol_tid in ("ichinoseki_cineplaza", "cinema_de_aeru"):
+        for ol_tid in (
+            "ichinoseki_cineplaza",
+            "cinema_de_aeru",
+            "onariza",
+            "outcrop_cinema",
+        ):
             ol_info, ol_provider = provider._resolve_provider(ol_tid)
             self.assertEqual(ol_info["adapter"], "official_link")
             self.assertIsInstance(ol_provider, OfficialLinkProvider)
+
+        alve_info, alve_provider = provider._resolve_provider("alve_theater")
+        self.assertEqual(alve_info["adapter"], "alve_theater")
+        self.assertIsInstance(alve_provider, AlveTheaterProvider)
 
     def test_unsupported_adapter_raises_value_error(self):
         provider = OtherCinemaProvider()
@@ -2777,6 +2792,194 @@ class TestIwateTheaters(unittest.TestCase):
                 resp_aeru.schedule_source_url, "https://www.cinemadeaeru.com/"
             )
             self.assertEqual(resp_aeru.message, OFFICIAL_LINK_MESSAGE)
+
+
+class TestAkitaTheaters(unittest.TestCase):
+    def test_alve_theater_json_parsing_and_seat_statuses(self):
+        import json as json_lib
+        from scraper.sanitizer import UnsafeUrlError, build_safe_url
+
+        self.assertEqual(
+            clean_alve_movie_title("隣人たち【2026年12月3日 終了予定】"),
+            "隣人たち",
+        )
+        self.assertEqual(
+            map_alve_seat_status("◯ 余裕あり", True, 50), SeatStatus.AVAILABLE
+        )
+        self.assertEqual(
+            map_alve_seat_status("△ 残少", True, 5), SeatStatus.FEW
+        )
+        self.assertEqual(
+            map_alve_seat_status("× 満席", False, 0), SeatStatus.FULL
+        )
+        self.assertEqual(
+            map_alve_seat_status("◯ 余裕あり", True, 0), SeatStatus.FULL
+        )
+        self.assertEqual(
+            map_alve_seat_status("- 販売対象外", False, 120), SeatStatus.UNSOLD
+        )
+
+        sample_payload = [
+            {
+                "movieDetail": {
+                    "movieId": "6acd7dd36241f60c82f77603",
+                    "movieName": "隣人たち【2026年12月3日 終了予定】",
+                    "originalName": "MOTHERS' INSTINCT",
+                },
+                "houseList": [
+                    {
+                        "houseName": "シアター 1",
+                        "versions": "2D",
+                        "showList": [
+                            {
+                                "showId": "show_unsold",
+                                "startTime": "2026-12-03T09:00:00+09:00",
+                                "endTime": "2026-12-03T10:40:00+09:00",
+                                "version": "2D",
+                                "version2": "字幕",
+                                "version3": [],
+                                "screenName": "シアター 1",
+                                "ticketingUrl": "https://app.eigaland.com/booking?&scheduleId=show_unsold",
+                                "remainingSeat": 125,
+                                "congestionStatus": "- 販売対象外",
+                                "purchasable": False,
+                            },
+                            {
+                                "showId": "show_few",
+                                "startTime": "2026-12-03T13:15:00+09:00",
+                                "endTime": "2026-12-03T14:55:00+09:00",
+                                "version": "2D",
+                                "version2": "字幕",
+                                "version3": [],
+                                "screenName": "シアター 2",
+                                "ticketingUrl": "https://app.eigaland.com/booking?&scheduleId=show_few",
+                                "remainingSeat": 3,
+                                "congestionStatus": "△ 残少",
+                                "purchasable": True,
+                            },
+                            {
+                                "showId": "show_full",
+                                "startTime": "2026-12-03T18:00:00+09:00",
+                                "endTime": "2026-12-03T19:40:00+09:00",
+                                "version": "2D",
+                                "version2": "吹替",
+                                "version3": [],
+                                "screenName": "シアター 3",
+                                "ticketingUrl": "https://app.eigaland.com/booking?&scheduleId=show_full",
+                                "remainingSeat": 0,
+                                "congestionStatus": "× 満席",
+                                "purchasable": False,
+                            },
+                        ],
+                    }
+                ],
+            },
+            {
+                "movieDetail": {
+                    "movieId": "6acd7e476241f60c82f77604",
+                    "movieName": "君の話",
+                    "originalName": "",
+                },
+                "houseList": [
+                    {
+                        "houseName": "シアター 1",
+                        "versions": "2D",
+                        "showList": [
+                            {
+                                "showId": "show_avail",
+                                "startTime": "2026-12-03T10:15:00+09:00",
+                                "endTime": "2026-12-03T12:20:00+09:00",
+                                "version": "2D",
+                                "version2": "なし",
+                                "version3": [],
+                                "screenName": "シアター 1",
+                                "ticketingUrl": "https://app.eigaland.com/booking?&scheduleId=show_avail",
+                                "remainingSeat": 100,
+                                "congestionStatus": "◯ 余裕あり",
+                                "purchasable": True,
+                            }
+                        ],
+                    }
+                ],
+            },
+        ]
+
+        movies = parse_alve_schedule_json(
+            json_lib.dumps(sample_payload), date(2026, 12, 3)
+        )
+        self.assertEqual(
+            [m.movie_title for m in movies],
+            ["隣人たち（字幕）", "君の話", "隣人たち（吹替）"],
+        )
+
+        m_sub = movies[0]
+        self.assertEqual(m_sub.movie_title_en, "MOTHERS' INSTINCT")
+        self.assertEqual(
+            m_sub.info_url,
+            "https://alvetheater.com/showing/6acd7dd36241f60c82f77603",
+        )
+        self.assertEqual(len(m_sub.screenings), 2)
+        s0, s1 = m_sub.screenings
+        self.assertEqual((s0.screen_name, s0.start_time, s0.end_time, s0.seat_status, s0.booking_url), ("シアター1", "09:00", "10:40", SeatStatus.UNSOLD, ""))
+        self.assertEqual(
+            (s1.screen_name, s1.start_time, s1.end_time, s1.seat_status, s1.booking_url),
+            (
+                "シアター2",
+                "13:15",
+                "14:55",
+                SeatStatus.FEW,
+                "https://app.eigaland.com/booking?scheduleId=show_few",
+            ),
+        )
+
+        m_kimi = movies[1]
+        self.assertIsNone(m_kimi.movie_title_en)
+        self.assertEqual(m_kimi.screenings[0].seat_status, SeatStatus.AVAILABLE)
+        self.assertEqual(
+            m_kimi.screenings[0].booking_url,
+            "https://app.eigaland.com/booking?scheduleId=show_avail",
+        )
+
+        m_dub = movies[2]
+        self.assertEqual(m_dub.screenings[0].seat_status, SeatStatus.FULL)
+        self.assertEqual(m_dub.screenings[0].booking_url, "")
+
+        self.assertEqual(parse_alve_schedule_json("", date(2026, 12, 3)), [])
+
+        # レガシーHTTP例外 (onariza.oodate.or.jp のみ許可、他ドメイン http:// は拒否)
+        self.assertEqual(
+            build_safe_url("http://onariza.oodate.or.jp/"),
+            "http://onariza.oodate.or.jp/",
+        )
+        with self.assertRaises(UnsafeUrlError):
+            build_safe_url("http://alvetheater.com/")
+
+    def test_akita_official_link_theaters_no_network_calls(self):
+        provider = OtherCinemaProvider()
+        with patch(
+            "urllib.request.urlopen",
+            side_effect=AssertionError("OfficialLinkProvider must not perform network requests"),
+        ):
+            self.assertEqual(provider.fetch_movies("onariza", date(2026, 12, 3)), [])
+            self.assertEqual(
+                provider.fetch_movies("outcrop_cinema", date(2026, 12, 3)), []
+            )
+
+            resp_onariza = provider.get_schedule_response("onariza", date(2026, 12, 3))
+            self.assertEqual(resp_onariza.movies, [])
+            self.assertEqual(
+                resp_onariza.schedule_source_url, "http://onariza.oodate.or.jp/"
+            )
+            self.assertEqual(resp_onariza.message, OFFICIAL_LINK_MESSAGE)
+
+            resp_outcrop = provider.get_schedule_response(
+                "outcrop_cinema", date(2026, 12, 3)
+            )
+            self.assertEqual(resp_outcrop.movies, [])
+            self.assertEqual(
+                resp_outcrop.schedule_source_url, "https://cinema.outcrop.jp/"
+            )
+            self.assertEqual(resp_outcrop.message, OFFICIAL_LINK_MESSAGE)
 
 
 if __name__ == "__main__":

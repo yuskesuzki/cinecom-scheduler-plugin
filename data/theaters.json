@@ -38747,6 +38747,99 @@
             ]
           },
           "prefecture": "岩手県"
+        },
+        {
+          "id": "alve_theater",
+          "code": "alve_theater",
+          "name": "AL☆VEシアター supported by 109シネマズ",
+          "region": "秋田県",
+          "adapter": "alve_theater",
+          "base_url": "https://alvetheater.com",
+          "official_url": "https://alvetheater.com/",
+          "facility": {
+            "url": "https://alvetheater.com/intro",
+            "screens": [
+              {
+                "name": "シアター1",
+                "features": [],
+                "total_seats": 129,
+                "seats": {
+                  "一般座席": 127,
+                  "車椅子席": 2
+                },
+                "seat_map_url": "https://storage.eigaland.com/eigaland/prod/file_1681707465883.jpg"
+              },
+              {
+                "name": "シアター2",
+                "features": [],
+                "total_seats": 129,
+                "seats": {
+                  "一般座席": 127,
+                  "車椅子席": 2
+                },
+                "seat_map_url": "https://storage.eigaland.com/eigaland/prod/file_1681790997929.jpg"
+              },
+              {
+                "name": "シアター3",
+                "features": [],
+                "total_seats": 129,
+                "seats": {
+                  "一般座席": 127,
+                  "車椅子席": 2
+                },
+                "seat_map_url": "https://storage.eigaland.com/eigaland/prod/file_1681793864985.jpg"
+              }
+            ]
+          },
+          "prefecture": "秋田県"
+        },
+        {
+          "id": "onariza",
+          "code": "onariza",
+          "name": "御成座",
+          "region": "秋田県",
+          "adapter": "official_link",
+          "base_url": "http://onariza.oodate.or.jp",
+          "official_url": "http://onariza.oodate.or.jp/",
+          "facility": {
+            "url": "http://onariza.oodate.or.jp/info",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 200,
+                "seats": {
+                  "一般座席": 200
+                },
+                "screen_size": "4m × 9m",
+                "sound": "ドルビーSRD-6ch"
+              }
+            ]
+          },
+          "prefecture": "秋田県"
+        },
+        {
+          "id": "outcrop_cinema",
+          "code": "outcrop_cinema",
+          "name": "アウトクロップ・シネマ",
+          "region": "秋田県",
+          "adapter": "official_link",
+          "base_url": "https://cinema.outcrop.jp",
+          "official_url": "https://cinema.outcrop.jp/",
+          "facility": {
+            "url": "https://cinema.outcrop.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 16,
+                "seats": {
+                  "一般座席": 16
+                }
+              }
+            ]
+          },
+          "prefecture": "秋田県"
         }
       ]
     }

@@ -88,7 +88,17 @@ var ALLOWED_CINEMA_DOMAINS = [
   "www.nanbukogyo.jp",
   "www.cinemadeaeru.com",
   "cinemadeaeru.com",
-  "x.com"
+  "x.com",
+  "alvetheater.com",
+  "www.alvetheater.com",
+  "storage.eigaland.com",
+  "cinema.outcrop.jp",
+  "onariza.oodate.or.jp"
+];
+
+// 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)
+var LEGACY_HTTP_CINEMA_DOMAINS = [
+  "onariza.oodate.or.jp"
 ];
 
 function findChainEntry(chainId) {
@@ -166,14 +176,19 @@ function validateExternalUrl(url) {
   if (!trimmed) {
     return { ok: false, reason: "empty", value: "" };
   }
-  if (!trimmed.startsWith("https://")) {
+  var isHttps = trimmed.startsWith("https://");
+  var isHttp = trimmed.startsWith("http://");
+  if (!isHttps && !isHttp) {
     return { ok: false, reason: "non_https", value: trimmed };
   }
-  var hostMatch = trimmed.match(/^https:\/\/([^\/:]+)/i);
+  var hostMatch = trimmed.match(/^https?:\/\/([^\/:]+)/i);
   if (!hostMatch || !hostMatch[1]) {
     return { ok: false, reason: "malformed", value: trimmed };
   }
   var hostname = hostMatch[1].toLowerCase();
+  if (isHttp && LEGACY_HTTP_CINEMA_DOMAINS.indexOf(hostname) === -1) {
+    return { ok: false, reason: "non_https", value: trimmed };
+  }
   for (var i = 0; i < ALLOWED_CINEMA_DOMAINS.length; i++) {
     if (ALLOWED_CINEMA_DOMAINS[i] === hostname) {
       return { ok: true, url: trimmed, hostname: hostname };

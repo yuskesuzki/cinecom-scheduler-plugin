@@ -788,6 +788,17 @@ ShellRoot {
         Qt.quit();
         return;
       }
+      if (CinemaUtils.validateExternalUrl("http://cinema.outcrop.jp/").reason !== "non_https") {
+        console.log("[TEST_FAIL] non-legacy http URL should fail with non_https");
+        Qt.quit();
+        return;
+      }
+      var legacyHttpUrl = CinemaUtils.validateExternalUrl("http://onariza.oodate.or.jp/");
+      if (!legacyHttpUrl.ok || legacyHttpUrl.hostname !== "onariza.oodate.or.jp") {
+        console.log("[TEST_FAIL] Legacy http exception onariza.oodate.or.jp rejected");
+        Qt.quit();
+        return;
+      }
       if (CinemaUtils.validateExternalUrl("https://evil.example.com/").reason !== "unauthorized_domain") {
         console.log("[TEST_FAIL] Unauthorized domain should fail");
         Qt.quit();
@@ -943,8 +954,8 @@ ShellRoot {
         self.assertNotIn("Failed to load configuration", output)
 
     def test_allowed_domains_parity_with_python_sanitizer(self):
-        """CinemaUtils.js の ALLOWED_CINEMA_DOMAINS が scraper/sanitizer.py の ALLOWED_DOMAINS と完全一致することを検証"""
-        from scraper.sanitizer import ALLOWED_DOMAINS
+        """CinemaUtils.js の ALLOWED_CINEMA_DOMAINS / LEGACY_HTTP_CINEMA_DOMAINS が scraper/sanitizer.py と完全一致することを検証"""
+        from scraper.sanitizer import ALLOWED_DOMAINS, LEGACY_HTTP_ALLOWED_DOMAINS
 
         qml = """import QtQuick
 import Quickshell
@@ -954,6 +965,7 @@ ShellRoot {
   Scope {
     Component.onCompleted: {
       console.log("DOMAINS_JSON=" + JSON.stringify(CinemaUtils.ALLOWED_CINEMA_DOMAINS));
+      console.log("LEGACY_HTTP_JSON=" + JSON.stringify(CinemaUtils.LEGACY_HTTP_CINEMA_DOMAINS));
       Qt.quit();
     }
   }
@@ -968,6 +980,15 @@ ShellRoot {
         qml_domains = json.loads(raw_json)
         self.assertEqual(set(qml_domains), ALLOWED_DOMAINS)
         self.assertEqual(len(qml_domains), len(ALLOWED_DOMAINS))
+
+        self.assertIn("LEGACY_HTTP_JSON=", output)
+        legacy_line = next(
+            line for line in output.splitlines() if "LEGACY_HTTP_JSON=" in line
+        )
+        legacy_raw = legacy_line.split("LEGACY_HTTP_JSON=", 1)[1].strip()
+        qml_legacy = json.loads(legacy_raw)
+        self.assertEqual(set(qml_legacy), LEGACY_HTTP_ALLOWED_DOMAINS)
+        self.assertEqual(len(qml_legacy), len(LEGACY_HTTP_ALLOWED_DOMAINS))
 
     def test_image_schedule_view_zoom_and_url_validation(self):
         """ImageScheduleView.qml のドメイン検証・ズーム操作・複数画像切替・設備/外部URLシグナルを検証"""

@@ -75,6 +75,16 @@ ALLOWED_DOMAINS: Set[str] = {
     "www.cinemadeaeru.com",
     "cinemadeaeru.com",
     "x.com",
+    "alvetheater.com",
+    "www.alvetheater.com",
+    "storage.eigaland.com",
+    "cinema.outcrop.jp",
+    "onariza.oodate.or.jp",
+}
+
+# 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)
+LEGACY_HTTP_ALLOWED_DOMAINS: Set[str] = {
+    "onariza.oodate.or.jp",
 }
 
 # 制御文字の検出パターン
@@ -108,7 +118,7 @@ def build_safe_url(
 ) -> str:
     """
     安全な予約URLを構築する。
-    - スキームは https のみ許可
+    - スキームは https のみ許可（ただし LEGACY_HTTP_ALLOWED_DOMAINS に限り http を許可）
     - ホスト名は ALLOWED_DOMAINS に含まれるもののみ許可
     - パスとクエリパラメータはすべてパーセントエンコード
     """
@@ -116,7 +126,10 @@ def build_safe_url(
         raise UnsafeUrlError("Base URL is empty or contains control characters.")
 
     parsed = urlparse(base_url)
-    if parsed.scheme != "https":
+    is_legacy_http = (
+        parsed.scheme == "http" and parsed.hostname in LEGACY_HTTP_ALLOWED_DOMAINS
+    )
+    if parsed.scheme != "https" and not is_legacy_http:
         raise UnsafeUrlError(f"Only 'https' scheme is allowed, got: {parsed.scheme!r}")
 
     if parsed.hostname not in ALLOWED_DOMAINS:
@@ -132,7 +145,7 @@ def build_safe_url(
     encoded_query = urlencode(query_params, doseq=True) if query_params else parsed.query
 
     safe_url = urlunparse((
-        "https",
+        parsed.scheme,
         parsed.netloc,
         full_path,
         "",

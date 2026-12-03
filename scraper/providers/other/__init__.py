@@ -4,6 +4,12 @@ from typing import Any, Dict, List, Optional, Tuple, Type
 from ...models import MovieSchedule, TheaterScheduleResponse
 from ...sanitizer import sanitize_identifier
 from ..base import BaseCinemaProvider
+from .alve_theater import (
+    AlveTheaterProvider,
+    clean_alve_movie_title,
+    map_alve_seat_status,
+    parse_alve_schedule_json,
+)
 from .chugeki import (
     ChugekiProvider,
     is_chugeki_closed_date,
@@ -116,6 +122,7 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     ChugekiProvider.ADAPTER_ID: ChugekiProvider,
     MoriokaLumiereProvider.ADAPTER_ID: MoriokaLumiereProvider,
     OfficialLinkProvider.ADAPTER_ID: OfficialLinkProvider,
+    AlveTheaterProvider.ADAPTER_ID: AlveTheaterProvider,
 }
 
 
@@ -191,6 +198,7 @@ class OtherCinemaProvider(BaseCinemaProvider):
 
 __all__ = [
     "ADAPTER_REGISTRY",
+    "AlveTheaterProvider",
     "ChugekiProvider",
     "CinemaDictProvider",
     "CinemaFrontierProvider",
@@ -213,6 +221,7 @@ __all__ = [
     "build_image_schedule_page_url",
     "build_lecinemaquatre_booking_url",
     "build_morioka_lumiere_info_url",
+    "clean_alve_movie_title",
     "clean_cinema_frontier_title",
     "determine_smart_theater_seat_status",
     "expand_theaterkino_dates",
@@ -221,6 +230,7 @@ __all__ = [
     "is_lecinemaquatre_closed_date",
     "is_morioka_lumiere_closed_date",
     "is_shochiku_amze_closed_date",
+    "map_alve_seat_status",
     "map_cinema_frontier_seat_status",
     "map_cineticket_seat_status",
     "map_oscinemas_seat_status",
@@ -228,6 +238,7 @@ __all__ = [
     "normalize_cinema_frontier_screen_name",
     "normalize_cineticket_screen_name",
     "normalize_smart_theater_screen_name",
+    "parse_alve_schedule_json",
     "parse_chugeki_schedule_html",
     "parse_cinema_frontier_schedule_html",
     "parse_cinemadict_schedule_html",

@@ -2099,6 +2099,24 @@
       "id": "cinema_de_aeru",
       "name": "シネマ・デ・アエル",
       "prefecture": "岩手県"
+    },
+    {
+      "chain_id": "other",
+      "id": "alve_theater",
+      "name": "AL☆VEシアター supported by 109シネマズ",
+      "prefecture": "秋田県"
+    },
+    {
+      "chain_id": "other",
+      "id": "onariza",
+      "name": "御成座",
+      "prefecture": "秋田県"
+    },
+    {
+      "chain_id": "other",
+      "id": "outcrop_cinema",
+      "name": "アウトクロップ・シネマ",
+      "prefecture": "秋田県"
     }
   ]
 }
