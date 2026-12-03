@@ -11,6 +11,12 @@ from .cinema_frontier import (
     normalize_cinema_frontier_screen_name,
     parse_cinema_frontier_schedule_html,
 )
+from .cinemadict import (
+    CinemaDictProvider,
+    build_cinemadict_info_url,
+    is_cinemadict_closed_date,
+    parse_cinemadict_schedule_html,
+)
 from .cinemairis import (
     CinemaIrisProvider,
     parse_cinemairis_period,
@@ -22,6 +28,11 @@ from .cinemataurus import (
     parse_cinemataurus_index,
     parse_cinemataurus_period,
     parse_cinemataurus_schedule_html,
+)
+from .cinemavillage8 import (
+    CinemaVillage8Provider,
+    parse_cinemavillage8_period,
+    parse_cinemavillage8_schedule_html,
 )
 from .cineticket import (
     CineticketProvider,
@@ -47,6 +58,12 @@ from .oscinemas import (
     OsCinemasProvider,
     map_oscinemas_seat_status,
     parse_oscinemas_schedule_html,
+)
+from .shochiku_amze import (
+    ShochikuAmzeProvider,
+    is_shochiku_amze_closed_date,
+    parse_shochiku_amze_schedule_html,
+    resolve_shochiku_amze_month_day,
 )
 from .smart_theater import (
     SmartTheaterProvider,
@@ -77,6 +94,9 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     SmartTheaterProvider.ADAPTER_ID: SmartTheaterProvider,
     ImageScheduleProvider.ADAPTER_ID: ImageScheduleProvider,
     LeCinemaQuatreProvider.ADAPTER_ID: LeCinemaQuatreProvider,
+    ShochikuAmzeProvider.ADAPTER_ID: ShochikuAmzeProvider,
+    CinemaDictProvider.ADAPTER_ID: CinemaDictProvider,
+    CinemaVillage8Provider.ADAPTER_ID: CinemaVillage8Provider,
 }
 
 
@@ -152,23 +172,29 @@ class OtherCinemaProvider(BaseCinemaProvider):
 
 __all__ = [
     "ADAPTER_REGISTRY",
+    "CinemaDictProvider",
     "CinemaFrontierProvider",
     "CinemaIrisProvider",
     "CinemaTaurusProvider",
+    "CinemaVillage8Provider",
     "CineticketProvider",
     "ImageScheduleProvider",
     "LeCinemaQuatreProvider",
     "OsCinemasProvider",
     "OtherCinemaProvider",
+    "ShochikuAmzeProvider",
     "SmartTheaterProvider",
     "SmtLegacyProvider",
     "TheaterKinoProvider",
+    "build_cinemadict_info_url",
     "build_image_schedule_page_url",
     "build_lecinemaquatre_booking_url",
     "clean_cinema_frontier_title",
     "determine_smart_theater_seat_status",
     "expand_theaterkino_dates",
+    "is_cinemadict_closed_date",
     "is_lecinemaquatre_closed_date",
+    "is_shochiku_amze_closed_date",
     "map_cinema_frontier_seat_status",
     "map_cineticket_seat_status",
     "map_oscinemas_seat_status",
@@ -177,21 +203,26 @@ __all__ = [
     "normalize_cineticket_screen_name",
     "normalize_smart_theater_screen_name",
     "parse_cinema_frontier_schedule_html",
+    "parse_cinemadict_schedule_html",
     "parse_cinemairis_period",
     "parse_cinemairis_schedule_html",
     "parse_cinemairis_schedule_index",
     "parse_cinemataurus_index",
     "parse_cinemataurus_period",
     "parse_cinemataurus_schedule_html",
+    "parse_cinemavillage8_period",
+    "parse_cinemavillage8_schedule_html",
     "parse_cineticket_schedule_html",
     "parse_image_schedule_details",
     "parse_image_schedule_html",
     "parse_lecinemaquatre_movies_metadata",
     "parse_lecinemaquatre_schedule_html",
     "parse_oscinemas_schedule_html",
+    "parse_shochiku_amze_schedule_html",
     "parse_smart_theater_work_schedule",
     "parse_smt_legacy_schedule_html",
     "parse_theaterkino_period",
     "parse_theaterkino_schedule_html",
+    "resolve_shochiku_amze_month_day",
     "sanitize_schedule_image_url",
 ]

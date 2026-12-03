@@ -117,6 +117,24 @@ class TestCrossTheaterSearch(unittest.TestCase):
             any(t["chain_id"] == "other" and t["theater_id"] == "tjoy_wakkanai" for t in hokkaido_theaters)
         )
 
+        # 青森県に 既存シネコン3館 + 青森松竹アムゼ・シネマディクト・シネマヴィレッジ8・イオン柏 (other) が含まれること
+        aomori_theaters = get_theaters_by_area("青森県")
+        for expected_chain, expected_tid in (
+            ("aeon", "shinaomori"),
+            ("aeon", "hirosaki"),
+            ("toho", "049"),
+            ("other", "aomori_amze"),
+            ("other", "cinemadict"),
+            ("other", "cinemavillage8"),
+        ):
+            self.assertTrue(
+                any(
+                    t["chain_id"] == expected_chain and t["theater_id"] == expected_tid
+                    for t in aomori_theaters
+                ),
+                f"Missing {expected_chain}/{expected_tid} in 青森県",
+            )
+
         # 愛知県に ミッドランドスクエア シネマ / 2 (other) が含まれること
         aichi_theaters = get_theaters_by_area("愛知県")
         self.assertTrue(

@@ -75,7 +75,13 @@ var ALLOWED_CINEMA_DOMAINS = [
   "forum-movie.net",
   "login.member.forum-movie.net",
   "kinocinema.jp",
-  "app.eigaland.com"
+  "app.eigaland.com",
+  "www.s-cinema.com",
+  "s-cinema.com",
+  "www.cinemadict.com",
+  "cinemadict.com",
+  "www.cinemavillage8.com",
+  "cinemavillage8.com"
 ];
 
 function findChainEntry(chainId) {

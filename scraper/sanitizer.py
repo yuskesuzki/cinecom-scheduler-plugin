@@ -62,6 +62,12 @@ ALLOWED_DOMAINS: Set[str] = {
     "login.member.forum-movie.net",
     "kinocinema.jp",
     "app.eigaland.com",
+    "www.s-cinema.com",
+    "s-cinema.com",
+    "www.cinemadict.com",
+    "cinemadict.com",
+    "www.cinemavillage8.com",
+    "cinemavillage8.com",
 }
 
 # 制御文字の検出パターン

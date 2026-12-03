@@ -10,23 +10,29 @@ from scraper.providers import get_provider
 from scraper.providers.base import BaseCinemaProvider
 from scraper.providers.other import (
     ADAPTER_REGISTRY,
+    CinemaDictProvider,
     CinemaFrontierProvider,
     CinemaIrisProvider,
     CinemaTaurusProvider,
+    CinemaVillage8Provider,
     CineticketProvider,
     ImageScheduleProvider,
     LeCinemaQuatreProvider,
     OsCinemasProvider,
     OtherCinemaProvider,
+    ShochikuAmzeProvider,
     SmartTheaterProvider,
     SmtLegacyProvider,
     TheaterKinoProvider,
+    build_cinemadict_info_url,
     build_image_schedule_page_url,
     build_lecinemaquatre_booking_url,
     clean_cinema_frontier_title,
     determine_smart_theater_seat_status,
     expand_theaterkino_dates,
+    is_cinemadict_closed_date,
     is_lecinemaquatre_closed_date,
+    is_shochiku_amze_closed_date,
     map_cinema_frontier_seat_status,
     map_cineticket_seat_status,
     map_oscinemas_seat_status,
@@ -35,22 +41,27 @@ from scraper.providers.other import (
     normalize_cineticket_screen_name,
     normalize_smart_theater_screen_name,
     parse_cinema_frontier_schedule_html,
+    parse_cinemadict_schedule_html,
     parse_cinemairis_period,
     parse_cinemairis_schedule_html,
     parse_cinemairis_schedule_index,
     parse_cinemataurus_index,
     parse_cinemataurus_period,
     parse_cinemataurus_schedule_html,
+    parse_cinemavillage8_period,
+    parse_cinemavillage8_schedule_html,
     parse_cineticket_schedule_html,
     parse_image_schedule_details,
     parse_image_schedule_html,
     parse_lecinemaquatre_movies_metadata,
     parse_lecinemaquatre_schedule_html,
     parse_oscinemas_schedule_html,
+    parse_shochiku_amze_schedule_html,
     parse_smart_theater_work_schedule,
     parse_smt_legacy_schedule_html,
     parse_theaterkino_period,
     parse_theaterkino_schedule_html,
+    resolve_shochiku_amze_month_day,
     sanitize_schedule_image_url,
 )
 
@@ -77,6 +88,9 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIn("smart_theater", ADAPTER_REGISTRY)
         self.assertIn("image_schedule", ADAPTER_REGISTRY)
         self.assertIn("lecinemaquatre", ADAPTER_REGISTRY)
+        self.assertIn("shochiku_amze", ADAPTER_REGISTRY)
+        self.assertIn("cinemadict", ADAPTER_REGISTRY)
+        self.assertIn("cinemavillage8", ADAPTER_REGISTRY)
         self.assertIs(ADAPTER_REGISTRY["smt_legacy"], SmtLegacyProvider)
         self.assertIs(ADAPTER_REGISTRY["cinema_frontier"], CinemaFrontierProvider)
         self.assertIs(ADAPTER_REGISTRY["oscinemas"], OsCinemasProvider)
@@ -87,6 +101,9 @@ class TestOtherCinemaProvider(unittest.TestCase):
         self.assertIs(ADAPTER_REGISTRY["smart_theater"], SmartTheaterProvider)
         self.assertIs(ADAPTER_REGISTRY["image_schedule"], ImageScheduleProvider)
         self.assertIs(ADAPTER_REGISTRY["lecinemaquatre"], LeCinemaQuatreProvider)
+        self.assertIs(ADAPTER_REGISTRY["shochiku_amze"], ShochikuAmzeProvider)
+        self.assertIs(ADAPTER_REGISTRY["cinemadict"], CinemaDictProvider)
+        self.assertIs(ADAPTER_REGISTRY["cinemavillage8"], CinemaVillage8Provider)
         for cls in ADAPTER_REGISTRY.values():
             self.assertTrue(issubclass(cls, BaseCinemaProvider))
 
@@ -148,6 +165,18 @@ class TestOtherCinemaProvider(unittest.TestCase):
         lcq_info, lcq_provider = provider._resolve_provider("le_cinema_quatre")
         self.assertEqual(lcq_info["adapter"], "lecinemaquatre")
         self.assertIsInstance(lcq_provider, LeCinemaQuatreProvider)
+
+        amze_info, amze_provider = provider._resolve_provider("aomori_amze")
+        self.assertEqual(amze_info["adapter"], "shochiku_amze")
+        self.assertIsInstance(amze_provider, ShochikuAmzeProvider)
+
+        dict_info, dict_provider = provider._resolve_provider("cinemadict")
+        self.assertEqual(dict_info["adapter"], "cinemadict")
+        self.assertIsInstance(dict_provider, CinemaDictProvider)
+
+        cv8_info, cv8_provider = provider._resolve_provider("cinemavillage8")
+        self.assertEqual(cv8_info["adapter"], "cinemavillage8")
+        self.assertIsInstance(cv8_provider, CinemaVillage8Provider)
 
     def test_unsupported_adapter_raises_value_error(self):
         provider = OtherCinemaProvider()
@@ -2105,6 +2134,388 @@ class TestOtherCinemaProvider(unittest.TestCase):
                 resp_404 = provider.get_schedule_response("le_cinema_quatre", date(2026, 12, 1))
                 self.assertEqual(resp_404.movies, [])
                 self.assertIsNone(resp_404.message)
+        finally:
+            http_404.close()
+
+
+class TestAomoriTheaters(unittest.TestCase):
+    def test_shochiku_amze_schedule_and_year_rollover(self):
+        # 年またぎ解決
+        self.assertEqual(
+            resolve_shochiku_amze_month_day(1, 2, date(2026, 12, 29)),
+            date(2027, 1, 2),
+        )
+        self.assertEqual(
+            resolve_shochiku_amze_month_day(12, 30, date(2027, 1, 2)),
+            date(2026, 12, 30),
+        )
+
+        sample_html = """
+        <html><body>
+          <table border="1"><tbody>
+            <tr><td><b><a href="#12/3">12/3<br>(木)</a></b></td><td><b><a href="#12/4">12/4<br>(金)</a></b></td></tr>
+            <tr><td>レディースデー</td><td>ファーストデー</td></tr>
+          </tbody></table>
+          <table border="1"><tbody>
+            <tr><td><a name="12/3" id="12/3">12月3日(木)</a></td></tr>
+          </tbody></table>
+          <table border="1"><tbody>
+            <tr><td colspan="3">ハウスメイド<br><span>※12/7(月)～招待券解禁</span></td></tr>
+            <tr>
+              <td rowspan="3"><img src="housemade.jpg"></td>
+              <td rowspan="3">本編131分<br><img src="ic_jimaku_000.gif"></td>
+              <td>　10:20～12:35</td>
+            </tr>
+            <tr><td>　15:20～17:35</td></tr>
+            <tr><td>　19:05～21:20</td></tr>
+          </tbody></table>
+          <table border="1"><tbody>
+            <tr><td colspan="3">サッカー日本代表<br>ONE CREATURE 2nd Leg</td></tr>
+            <tr><td colspan="3">※特別興行につき、一般2,200円</td></tr>
+            <tr><td colspan="3">☆入場者特典 オリジナルステッカー</td></tr>
+            <tr>
+              <td rowspan="2"><img src="one.jpg"></td>
+              <td rowspan="2">本編124分</td>
+              <td>14:35～16:45</td>
+            </tr>
+            <tr><td></td></tr>
+          </tbody></table>
+          <table border="1"><tbody>
+            <tr><td><a name="12/4" id="12/4">12月4日(金)</a></td></tr>
+          </tbody></table>
+          <table border="1"><tbody>
+            <tr><td colspan="3">VIVANT<br><span>※12/14(月)～招待券解禁</span></td></tr>
+            <tr>
+              <td rowspan="2"><img src="vivant.jpg"></td>
+              <td rowspan="2">本編148分</td>
+              <td>　8:00～10:35</td>
+            </tr>
+            <tr><td>　18:40～21:15</td></tr>
+          </tbody></table>
+          <table border="1"><tbody>
+            <tr><td colspan="3">ビリーと魔法のはじまり<br><span>※招待券・ポイント無料のご利用はできません。</span></td></tr>
+            <tr>
+              <td rowspan="2"><img src="billy.jpg"></td>
+              <td rowspan="2">本編110分<br><img src="ic_fukikae_002.gif"></td>
+              <td>10:10～12:05</td>
+            </tr>
+            <tr><td></td></tr>
+          </tbody></table>
+          <table border="1"><tbody>
+            <tr><td><a name="12/5" id="12/5">12月5日(土)</a></td></tr>
+          </tbody></table>
+          <table border="1"><tbody>
+            <tr><td colspan="3">本日は休館日です。</td></tr>
+          </tbody></table>
+        </body></html>
+        """
+
+        dec3_movies = parse_shochiku_amze_schedule_html(
+            sample_html, date(2026, 12, 3)
+        )
+        self.assertEqual(
+            [m.movie_title for m in dec3_movies],
+            ["ハウスメイド（字幕）", "サッカー日本代表 ONE CREATURE 2nd Leg"],
+        )
+        self.assertEqual(
+            [(s.start_time, s.end_time) for s in dec3_movies[0].screenings],
+            [("10:20", "12:35"), ("15:20", "17:35"), ("19:05", "21:20")],
+        )
+        self.assertEqual(
+            dec3_movies[0].info_url, "https://www.s-cinema.com/sakuhin.html"
+        )
+        self.assertEqual(dec3_movies[1].screenings[0].screen_name, "シアター未定")
+
+        dec4_movies = parse_shochiku_amze_schedule_html(
+            sample_html, date(2026, 12, 4)
+        )
+        self.assertEqual(
+            [m.movie_title for m in dec4_movies],
+            ["VIVANT", "ビリーと魔法のはじまり（吹替）"],
+        )
+        self.assertEqual(
+            [(s.start_time, s.end_time) for s in dec4_movies[0].screenings],
+            [("08:00", "10:35"), ("18:40", "21:15")],
+        )
+
+        self.assertTrue(is_shochiku_amze_closed_date(sample_html, date(2026, 12, 5)))
+        self.assertFalse(is_shochiku_amze_closed_date(sample_html, date(2026, 12, 6)))
+
+        def make_resp(text):
+            r = unittest.mock.MagicMock()
+            r.read.return_value = text.encode("utf-8")
+            r.__enter__.return_value = r
+            r.__exit__.return_value = False
+            return r
+
+        provider = OtherCinemaProvider()
+        with patch("urllib.request.urlopen", side_effect=[make_resp(sample_html)]):
+            closed_resp = provider.get_schedule_response("aomori_amze", date(2026, 12, 5))
+            self.assertEqual(closed_resp.movies, [])
+            self.assertEqual(closed_resp.message, "休館日です")
+
+        http_404 = urllib.error.HTTPError(
+            "https://www.s-cinema.com/nowplaying.html",
+            404,
+            "Not Found",
+            {},
+            io.BytesIO(b""),
+        )
+        try:
+            with patch("urllib.request.urlopen", side_effect=http_404):
+                self.assertEqual(
+                    provider.fetch_movies("aomori_amze", date(2026, 12, 3)), []
+                )
+        finally:
+            http_404.close()
+
+    def test_cinemadict_schedule_closed_day_and_url_sanitizer(self):
+        # 日本語スラッグの再構築および外部/不正URLの拒否
+        self.assertEqual(
+            build_cinemadict_info_url(
+                "https://www.cinemadict.com",
+                "https://www.cinemadict.com/films/%e3%82%a2%e3%83%a1%e3%83%aa/",
+                fallback="https://www.cinemadict.com/",
+            ),
+            "https://www.cinemadict.com/films/%E3%82%A2%E3%83%A1%E3%83%AA/",
+        )
+        self.assertEqual(
+            build_cinemadict_info_url(
+                "https://www.cinemadict.com",
+                "https://evil.example.com/films/test/",
+                fallback="https://www.cinemadict.com/",
+            ),
+            "https://www.cinemadict.com/",
+        )
+        self.assertEqual(
+            build_cinemadict_info_url(
+                "https://www.cinemadict.com",
+                "https://www.cinemadict.com/films/../secret/",
+                fallback="https://www.cinemadict.com/",
+            ),
+            "https://www.cinemadict.com/",
+        )
+
+        sample_html = """
+        <section class="card">
+          <div class="card-head"><h2>本日上映（12/3）</h2></div>
+          <div class="card-body"><div class="note"><strong>本日は休館日です。</strong></div></div>
+        </section>
+        <section class="card" id="front-week-this">
+          <div class="schedList">
+            <article class="schedCard" id="film-693">
+              <div class="schedTitle">CBGB ニューヨーク、PUNKが生まれた場所</div>
+              <div class="weekgrid">
+                <div class="day is-closed" data-date="2026-12-03">
+                  <div class="d">12/03（木）</div>
+                  <div class="times"><span class="time closed">休館日</span></div>
+                </div>
+                <div class="day" data-date="2026-12-04">
+                  <div class="d">12/04（金）</div>
+                  <div class="times"><span class="time">13:15</span><span class="time">17:25</span></div>
+                </div>
+              </div>
+              <div class="schedMetaRow"><span class="badge">115分</span></div>
+              <div class="schedActions">
+                <a class="kbtn primary" href="https://cbgb-film.com/">オフィシャルサイト</a>
+                <a class="kbtn" href="https://www.cinemadict.com/films/cbgb-%e3%83%8b%e3%83%a5%e3%83%bc%e3%83%a8%e3%83%bc%e3%82%af/">作品詳細</a>
+              </div>
+              <div class="caution"><p>舞台挨拶あり</p></div>
+            </article>
+          </div>
+        </section>
+        <section class="card" id="front-week-next">
+          <div class="schedList">
+            <article class="schedCard" id="film-720">
+              <div class="schedTitle">アメリ</div>
+              <div class="weekgrid">
+                <div class="day" data-date="2026-12-05">
+                  <div class="d">12/05（土）</div>
+                  <div class="times"><span class="time">23:10</span></div>
+                </div>
+              </div>
+              <div class="schedMetaRow"></div>
+              <div class="schedActions">
+                <a class="kbtn primary" href="https://www.albatros-film.com/movie/amelie-film/">オフィシャルサイト</a>
+                <a class="kbtn" href="https://www.cinemadict.com/films/%e3%82%a2%e3%83%a1%e3%83%aa/">作品詳細</a>
+              </div>
+            </article>
+          </div>
+        </section>
+        """
+
+        self.assertEqual(
+            parse_cinemadict_schedule_html(sample_html, date(2026, 12, 3)), []
+        )
+        self.assertTrue(is_cinemadict_closed_date(sample_html, date(2026, 12, 3)))
+        self.assertFalse(is_cinemadict_closed_date(sample_html, date(2026, 12, 4)))
+        self.assertFalse(is_cinemadict_closed_date(sample_html, date(2027, 6, 1)))
+
+        dec4_movies = parse_cinemadict_schedule_html(sample_html, date(2026, 12, 4))
+        self.assertEqual(len(dec4_movies), 1)
+        m_cbgb = dec4_movies[0]
+        self.assertEqual(m_cbgb.movie_title, "CBGB ニューヨーク、PUNKが生まれた場所")
+        self.assertEqual(
+            [(s.start_time, s.end_time) for s in m_cbgb.screenings],
+            [("13:15", "15:10"), ("17:25", "19:20")],
+        )
+        self.assertIn("舞台挨拶", m_cbgb.screenings[0].tags)
+        self.assertEqual(
+            m_cbgb.info_url,
+            "https://www.cinemadict.com/films/cbgb-%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%A8%E3%83%BC%E3%82%AF/",
+        )
+
+        # 来週作品（分数記載なしでも start_time 抽出・end_time="" となること）
+        dec5_movies = parse_cinemadict_schedule_html(sample_html, date(2026, 12, 5))
+        self.assertEqual(len(dec5_movies), 1)
+        self.assertEqual(dec5_movies[0].movie_title, "アメリ")
+        self.assertEqual(dec5_movies[0].screenings[0].start_time, "23:10")
+        self.assertEqual(dec5_movies[0].screenings[0].end_time, "")
+        self.assertEqual(
+            dec5_movies[0].info_url,
+            "https://www.cinemadict.com/films/%E3%82%A2%E3%83%A1%E3%83%AA/",
+        )
+
+        def make_resp(text):
+            r = unittest.mock.MagicMock()
+            r.read.return_value = text.encode("utf-8")
+            r.__enter__.return_value = r
+            r.__exit__.return_value = False
+            return r
+
+        provider = OtherCinemaProvider()
+        with patch("urllib.request.urlopen", side_effect=[make_resp(sample_html)]):
+            closed_resp = provider.get_schedule_response("cinemadict", date(2026, 12, 3))
+            self.assertEqual(closed_resp.movies, [])
+            self.assertEqual(closed_resp.message, "休館日です")
+
+        with patch("urllib.request.urlopen", side_effect=[make_resp(sample_html)]):
+            open_resp = provider.get_schedule_response("cinemadict", date(2026, 12, 4))
+            self.assertEqual(len(open_resp.movies), 1)
+            self.assertIsNone(open_resp.message)
+
+        with patch("urllib.request.urlopen", side_effect=[make_resp(sample_html)]):
+            future_resp = provider.get_schedule_response("cinemadict", date(2027, 6, 1))
+            self.assertEqual(future_resp.movies, [])
+            self.assertIsNone(future_resp.message)
+
+    def test_cinemavillage8_schedule_cp932_and_two_weeks(self):
+        self.assertEqual(
+            parse_cinemavillage8_period(
+                "１１/２７（金）～１２/３（木）", date(2026, 12, 3)
+            ),
+            (date(2026, 11, 27), date(2026, 12, 3)),
+        )
+        # 月を持たない「4日～6日」の注記文にはマッチしないこと
+        self.assertIsNone(
+            parse_cinemavillage8_period(
+                "★ ４日（金）～６日（日）の３日間のみ、朝９時開店 ★",
+                date(2026, 12, 4),
+            )
+        )
+        # 年またぎ
+        self.assertEqual(
+            parse_cinemavillage8_period(
+                "１２/２８（月）～１/３（日）", date(2027, 1, 1)
+            ),
+            (date(2026, 12, 28), date(2027, 1, 3)),
+        )
+
+        sample_html = """
+        <html><body>
+        <table width="740"><tr><td align="center">
+          <table width="645"><tbody>
+            <tr><td class="week-main"><p>１１/２７（金）～１２/３（木）</p></td></tr>
+            <tr><td class="week-main"><p>★９時３０分開店★</p></td></tr>
+          </tbody></table>
+          <table width="645" border="1"><tbody>
+            <tr>
+              <td><strong><img src="images/01 new red.gif"><br>君の話</strong></td>
+              <td>125分</td>
+              <td>10:10/12:05/<img src="images/03 kirahosi.gif">18:15
+                <p><img src="images/03 sankaku.gif">招待券は１２/７（月）からご利用できます</p>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>ヴェリティ 真実 <img src="images/retedr15.jpg"><br><img src="images/02 ic_fukikae.gif"></strong></td>
+              <td>100分</td>
+              <td><img src="images/03 kirahosi.gif">18:15</td>
+            </tr>
+            <tr>
+              <td><strong>ヴェリティ 真実 <img src="images/retedr15.jpg"><br><img src="images/02 ic_jimaku.gif"></strong></td>
+              <td>100分</td>
+              <td>10:00</td>
+            </tr>
+          </tbody></table>
+          <table width="645"><tbody>
+            <tr><td class="week-main"><p>１２/４（金）～１２/１０（木）</p></td></tr>
+            <tr><td class="week-main"><p>★ ４日（金）～６日（日）の３日間のみ、朝９時開店 ★</p></td></tr>
+          </tbody></table>
+          <table width="645" border="1"><tbody>
+            <tr>
+              <td><strong><img src="images/01 new red.gif"><br>VIVANT</strong></td>
+              <td>160分</td>
+              <td>9:50/12:20/13:00/<br>15:00/<img src="images/03 kirahosi.gif">22:30</td>
+            </tr>
+          </tbody></table>
+        </td></tr></table>
+        </body></html>
+        """
+
+        dec3_movies = parse_cinemavillage8_schedule_html(
+            sample_html, date(2026, 12, 3)
+        )
+        self.assertEqual(
+            [m.movie_title for m in dec3_movies],
+            ["ヴェリティ 真実（字幕）", "君の話", "ヴェリティ 真実（吹替）"],
+        )
+        self.assertEqual(
+            [(s.start_time, s.end_time) for s in dec3_movies[1].screenings],
+            [("10:10", "12:15"), ("12:05", "14:10"), ("18:15", "20:20")],
+        )
+
+        dec4_movies = parse_cinemavillage8_schedule_html(
+            sample_html, date(2026, 12, 4)
+        )
+        self.assertEqual(len(dec4_movies), 1)
+        self.assertEqual(dec4_movies[0].movie_title, "VIVANT")
+        self.assertEqual(
+            [(s.start_time, s.end_time) for s in dec4_movies[0].screenings],
+            [
+                ("09:50", "12:30"),
+                ("12:20", "15:00"),
+                ("13:00", "15:40"),
+                ("15:00", "17:40"),
+                ("22:30", "01:10"),
+            ],
+        )
+
+        # cp932 (Shift_JIS) バイト列からの読み込み検証
+        def make_cp932_resp(text):
+            r = unittest.mock.MagicMock()
+            r.read.return_value = text.encode("cp932")
+            r.__enter__.return_value = r
+            r.__exit__.return_value = False
+            return r
+
+        provider = OtherCinemaProvider()
+        with patch("urllib.request.urlopen", side_effect=[make_cp932_resp(sample_html)]):
+            resp = provider.get_schedule_response("cinemavillage8", date(2026, 12, 3))
+            self.assertEqual(resp.theater_name, "シネマヴィレッジ8・イオン柏")
+            self.assertEqual(len(resp.movies), 3)
+
+        http_404 = urllib.error.HTTPError(
+            "https://www.cinemavillage8.com/timetable/timetable.html",
+            404,
+            "Not Found",
+            {},
+            io.BytesIO(b""),
+        )
+        try:
+            with patch("urllib.request.urlopen", side_effect=http_404):
+                self.assertEqual(
+                    provider.fetch_movies("cinemavillage8", date(2026, 12, 3)), []
+                )
         finally:
             http_404.close()
 

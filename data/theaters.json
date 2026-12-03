@@ -38458,6 +38458,179 @@
             ]
           },
           "prefecture": "北海道"
+        },
+        {
+          "id": "aomori_amze",
+          "code": "aomori_amze",
+          "name": "青森松竹アムゼ",
+          "region": "青森県",
+          "adapter": "shochiku_amze",
+          "base_url": "https://www.s-cinema.com",
+          "official_url": "https://www.s-cinema.com/nowplaying.html",
+          "facility": {
+            "url": "https://www.s-cinema.com/accesparking.htm",
+            "screens": [
+              {
+                "name": "シアター1",
+                "features": [],
+                "total_seats": 162,
+                "seats": {
+                  "一般座席": 162
+                }
+              },
+              {
+                "name": "シアター2",
+                "features": [],
+                "total_seats": 108,
+                "seats": {
+                  "一般座席": 108
+                }
+              },
+              {
+                "name": "シアター3",
+                "features": [],
+                "total_seats": 73,
+                "seats": {
+                  "一般座席": 73
+                }
+              }
+            ]
+          },
+          "prefecture": "青森県"
+        },
+        {
+          "id": "cinemadict",
+          "code": "cinemadict",
+          "name": "シネマディクト",
+          "region": "青森県",
+          "adapter": "cinemadict",
+          "base_url": "https://www.cinemadict.com",
+          "official_url": "https://www.cinemadict.com/",
+          "facility": {
+            "url": "https://www.cinemadict.com/information/",
+            "screens": [
+              {
+                "name": "ルージュ館",
+                "features": [],
+                "total_seats": 150,
+                "seats": {
+                  "一般座席": 150
+                }
+              },
+              {
+                "name": "ノアール館",
+                "features": [],
+                "total_seats": 55,
+                "seats": {
+                  "一般座席": 55
+                }
+              }
+            ]
+          },
+          "prefecture": "青森県"
+        },
+        {
+          "id": "cinemavillage8",
+          "code": "cinemavillage8",
+          "name": "シネマヴィレッジ8・イオン柏",
+          "region": "青森県",
+          "adapter": "cinemavillage8",
+          "base_url": "https://www.cinemavillage8.com",
+          "official_url": "https://www.cinemavillage8.com/timetable/timetable.html",
+          "facility": {
+            "url": "https://www.cinemavillage8.com/info/info.html",
+            "screens": [
+              {
+                "name": "CINEMA1",
+                "features": [],
+                "total_seats": 292,
+                "seats": {
+                  "一般座席": 292,
+                  "車椅子席": 2
+                },
+                "screen_size": "13.5m × 5.6m",
+                "sound": "SRD・SRD-EX"
+              },
+              {
+                "name": "CINEMA2",
+                "features": [],
+                "total_seats": 222,
+                "seats": {
+                  "一般座席": 222,
+                  "車椅子席": 2
+                },
+                "screen_size": "12.3m × 5.1m",
+                "sound": "SRD・SRD-EX"
+              },
+              {
+                "name": "CINEMA3",
+                "features": [],
+                "total_seats": 106,
+                "seats": {
+                  "一般座席": 106,
+                  "車椅子席": 2
+                },
+                "screen_size": "7.2m × 3.9m",
+                "sound": "SRD・SRD-EX"
+              },
+              {
+                "name": "CINEMA4",
+                "features": [],
+                "total_seats": 96,
+                "seats": {
+                  "一般座席": 96,
+                  "車椅子席": 2
+                },
+                "screen_size": "7.2m × 3.9m",
+                "sound": "SRD・SRD-EX"
+              },
+              {
+                "name": "CINEMA5",
+                "features": [],
+                "total_seats": 84,
+                "seats": {
+                  "一般座席": 84,
+                  "車椅子席": 2
+                },
+                "screen_size": "7.1m × 3.8m",
+                "sound": "SRD・SRD-EX"
+              },
+              {
+                "name": "CINEMA6",
+                "features": [],
+                "total_seats": 93,
+                "seats": {
+                  "一般座席": 93,
+                  "車椅子席": 2
+                },
+                "screen_size": "7.1m × 3.8m",
+                "sound": "SRD・SRD-EX"
+              },
+              {
+                "name": "CINEMA7",
+                "features": [],
+                "total_seats": 138,
+                "seats": {
+                  "一般座席": 138,
+                  "車椅子席": 2
+                },
+                "screen_size": "7.5m × 4.0m",
+                "sound": "SRD・SRD-EX"
+              },
+              {
+                "name": "CINEMA8",
+                "features": [],
+                "total_seats": 93,
+                "seats": {
+                  "一般座席": 93,
+                  "車椅子席": 2
+                },
+                "screen_size": "7.1m × 3.8m",
+                "sound": "SRD・SRD-EX"
+              }
+            ]
+          },
+          "prefecture": "青森県"
         }
       ]
     }

@@ -2057,6 +2057,24 @@
       "id": "tjoy_wakkanai",
       "name": "T・ジョイ稚内",
       "prefecture": "北海道"
+    },
+    {
+      "chain_id": "other",
+      "id": "aomori_amze",
+      "name": "青森松竹アムゼ",
+      "prefecture": "青森県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinemadict",
+      "name": "シネマディクト",
+      "prefecture": "青森県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinemavillage8",
+      "name": "シネマヴィレッジ8・イオン柏",
+      "prefecture": "青森県"
     }
   ]
 }
