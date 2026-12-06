@@ -40380,6 +40380,551 @@
             ]
           },
           "prefecture": "埼玉県"
+        },
+        {
+          "id": "nagano_grand_cinemas",
+          "code": "nagano",
+          "name": "長野グランドシネマズ",
+          "region": "長野県",
+          "adapter": "cineticket",
+          "base_url": "https://grandcinemas.cineticket.jp",
+          "schedule_path_prefix": "theater/nagano",
+          "official_url": "https://grandcinemas.jp/",
+          "facility": {
+            "url": "https://grandcinemas.jp/",
+            "screens": [
+              {
+                "name": "シネマ1",
+                "features": [],
+                "total_seats": 302,
+                "seats": {
+                  "一般座席": 302
+                }
+              },
+              {
+                "name": "シネマ2",
+                "features": [],
+                "total_seats": 166,
+                "seats": {
+                  "一般座席": 166
+                }
+              },
+              {
+                "name": "シネマ3",
+                "features": [],
+                "total_seats": 163,
+                "seats": {
+                  "一般座席": 163
+                }
+              },
+              {
+                "name": "シネマ4",
+                "features": [],
+                "total_seats": 154,
+                "seats": {
+                  "一般座席": 154
+                }
+              },
+              {
+                "name": "シネマ5",
+                "features": [],
+                "total_seats": 163,
+                "seats": {
+                  "一般座席": 163
+                }
+              },
+              {
+                "name": "シネマ6",
+                "features": [],
+                "total_seats": 180,
+                "seats": {
+                  "一般座席": 180
+                }
+              },
+              {
+                "name": "シネマ7",
+                "features": [],
+                "total_seats": 129,
+                "seats": {
+                  "一般座席": 129
+                }
+              },
+              {
+                "name": "シネマ8",
+                "features": [],
+                "total_seats": 107,
+                "seats": {
+                  "一般座席": 107
+                }
+              }
+            ]
+          },
+          "prefecture": "長野県"
+        },
+        {
+          "id": "matsumoto_cinemalights8",
+          "code": "matsumoto",
+          "name": "松本シネマライツ8",
+          "region": "長野県",
+          "adapter": "cineticket",
+          "base_url": "https://cinema-lights8.cineticket.jp",
+          "schedule_path_prefix": "theater/matsumoto",
+          "official_url": "https://cinema-lights8.cineticket.jp/theater/matsumoto/schedule",
+          "facility": {
+            "url": "https://cinema-lights8.cineticket.jp/theater/matsumoto/schedule",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 160,
+                "seats": {
+                  "一般座席": 160
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 160,
+                "seats": {
+                  "一般座席": 160
+                }
+              },
+              {
+                "name": "スクリーン3",
+                "features": [],
+                "total_seats": 140,
+                "seats": {
+                  "一般座席": 140
+                }
+              },
+              {
+                "name": "スクリーン4",
+                "features": [],
+                "total_seats": 140,
+                "seats": {
+                  "一般座席": 140
+                }
+              },
+              {
+                "name": "スクリーン5",
+                "features": [],
+                "total_seats": 140,
+                "seats": {
+                  "一般座席": 140
+                }
+              },
+              {
+                "name": "スクリーン6",
+                "features": [],
+                "total_seats": 130,
+                "seats": {
+                  "一般座席": 130
+                }
+              },
+              {
+                "name": "スクリーン7",
+                "features": [],
+                "total_seats": 140,
+                "seats": {
+                  "一般座席": 140
+                }
+              },
+              {
+                "name": "スクリーン8",
+                "features": [],
+                "total_seats": 364,
+                "seats": {
+                  "一般座席": 364
+                }
+              }
+            ]
+          },
+          "prefecture": "長野県"
+        },
+        {
+          "id": "okaya_scalaza",
+          "code": "okaya_scalaza",
+          "name": "岡谷スカラ座",
+          "region": "長野県",
+          "adapter": "okaya_scalaza",
+          "base_url": "https://userweb.alles.or.jp",
+          "official_url": "https://userweb.alles.or.jp/scalaza/schedule.html",
+          "facility": {
+            "url": "https://userweb.alles.or.jp/scalaza/schedule.html",
+            "screens": [
+              {
+                "name": "SCREEN 1",
+                "features": [],
+                "total_seats": 96,
+                "seats": {
+                  "一般座席": 96
+                }
+              },
+              {
+                "name": "SCREEN 2",
+                "features": [],
+                "total_seats": 95,
+                "seats": {
+                  "一般座席": 94,
+                  "車椅子席": 1
+                }
+              },
+              {
+                "name": "SCREEN 3",
+                "features": [],
+                "total_seats": 198,
+                "seats": {
+                  "一般座席": 198
+                }
+              },
+              {
+                "name": "SCREEN 4",
+                "features": [],
+                "total_seats": 113,
+                "seats": {
+                  "一般座席": 113
+                }
+              },
+              {
+                "name": "SCREEN 5",
+                "features": [],
+                "total_seats": 51,
+                "seats": {
+                  "一般座席": 51
+                }
+              },
+              {
+                "name": "SCREEN 6",
+                "features": [],
+                "total_seats": 162,
+                "seats": {
+                  "一般座席": 161,
+                  "車椅子席": 1
+                }
+              },
+              {
+                "name": "SCREEN 7",
+                "features": [],
+                "total_seats": 127,
+                "seats": {
+                  "一般座席": 125,
+                  "車椅子席": 2
+                }
+              }
+            ]
+          },
+          "prefecture": "長野県"
+        },
+        {
+          "id": "ina_asahiza",
+          "code": "ina_asahiza",
+          "name": "伊那旭座",
+          "region": "長野県",
+          "adapter": "ina_asahiza",
+          "base_url": "https://asahiza.jpn.org",
+          "official_url": "https://asahiza.jpn.org/",
+          "facility": {
+            "url": "https://asahiza.jpn.org/",
+            "screens": [
+              {
+                "name": "旭座1",
+                "features": [],
+                "total_seats": 352,
+                "seats": {
+                  "一般座席": 352
+                }
+              },
+              {
+                "name": "旭座2",
+                "features": [],
+                "total_seats": 204,
+                "seats": {
+                  "一般座席": 204
+                }
+              }
+            ]
+          },
+          "prefecture": "長野県"
+        },
+        {
+          "id": "iida_sengeki",
+          "code": "iida_sengeki",
+          "name": "センゲキシネマズ",
+          "region": "長野県",
+          "adapter": "sengeki",
+          "base_url": "http://www.sengeki.co.jp",
+          "official_url": "http://www.sengeki.co.jp/",
+          "facility": {
+            "url": "http://www.sengeki.co.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 217,
+                "seats": {
+                  "一般座席": 217
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 115,
+                "seats": {
+                  "一般座席": 115
+                }
+              },
+              {
+                "name": "スクリーン3",
+                "features": [],
+                "total_seats": 60,
+                "seats": {
+                  "一般座席": 60
+                }
+              },
+              {
+                "name": "アウルシアター",
+                "features": [],
+                "total_seats": 87,
+                "seats": {
+                  "一般座席": 85,
+                  "車椅子席": 2
+                }
+              }
+            ]
+          },
+          "prefecture": "長野県"
+        },
+        {
+          "id": "ueda_eigeki",
+          "code": "ueda_eigeki",
+          "name": "上田映劇",
+          "region": "長野県",
+          "adapter": "image_schedule",
+          "base_url": "https://www.uedaeigeki.com",
+          "schedule_path": "schedule/",
+          "official_url": "https://www.uedaeigeki.com/schedule/",
+          "facility": {
+            "url": "https://www.uedaeigeki.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 270,
+                "seats": {
+                  "一般座席": 270
+                }
+              }
+            ]
+          },
+          "prefecture": "長野県"
+        },
+        {
+          "id": "traum_reise",
+          "code": "traum_reise",
+          "name": "トラゥム・ライゼ",
+          "region": "長野県",
+          "adapter": "image_schedule",
+          "base_url": "https://www.uedaeigeki.com",
+          "schedule_path": "schedule/",
+          "official_url": "https://www.uedaeigeki.com/schedule/",
+          "facility": {
+            "url": "https://www.uedaeigeki.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 89,
+                "seats": {
+                  "一般座席": 89
+                }
+              }
+            ]
+          },
+          "prefecture": "長野県"
+        },
+        {
+          "id": "nagano_sengoku",
+          "code": "nagano_sengoku",
+          "name": "長野千石劇場",
+          "region": "長野県",
+          "adapter": "image_schedule",
+          "base_url": "http://www.sengokugekijyou.com",
+          "schedule_path": "newpage2.html",
+          "encoding": "cp932",
+          "official_url": "http://www.sengokugekijyou.com/newpage2.html",
+          "facility": {
+            "url": "http://www.sengokugekijyou.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 200,
+                "seats": {
+                  "一般座席": 200
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 100,
+                "seats": {
+                  "一般座席": 100
+                }
+              },
+              {
+                "name": "スクリーン3",
+                "features": [],
+                "total_seats": 40,
+                "seats": {
+                  "一般座席": 40
+                }
+              }
+            ]
+          },
+          "prefecture": "長野県"
+        },
+        {
+          "id": "iida_tokiwa",
+          "code": "iida_tokiwa",
+          "name": "トキワ劇場",
+          "region": "長野県",
+          "adapter": "image_schedule",
+          "base_url": "https://tokiwa-movie.com",
+          "schedule_path": "time1.html",
+          "encoding": "cp932",
+          "official_url": "https://tokiwa-movie.com/time1.html",
+          "facility": {
+            "url": "https://tokiwa-movie.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 140,
+                "seats": {
+                  "一般座席": 140
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 90,
+                "seats": {
+                  "一般座席": 90
+                }
+              },
+              {
+                "name": "スクリーン3",
+                "features": [],
+                "total_seats": 40,
+                "seats": {
+                  "一般座席": 40
+                }
+              }
+            ]
+          },
+          "prefecture": "長野県"
+        },
+        {
+          "id": "icity_cinema",
+          "code": "icity_cinema",
+          "name": "アイシティシネマ",
+          "region": "長野県",
+          "adapter": "official_link",
+          "base_url": "https://www.inouedp.co.jp",
+          "official_url": "https://www.inouedp.co.jp/icitycinema/timetable/",
+          "facility": {
+            "url": "https://www.inouedp.co.jp/icitycinema/",
+            "screens": [
+              {
+                "name": "シネマ1",
+                "features": [],
+                "total_seats": 136,
+                "seats": {
+                  "一般座席": 136
+                }
+              },
+              {
+                "name": "シネマ2",
+                "features": [],
+                "total_seats": 87,
+                "seats": {
+                  "一般座席": 87
+                }
+              },
+              {
+                "name": "シネマ3",
+                "features": [],
+                "total_seats": 47,
+                "seats": {
+                  "一般座席": 47
+                }
+              },
+              {
+                "name": "シネマ4",
+                "features": [],
+                "total_seats": 94,
+                "seats": {
+                  "一般座席": 94
+                }
+              },
+              {
+                "name": "シネマ5",
+                "features": [],
+                "total_seats": 120,
+                "seats": {
+                  "一般座席": 120
+                }
+              },
+              {
+                "name": "シネマ6",
+                "features": [],
+                "total_seats": 270,
+                "seats": {
+                  "一般座席": 270
+                }
+              }
+            ]
+          },
+          "prefecture": "長野県"
+        },
+        {
+          "id": "nagano_aioiza",
+          "code": "nagano_aioiza",
+          "name": "長野相生座・ロキシー",
+          "region": "長野県",
+          "adapter": "official_link",
+          "base_url": "http://www.naganoaioiza.com",
+          "official_url": "http://www.naganoaioiza.com/",
+          "facility": {
+            "url": "http://www.naganoaioiza.com/",
+            "screens": [
+              {
+                "name": "長野松竹相生座",
+                "features": [],
+                "total_seats": 176,
+                "seats": {
+                  "一般座席": 176
+                }
+              },
+              {
+                "name": "長野ロキシー1",
+                "features": [],
+                "total_seats": 264,
+                "seats": {
+                  "一般座席": 264
+                }
+              },
+              {
+                "name": "長野ロキシー2",
+                "features": [],
+                "total_seats": 72,
+                "seats": {
+                  "一般座席": 72
+                }
+              }
+            ]
+          },
+          "prefecture": "長野県"
         }
       ]
     }

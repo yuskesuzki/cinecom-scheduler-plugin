@@ -123,6 +123,18 @@ ALLOWED_DOMAINS: Set[str] = {
     "fukayacinema.jp",
     "k-scalaza.com",
     "otto-extended.com",
+    "grandcinemas.cineticket.jp",
+    "grandcinemas.jp",
+    "cinema-lights8.cineticket.jp",
+    "www.cinema-lights8.com",
+    "userweb.alles.or.jp",
+    "asahiza.jpn.org",
+    "www.sengeki.co.jp",
+    "www.uedaeigeki.com",
+    "www.sengokugekijyou.com",
+    "tokiwa-movie.com",
+    "www.inouedp.co.jp",
+    "www.naganoaioiza.com",
 }
 
 # 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)
@@ -131,6 +143,9 @@ LEGACY_HTTP_ALLOWED_DOMAINS: Set[str] = {
     "www.cinema-rione.jp",
     "cinema-rione.jp",
     "fukayacinema.jp",
+    "www.sengeki.co.jp",
+    "www.sengokugekijyou.com",
+    "www.naganoaioiza.com",
 }
 
 # 制御文字の検出パターン

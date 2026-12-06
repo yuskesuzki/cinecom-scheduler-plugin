@@ -27,16 +27,19 @@ from scraper.providers.other import (
     HumaxProvider,
     IkspiariProvider,
     ImageScheduleProvider,
+    InaAsahizaProvider,
     LeCinemaQuatreProvider,
     MaecineProvider,
     MoriokaLumiereProvider,
     MorinokoyaProvider,
     OFFICIAL_LINK_MESSAGE,
     OfficialLinkProvider,
+    OkayaScalazaProvider,
     OsCinemasProvider,
     OtherCinemaProvider,
     Pole2HallProvider,
     SboTicketProvider,
+    SengekiProvider,
     ShochikuAmzeProvider,
     SmartTheaterProvider,
     SmtLegacyProvider,
@@ -4021,6 +4024,155 @@ class TestSaitamaTheaters(unittest.TestCase):
             self.assertEqual(resp.movies, [])
             self.assertEqual(resp.schedule_source_url, "https://otto-extended.com/cinema")
             self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
+
+
+class TestNaganoTheaters(unittest.TestCase):
+    def test_nagano_cineticket_booking_urls(self):
+        provider = OtherCinemaProvider()
+        url_ng = provider.build_booking_url(
+            "nagano_grand_cinemas",
+            "evt1",
+            {"screen": "10", "date": "20261207", "title": "1001-0", "start": "0900"},
+        )
+        self.assertEqual(
+            url_ng,
+            "https://grandcinemas.cineticket.jp/theater/nagano/screen/10/select_seat_pre"
+            "?date=20261207&title=1001-0&start=0900&early=0",
+        )
+        url_mt = provider.build_booking_url(
+            "matsumoto_cinemalights8",
+            "evt2",
+            {"screen": "80", "date": "20261207", "title": "2002-0", "start": "1000"},
+        )
+        self.assertEqual(
+            url_mt,
+            "https://cinema-lights8.cineticket.jp/theater/matsumoto/screen/80/select_seat_pre"
+            "?date=20261207&title=2002-0&start=1000&early=0",
+        )
+
+    def test_okaya_scalaza_provider(self):
+        sample_js = """
+        const contentData = [
+            {
+                cd_date: "2026/12/07",
+                content: [
+                    {
+                        title: "VIVANT",
+                        threed: "",
+                        timetable: "９：５０<br>１２：４５<br>",
+                        timetable_late: "",
+                    },
+                    {
+                        title: "VIVANT",
+                        threed: "",
+                        timetable: "１０：０５<br>",
+                        timetable_late: "",
+                    }
+                ]
+            }
+        ];
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(OkayaScalazaProvider, "_fetch_html", return_value=sample_js):
+            movies = provider.fetch_movies("okaya_scalaza", date(2026, 12, 7))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_title, "VIVANT")
+            self.assertEqual([s.start_time for s in movies[0].screenings], ["09:50", "10:05", "12:45"])
+            self.assertEqual(provider.fetch_movies("okaya_scalaza", date(2026, 12, 8)), [])
+
+    def test_ina_asahiza_provider(self):
+        sample_html = """
+        <img src="../title/asahiza1.gif">
+        <td class="jyouei-day"><p>12月4日（金）～1月9日（土）</p></td>
+        <table border="1">
+          <tr>
+            <td class="jyouei-text-3"><p>AM10:00<br>|<br>PM0:15</p></td>
+          </tr>
+          <tr><td bgcolor="#BEA43A" class="jyouei-day"><p>ゴジラ－0.0</p></td></tr>
+        </table>
+        <img src="../title/asahiza2.gif">
+        <td class="jyouei-day"><p>12月4日（金）～1月9日（土）</p></td>
+        <table border="1">
+          <tr>
+            <td class="jyouei-text-4"><p>AM9:30<br>|<br>PM0:00</p></td>
+            <td class="jyouei-text-4"><p>PM0:15<br>|<br>PM2:45</p></td>
+          </tr>
+          <tr><td bgcolor="#BEA43A" class="jyouei-day"><p>VIVANT</p></td></tr>
+        </table>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(InaAsahizaProvider, "_fetch_html", return_value=sample_html):
+            movies = provider.fetch_movies("ina_asahiza", date(2026, 12, 7))
+            self.assertEqual(len(movies), 2)
+            self.assertEqual(movies[0].movie_title, "ゴジラ－0.0")
+            self.assertEqual(movies[0].screenings[0].screen_name, "旭座1")
+            self.assertEqual(movies[0].screenings[0].start_time, "10:00")
+            self.assertEqual(movies[0].screenings[0].end_time, "12:15")
+            self.assertEqual(movies[1].movie_title, "VIVANT")
+            self.assertEqual(movies[1].screenings[0].screen_name, "旭座2")
+            self.assertEqual(movies[1].screenings[0].start_time, "09:30")
+            self.assertEqual(movies[1].screenings[0].end_time, "12:00")
+            self.assertEqual(movies[1].screenings[1].start_time, "12:15")
+            self.assertEqual(movies[1].screenings[1].end_time, "14:45")
+
+    def test_iida_sengeki_provider(self):
+        sample_html = """
+        <td>12月4日（金）～12月9日（水）</td>
+        <table>
+          <tr>
+            <td bgcolor="#ffcd69"><strong>ビリーと魔法のはじまり</strong></td>
+            <td bgcolor="#d7d7c3">10:00~<br>12:05</td>
+            <td bgcolor="#d7d7c3">金土日 13:00~<br>15:05</td>
+          </tr>
+        </table>
+        定休日/毎週木曜日
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(SengekiProvider, "_fetch_html", return_value=sample_html):
+            # 月曜 (12/7): 10:00 のみ（金土日の 13:00 は除外）
+            movies_mon = provider.fetch_movies("iida_sengeki", date(2026, 12, 7))
+            self.assertEqual(len(movies_mon), 1)
+            self.assertEqual([s.start_time for s in movies_mon[0].screenings], ["10:00"])
+            # 日曜 (12/6): 両方
+            movies_sun = provider.fetch_movies("iida_sengeki", date(2026, 12, 6))
+            self.assertEqual([s.start_time for s in movies_sun[0].screenings], ["10:00", "13:00"])
+            # 木曜 (12/10): 0件
+            self.assertEqual(provider.fetch_movies("iida_sengeki", date(2026, 12, 10)), [])
+
+    def test_nagano_image_schedule_legacy_http_sengoku(self):
+        sample_html = """
+        <html><body>
+          <img src="12071210hp.jpg" alt="上映時間" />
+        </body></html>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(ImageScheduleProvider, "_fetch_html", return_value=sample_html):
+            resp = provider.get_schedule_response("nagano_sengoku", date(2026, 12, 7))
+            self.assertEqual(resp.movies, [])
+            self.assertEqual(
+                resp.schedule_images,
+                ["http://www.sengokugekijyou.com/12071210hp.jpg"],
+            )
+            self.assertEqual(
+                resp.schedule_source_url,
+                "http://www.sengokugekijyou.com/newpage2.html",
+            )
+
+    def test_nagano_official_link_theaters_no_network_calls(self):
+        provider = OtherCinemaProvider()
+        with patch(
+            "urllib.request.urlopen",
+            side_effect=AssertionError("OfficialLinkProvider must not perform network requests"),
+        ):
+            for tid, expected_url in (
+                ("icity_cinema", "https://www.inouedp.co.jp/icitycinema/timetable/"),
+                ("nagano_aioiza", "http://www.naganoaioiza.com/"),
+            ):
+                self.assertEqual(provider.fetch_movies(tid, date(2026, 12, 7)), [])
+                resp = provider.get_schedule_response(tid, date(2026, 12, 7))
+                self.assertEqual(resp.movies, [])
+                self.assertEqual(resp.schedule_source_url, expected_url)
+                self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
 
 
 if __name__ == "__main__":

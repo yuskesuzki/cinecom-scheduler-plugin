@@ -6,7 +6,7 @@ import unicodedata
 import urllib.parse
 
 from ...models import MovieSchedule, TheaterScheduleResponse
-from ...sanitizer import ALLOWED_DOMAINS, UnsafeUrlError, build_safe_url, sanitize_identifier
+from ...sanitizer import ALLOWED_DOMAINS, LEGACY_HTTP_ALLOWED_DOMAINS, UnsafeUrlError, build_safe_url, sanitize_identifier
 from ..base import BaseCinemaProvider
 from ..html_utils import clean_text, extract_balanced_elements, get_attr
 
@@ -58,8 +58,9 @@ def build_image_schedule_page_url(
 
     base_parsed = urllib.parse.urlparse(base_url.strip())
     expected_host = (base_parsed.hostname or "").lower()
+    allowed_schemes = ("https", "http") if expected_host in LEGACY_HTTP_ALLOWED_DOMAINS else ("https",)
     if (
-        base_parsed.scheme != "https"
+        base_parsed.scheme not in allowed_schemes
         or not expected_host
         or expected_host not in ALLOWED_DOMAINS
     ):
@@ -68,7 +69,7 @@ def build_image_schedule_page_url(
     joined = urllib.parse.urljoin(base_url.rstrip("/") + "/", raw_trimmed)
     parsed = urllib.parse.urlparse(joined)
     host = (parsed.hostname or "").lower()
-    if parsed.scheme != "https" or host != expected_host:
+    if parsed.scheme not in allowed_schemes or host != expected_host:
         return fallback
 
     unquoted_path = urllib.parse.unquote(parsed.path or "")
@@ -82,7 +83,7 @@ def build_image_schedule_page_url(
 
     try:
         return build_safe_url(
-            f"https://{host}",
+            f"{parsed.scheme}://{host}",
             path_segments=segments or None,
         )
     except UnsafeUrlError:
@@ -116,7 +117,8 @@ def sanitize_schedule_image_url(raw_url: str, base_url: str = "") -> str:
 
     parsed = urllib.parse.urlparse(resolved)
     host = (parsed.hostname or "").lower()
-    if parsed.scheme != "https" or not host or host not in ALLOWED_DOMAINS:
+    allowed_schemes = ("https", "http") if host in LEGACY_HTTP_ALLOWED_DOMAINS else ("https",)
+    if parsed.scheme not in allowed_schemes or not host or host not in ALLOWED_DOMAINS:
         return ""
 
     unquoted_path = urllib.parse.unquote(parsed.path or "")
@@ -135,7 +137,7 @@ def sanitize_schedule_image_url(raw_url: str, base_url: str = "") -> str:
         return ""
 
     try:
-        return build_safe_url(f"https://{host}", path_segments=segments)
+        return build_safe_url(f"{parsed.scheme}://{host}", path_segments=segments)
     except UnsafeUrlError:
         return ""
 
@@ -565,8 +567,9 @@ class ImageScheduleProvider(BaseCinemaProvider):
                 f"Unsafe schedule URL for theater '{safe_theater}'"
             )
 
+        encoding = str(info.get("encoding") or "utf-8").strip()
         html = self._fetch_html(
-            schedule_url, encoding="utf-8", context=safe_theater
+            schedule_url, encoding=encoding, context=safe_theater
         )
         images, image_labels, period_text = parse_image_schedule_details(
             html,

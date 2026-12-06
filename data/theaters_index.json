@@ -2297,6 +2297,72 @@
       "id": "otto_omiya",
       "name": "OttO",
       "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "other",
+      "id": "nagano_grand_cinemas",
+      "name": "長野グランドシネマズ",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "other",
+      "id": "matsumoto_cinemalights8",
+      "name": "松本シネマライツ8",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "other",
+      "id": "okaya_scalaza",
+      "name": "岡谷スカラ座",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "other",
+      "id": "ina_asahiza",
+      "name": "伊那旭座",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "other",
+      "id": "iida_sengeki",
+      "name": "センゲキシネマズ",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "other",
+      "id": "ueda_eigeki",
+      "name": "上田映劇",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "other",
+      "id": "traum_reise",
+      "name": "トラゥム・ライゼ",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "other",
+      "id": "nagano_sengoku",
+      "name": "長野千石劇場",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "other",
+      "id": "iida_tokiwa",
+      "name": "トキワ劇場",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "other",
+      "id": "icity_cinema",
+      "name": "アイシティシネマ",
+      "prefecture": "長野県"
+    },
+    {
+      "chain_id": "other",
+      "id": "nagano_aioiza",
+      "name": "長野相生座・ロキシー",
+      "prefecture": "長野県"
     }
   ]
 }

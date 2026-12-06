@@ -105,6 +105,11 @@ from .ikspiari import (
     normalize_ikspiari_screen_name,
     parse_ikspiari_schedule_html,
 )
+from .ina_asahiza import (
+    InaAsahizaProvider,
+    expand_asahiza_period,
+    parse_ina_asahiza_html,
+)
 from .image_schedule import (
     ImageScheduleProvider,
     build_image_schedule_page_url,
@@ -139,6 +144,10 @@ from .official_link import (
     OFFICIAL_LINK_MESSAGE,
     OfficialLinkProvider,
 )
+from .okaya_scalaza import (
+    OkayaScalazaProvider,
+    parse_okaya_scalaza_js,
+)
 from .oscinemas import (
     OsCinemasProvider,
     map_oscinemas_seat_status,
@@ -155,6 +164,11 @@ from .sboticket import (
     map_sboticket_seat_status,
     parse_sboticket_schedule_html,
     validate_sboticket_booking_url,
+)
+from .sengeki import (
+    SengekiProvider,
+    expand_sengeki_period,
+    parse_sengeki_schedule_html,
 )
 from .shochiku_amze import (
     ShochikuAmzeProvider,
@@ -225,6 +239,9 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     MaecineProvider.ADAPTER_ID: MaecineProvider,
     GoogleCalendarIcalProvider.ADAPTER_ID: GoogleCalendarIcalProvider,
     FukayaCinemaProvider.ADAPTER_ID: FukayaCinemaProvider,
+    OkayaScalazaProvider.ADAPTER_ID: OkayaScalazaProvider,
+    InaAsahizaProvider.ADAPTER_ID: InaAsahizaProvider,
+    SengekiProvider.ADAPTER_ID: SengekiProvider,
 }
 
 
@@ -317,16 +334,19 @@ __all__ = [
     "HumaxProvider",
     "IkspiariProvider",
     "ImageScheduleProvider",
+    "InaAsahizaProvider",
     "LeCinemaQuatreProvider",
     "MaecineProvider",
     "MoriokaLumiereProvider",
     "MorinokoyaProvider",
     "OFFICIAL_LINK_MESSAGE",
     "OfficialLinkProvider",
+    "OkayaScalazaProvider",
     "OsCinemasProvider",
     "OtherCinemaProvider",
     "Pole2HallProvider",
     "SboTicketProvider",
+    "SengekiProvider",
     "ShochikuAmzeProvider",
     "SmartTheaterProvider",
     "SmtLegacyProvider",

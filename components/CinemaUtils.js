@@ -136,7 +136,19 @@ var ALLOWED_CINEMA_DOMAINS = [
   "www.ct-21.jp",
   "fukayacinema.jp",
   "k-scalaza.com",
-  "otto-extended.com"
+  "otto-extended.com",
+  "grandcinemas.cineticket.jp",
+  "grandcinemas.jp",
+  "cinema-lights8.cineticket.jp",
+  "www.cinema-lights8.com",
+  "userweb.alles.or.jp",
+  "asahiza.jpn.org",
+  "www.sengeki.co.jp",
+  "www.uedaeigeki.com",
+  "www.sengokugekijyou.com",
+  "tokiwa-movie.com",
+  "www.inouedp.co.jp",
+  "www.naganoaioiza.com"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)
@@ -144,7 +156,10 @@ var LEGACY_HTTP_CINEMA_DOMAINS = [
   "onariza.oodate.or.jp",
   "www.cinema-rione.jp",
   "cinema-rione.jp",
-  "fukayacinema.jp"
+  "fukayacinema.jp",
+  "www.sengeki.co.jp",
+  "www.sengokugekijyou.com",
+  "www.naganoaioiza.com"
 ];
 
 function findChainEntry(chainId) {
