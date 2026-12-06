@@ -151,7 +151,9 @@ var ALLOWED_CINEMA_DOMAINS = [
   "www.naganoaioiza.com",
   "schedule.eigaland.com",
   "hotori.jp",
-  "otayatomos.jp"
+  "otayatomos.jp",
+  "www.cineyama.com",
+  "cineyama.com"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)

@@ -72,6 +72,10 @@ from .cineticket import (
     normalize_cineticket_screen_name,
     parse_cineticket_schedule_html,
 )
+from .cineyama import (
+    CineYamaProvider,
+    parse_cineyama_schedule_html,
+)
 from .eigaland_web import (
     EigalandWebProvider,
     map_eigaland_web_seat_status,
@@ -252,6 +256,7 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     SengekiProvider.ADAPTER_ID: SengekiProvider,
     HotoriProvider.ADAPTER_ID: HotoriProvider,
     OtayazaProvider.ADAPTER_ID: OtayazaProvider,
+    CineYamaProvider.ADAPTER_ID: CineYamaProvider,
 }
 
 
@@ -337,6 +342,7 @@ __all__ = [
     "CinemaTaurusProvider",
     "CinemaVillage8Provider",
     "CineticketProvider",
+    "CineYamaProvider",
     "EigalandWebProvider",
     "FukayaCinemaProvider",
     "GinseeProvider",

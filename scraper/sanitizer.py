@@ -138,6 +138,8 @@ ALLOWED_DOMAINS: Set[str] = {
     "schedule.eigaland.com",
     "hotori.jp",
     "otayatomos.jp",
+    "www.cineyama.com",
+    "cineyama.com",
 }
 
 # 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)

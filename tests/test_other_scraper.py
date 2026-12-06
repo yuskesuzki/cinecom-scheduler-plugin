@@ -19,6 +19,7 @@ from scraper.providers.other import (
     CinemaRioneProvider,
     CinemaTaurusProvider,
     CinemaVillage8Provider,
+    CineYamaProvider,
     CineticketProvider,
     EigalandWebProvider,
     FukayaCinemaProvider,
@@ -4278,6 +4279,41 @@ class TestToyamaTheaters(unittest.TestCase):
             self.assertEqual(movies[0].info_url, "https://otayatomos.jp/events/event/event-153724/")
             self.assertEqual(movies[0].screenings[0].start_time, "13:00")
             self.assertEqual(movies[0].screenings[0].end_time, "14:30")
+
+
+class TestYamanashiTheaters(unittest.TestCase):
+    def test_cineyama_provider(self):
+        sample_html = """
+        <div class="cy-schedule">
+          <div class="cy-schedule-day">
+            <div><div class="cy-schedule-date">12月 7</div><div class="cy-schedule-date-meta">月</div></div>
+            <div class="cy-showings">
+              <a class="cy-show-row" href="/films/amlie">
+                <div class="cy-show-left">
+                  <span class="cy-show-time">10:30</span>
+                  <div class="cy-show-body"><span class="cy-show-title">アメリ 公開25周年記念上映</span></div>
+                </div>
+              </a>
+              <a class="cy-show-row" href="/films/se7en">
+                <div class="cy-show-left">
+                  <span class="cy-show-time">13:15</span>
+                  <div class="cy-show-body"><span class="cy-show-title">『セブン』4K版</span></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(CineYamaProvider, "_fetch_html", return_value=sample_html):
+            movies = provider.fetch_movies("cineyama", date(2026, 12, 7))
+            self.assertEqual(len(movies), 2)
+            self.assertEqual(movies[0].movie_title, "アメリ 公開25周年記念上映")
+            self.assertEqual(movies[0].info_url, "https://www.cineyama.com/films/amlie")
+            self.assertEqual(movies[0].screenings[0].screen_name, "スクリーン1")
+            self.assertEqual(movies[0].screenings[0].start_time, "10:30")
+            self.assertEqual(movies[1].movie_title, "『セブン』4K版")
+            self.assertEqual(provider.fetch_movies("cineyama", date(2026, 12, 8)), [])
 
 
 if __name__ == "__main__":

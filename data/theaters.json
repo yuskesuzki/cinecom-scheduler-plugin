@@ -41071,6 +41071,29 @@
             ]
           },
           "prefecture": "富山県"
+        },
+        {
+          "id": "cineyama",
+          "code": "cineyama",
+          "name": "CineYama",
+          "region": "山梨県",
+          "adapter": "cineyama",
+          "base_url": "https://www.cineyama.com",
+          "official_url": "https://www.cineyama.com/schedule",
+          "facility": {
+            "url": "https://www.cineyama.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 43,
+                "seats": {
+                  "一般座席": 43
+                }
+              }
+            ]
+          },
+          "prefecture": "山梨県"
         }
       ]
     }
