@@ -2907,6 +2907,93 @@
         ]
       },
       "prefecture": "千葉県"
+    },
+    {
+      "id": "cinematheque_takasaki",
+      "code": "cinematheque_takasaki",
+      "name": "シネマテークたかさき",
+      "region": "群馬県",
+      "adapter": "takasaki_cc",
+      "base_url": "https://takasaki-cc.jp",
+      "official_url": "https://takasaki-cc.jp/",
+      "facility": {
+        "url": "https://takasaki-cc.jp/theater-info/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": [],
+            "total_seats": 58,
+            "seats": {
+              "一般座席": 58
+            }
+          },
+          {
+            "name": "スクリーン2",
+            "features": [],
+            "total_seats": 64,
+            "seats": {
+              "一般座席": 64
+            }
+          }
+        ]
+      },
+      "prefecture": "群馬県"
+    },
+    {
+      "id": "maebashi_cinema_house",
+      "code": "maebashi_cinema_house",
+      "name": "前橋シネマハウス",
+      "region": "群馬県",
+      "adapter": "maecine",
+      "base_url": "https://maecine.com",
+      "official_url": "https://maecine.com/",
+      "facility": {
+        "url": "https://maecine.com/",
+        "screens": [
+          {
+            "name": "THEATER0",
+            "features": [],
+            "total_seats": 116,
+            "seats": {
+              "一般座席": 116
+            }
+          },
+          {
+            "name": "THEATER1",
+            "features": [],
+            "total_seats": 56,
+            "seats": {
+              "一般座席": 56
+            }
+          }
+        ]
+      },
+      "prefecture": "群馬県"
+    },
+    {
+      "id": "takasaki_denkikan",
+      "code": "takasaki_denkikan",
+      "name": "高崎電気館",
+      "region": "群馬県",
+      "adapter": "google_calendar_ical",
+      "base_url": "https://takasaki-denkikan.jp",
+      "ical_url": "https://calendar.google.com/calendar/ical/4bdcp98im3a2nh80l223otto04%40group.calendar.google.com/public/basic.ics",
+      "default_screen_name": "スクリーン1",
+      "official_url": "https://takasaki-denkikan.jp/",
+      "facility": {
+        "url": "https://takasaki-denkikan.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": [],
+            "total_seats": 256,
+            "seats": {
+              "一般座席": 256
+            }
+          }
+        ]
+      },
+      "prefecture": "群馬県"
     }
   ]
 }

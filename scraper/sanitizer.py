@@ -114,6 +114,10 @@ ALLOWED_DOMAINS: Set[str] = {
     "www.ikspiari.com",
     "www.sunmall.jp",
     "morinokoya.jp",
+    "takasaki-cc.jp",
+    "maecine.com",
+    "takasaki-denkikan.jp",
+    "calendar.google.com",
 }
 
 # 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)

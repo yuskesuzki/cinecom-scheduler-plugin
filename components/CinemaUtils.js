@@ -127,7 +127,11 @@ var ALLOWED_CINEMA_DOMAINS = [
   "login.member.humax-cinema.co.jp",
   "www.ikspiari.com",
   "www.sunmall.jp",
-  "morinokoya.jp"
+  "morinokoya.jp",
+  "takasaki-cc.jp",
+  "maecine.com",
+  "takasaki-denkikan.jp",
+  "calendar.google.com"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)

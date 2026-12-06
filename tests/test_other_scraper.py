@@ -22,10 +22,12 @@ from scraper.providers.other import (
     CineticketProvider,
     EigalandWebProvider,
     GinseeProvider,
+    GoogleCalendarIcalProvider,
     HumaxProvider,
     IkspiariProvider,
     ImageScheduleProvider,
     LeCinemaQuatreProvider,
+    MaecineProvider,
     MoriokaLumiereProvider,
     MorinokoyaProvider,
     OFFICIAL_LINK_MESSAGE,
@@ -38,6 +40,7 @@ from scraper.providers.other import (
     SmartTheaterProvider,
     SmtLegacyProvider,
     SunmallCinemaProvider,
+    TakasakiCcProvider,
     TheaterKinoProvider,
     build_cinemadict_info_url,
     build_image_schedule_page_url,
@@ -3850,6 +3853,100 @@ class TestChibaTheaters(unittest.TestCase):
             self.assertEqual(ms2[0].movie_title, "ロンガの海")
             self.assertEqual(ms2[0].screenings[0].screen_name, "スクリーン1")
             self.assertEqual(ms2[0].screenings[0].start_time, "11:00")
+
+
+class TestGunmaTheaters(unittest.TestCase):
+    def test_takasaki_cc_provider(self):
+        index_html = """
+        <a href="./films/?movieId=2048">『となりのとらんす少女ちゃん』</a>
+        """
+        film_html = """
+        <ul class="p-schedule__movies__ul" data-screen-schedule-date="2026-12-07">
+          <li class="p-schedule__movies__li" data-screen-schedule-movie-id="2048">
+            <h3 class="ttl">『となりのとらんす少女ちゃん』</h3>
+            <div class="p-schedule__movies__time-table">
+              <div class="p-schedule__movies__time-table__left">
+                <div class="time">18:45-20:05</div>
+                <span class="screen-name id-1">スクリーン1</span>
+              </div>
+              <a href="https://theaterpass.net/movie/2048/2" class="ticket-status available">購入する</a>
+            </div>
+          </li>
+        </ul>
+        """
+
+        def fake_fetch(self_obj, url, **kwargs):
+            if "movieId=2048" in url:
+                return film_html
+            return index_html
+
+        provider = OtherCinemaProvider()
+        with patch.object(TakasakiCcProvider, "_fetch_html", new=fake_fetch):
+            movies = provider.fetch_movies("cinematheque_takasaki", date(2026, 12, 7))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_title, "となりのとらんす少女ちゃん")
+            s = movies[0].screenings[0]
+            self.assertEqual(s.screen_name, "スクリーン1")
+            self.assertEqual(s.start_time, "18:45")
+            self.assertEqual(s.end_time, "20:05")
+            self.assertEqual(s.seat_status, SeatStatus.AVAILABLE)
+            self.assertEqual(s.booking_url, "https://theaterpass.net/movie/2048/2")
+
+    def test_maecine_provider(self):
+        sample_html = """
+        <ul class="detailBox">
+          <li class="img"><a href="https://maecine.com/films/16922"><img src="x.jpg" /></a></li>
+          <li class="title textBold">Michael／マイケル</li>
+          <li class="screen"><span class="screen2 alphabet_bold">THEATER１</span></li>
+          <li class="alphabet_bold hiduke">12/5(土)～12/11(金)</li>
+          <li class="time alphabet_bold">[ 1 ] 13:00-15:20</li>
+          <li class="alphabet_bold hiduke hiduke2">※休館日・毎週火曜日</li>
+        </ul>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(MaecineProvider, "_fetch_html", return_value=sample_html):
+            movies = provider.fetch_movies("maebashi_cinema_house", date(2026, 12, 7))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_title, "Michael／マイケル")
+            self.assertEqual(movies[0].info_url, "https://maecine.com/films/16922")
+            self.assertEqual(movies[0].screenings[0].screen_name, "THEATER1")
+            self.assertEqual(movies[0].screenings[0].start_time, "13:00")
+            self.assertEqual(movies[0].screenings[0].end_time, "15:20")
+            # 火曜休館日は0件
+            self.assertEqual(provider.fetch_movies("maebashi_cinema_house", date(2026, 12, 8)), [])
+
+    def test_google_calendar_ical_takasaki_denkikan(self):
+        sample_ics = "\r\n".join([
+            "BEGIN:VCALENDAR",
+            "BEGIN:VEVENT",
+            "DTSTART;VALUE=DATE:20261212",
+            "SUMMARY:休館日ではない終日メモ",
+            "END:VEVENT",
+            "BEGIN:VEVENT",
+            "DTSTART:20261212T013000Z",
+            "DTEND:20261212T025900Z",
+            "STATUS:CONFIRMED",
+            "SUMMARY:《定員につき受付終了》パウ・パトロール",
+            "END:VEVENT",
+            "BEGIN:VEVENT",
+            "DTSTART:20261212T065000Z",
+            "DTEND:20261212T085300Z",
+            "STATUS:CONFIRMED",
+            "SUMMARY:ノッティングヒルの恋人",
+            "END:VEVENT",
+            "END:VCALENDAR",
+        ])
+        provider = OtherCinemaProvider()
+        with patch.object(GoogleCalendarIcalProvider, "_fetch_html", return_value=sample_ics):
+            movies = provider.fetch_movies("takasaki_denkikan", date(2026, 12, 12))
+            self.assertEqual(len(movies), 2)
+            self.assertEqual(movies[0].movie_title, "パウ・パトロール")
+            self.assertEqual(movies[0].screenings[0].start_time, "10:30")
+            self.assertEqual(movies[0].screenings[0].end_time, "11:59")
+            self.assertEqual(movies[0].screenings[0].seat_status, SeatStatus.FULL)
+            self.assertEqual(movies[1].movie_title, "ノッティングヒルの恋人")
+            self.assertEqual(movies[1].screenings[0].start_time, "15:50")
+            self.assertEqual(movies[1].screenings[0].seat_status, SeatStatus.UNKNOWN)
 
 
 if __name__ == "__main__":

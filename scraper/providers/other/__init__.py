@@ -85,6 +85,10 @@ from .ginsee import (
     parse_ginsee_v1_schedule_json,
     parse_ginsee_v2_schedule_json,
 )
+from .google_calendar_ical import (
+    GoogleCalendarIcalProvider,
+    parse_ical_schedule,
+)
 from .humax import (
     HumaxProvider,
     map_humax_seat_status,
@@ -109,6 +113,12 @@ from .lecinemaquatre import (
     is_lecinemaquatre_closed_date,
     parse_lecinemaquatre_movies_metadata,
     parse_lecinemaquatre_schedule_html,
+)
+from .maecine import (
+    MaecineProvider,
+    expand_maecine_period,
+    normalize_maecine_screen_name,
+    parse_maecine_schedule_html,
 )
 from .morioka_lumiere import (
     MoriokaLumiereProvider,
@@ -163,6 +173,12 @@ from .sunmall import (
     normalize_sunmall_screen_name,
     parse_sunmall_schedule_html,
 )
+from .takasaki_cc import (
+    TakasakiCcProvider,
+    extract_takasaki_cc_movie_ids,
+    normalize_takasaki_cc_screen_name,
+    parse_takasaki_cc_film_html,
+)
 from .theaterkino import (
     TheaterKinoProvider,
     expand_theaterkino_dates,
@@ -200,6 +216,9 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     IkspiariProvider.ADAPTER_ID: IkspiariProvider,
     SunmallCinemaProvider.ADAPTER_ID: SunmallCinemaProvider,
     MorinokoyaProvider.ADAPTER_ID: MorinokoyaProvider,
+    TakasakiCcProvider.ADAPTER_ID: TakasakiCcProvider,
+    MaecineProvider.ADAPTER_ID: MaecineProvider,
+    GoogleCalendarIcalProvider.ADAPTER_ID: GoogleCalendarIcalProvider,
 }
 
 
@@ -287,10 +306,12 @@ __all__ = [
     "CineticketProvider",
     "EigalandWebProvider",
     "GinseeProvider",
+    "GoogleCalendarIcalProvider",
     "HumaxProvider",
     "IkspiariProvider",
     "ImageScheduleProvider",
     "LeCinemaQuatreProvider",
+    "MaecineProvider",
     "MoriokaLumiereProvider",
     "MorinokoyaProvider",
     "OFFICIAL_LINK_MESSAGE",
@@ -303,6 +324,7 @@ __all__ = [
     "SmartTheaterProvider",
     "SmtLegacyProvider",
     "SunmallCinemaProvider",
+    "TakasakiCcProvider",
     "TheaterKinoProvider",
     "build_cinemadict_info_url",
     "build_image_schedule_page_url",

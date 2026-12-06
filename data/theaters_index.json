@@ -2255,6 +2255,24 @@
       "id": "morinokoya",
       "name": "もりのこや",
       "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinematheque_takasaki",
+      "name": "シネマテークたかさき",
+      "prefecture": "群馬県"
+    },
+    {
+      "chain_id": "other",
+      "id": "maebashi_cinema_house",
+      "name": "前橋シネマハウス",
+      "prefecture": "群馬県"
+    },
+    {
+      "chain_id": "other",
+      "id": "takasaki_denkikan",
+      "name": "高崎電気館",
+      "prefecture": "群馬県"
     }
   ]
 }
