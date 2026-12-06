@@ -20,10 +20,14 @@ from scraper.providers.other import (
     CinemaTaurusProvider,
     CinemaVillage8Provider,
     CineticketProvider,
+    EigalandWebProvider,
     GinseeProvider,
+    HumaxProvider,
+    IkspiariProvider,
     ImageScheduleProvider,
     LeCinemaQuatreProvider,
     MoriokaLumiereProvider,
+    MorinokoyaProvider,
     OFFICIAL_LINK_MESSAGE,
     OfficialLinkProvider,
     OsCinemasProvider,
@@ -33,6 +37,7 @@ from scraper.providers.other import (
     ShochikuAmzeProvider,
     SmartTheaterProvider,
     SmtLegacyProvider,
+    SunmallCinemaProvider,
     TheaterKinoProvider,
     build_cinemadict_info_url,
     build_image_schedule_page_url,
@@ -3664,6 +3669,187 @@ class TestTochigiTheaters(unittest.TestCase):
             self.assertEqual(movies[0].screenings[0].seat_status, SeatStatus.UNKNOWN)
             self.assertEqual(movies[0].screenings[1].screen_name, "スクリーン3")
             self.assertEqual(provider.fetch_movies("utsunomiya_hikariza", date(2026, 12, 8)), [])
+
+
+class TestChibaTheaters(unittest.TestCase):
+    def test_keisei_rosa10_cineticket_booking_url(self):
+        provider = OtherCinemaProvider()
+        url = provider.build_booking_url(
+            "keisei_rosa10",
+            "evt1",
+            {
+                "screen": "40",
+                "date": "20261207",
+                "title": "1001-0",
+                "start": "0900",
+            },
+        )
+        self.assertEqual(
+            url,
+            "https://rosa10.cineticket.jp/theater/keisei/screen/40/select_seat_pre"
+            "?date=20261207&title=1001-0&start=0900&early=0",
+        )
+
+    def test_eigaland_web_kinejun_provider(self):
+        import json
+
+        payload = [
+            {
+                "movieDetail": {"movieId": "m100", "movieName": "テスト映画"},
+                "houseList": [
+                    {
+                        "houseName": "スクリーン３",
+                        "showList": [
+                            {
+                                "showId": "sh1",
+                                "startTime": "2026-12-07T09:40:00+09:00",
+                                "endTime": "2026-12-07T11:25:00+09:00",
+                                "version": "2D",
+                                "screenName": "スクリーン３",
+                                "ticketingUrl": "https://app.eigaland.com/booking?&scheduleId=sh1",
+                                "remainingSeat": 100,
+                                "congestionStatus": "◯ 余裕あり",
+                                "purchasable": True,
+                            },
+                            {
+                                "showId": "sh2",
+                                "startTime": "2026-12-07T14:00:00+09:00",
+                                "endTime": "2026-12-07T15:45:00+09:00",
+                                "version": "2D",
+                                "screenName": "スクリーン３",
+                                "ticketingUrl": "https://evil.example.com/phish",
+                                "remainingSeat": 5,
+                                "congestionStatus": "△ 残りわずか",
+                                "purchasable": True,
+                            },
+                        ],
+                    }
+                ],
+            }
+        ]
+        provider = OtherCinemaProvider()
+        with patch.object(EigalandWebProvider, "_fetch_html", return_value=json.dumps(payload)):
+            movies = provider.fetch_movies("kinejun_theater", date(2026, 12, 7))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_title, "テスト映画")
+            s0, s1 = movies[0].screenings
+            self.assertEqual(s0.screen_name, "スクリーン3")
+            self.assertEqual(s0.start_time, "09:40")
+            self.assertEqual(s0.end_time, "11:25")
+            self.assertEqual(s0.seat_status, SeatStatus.AVAILABLE)
+            self.assertTrue(s0.booking_url.startswith("https://app.eigaland.com/"))
+            self.assertEqual(s1.seat_status, SeatStatus.FEW)
+            self.assertEqual(s1.booking_url, "")
+
+    def test_humax_narita_provider(self):
+        sample_html = """
+        <div class="schedule-content" data-tab-content="schedule" data-schedule-date="2026-12-07">
+          <h3 class="schedule-movie-information-title">[IMAX]VIVANT</h3>
+          <ul class="schedule-showtime-list">
+            <li class="schedule-showtime-item">
+              <a href="https://login.member.humax-cinema.co.jp/purchase/guest?eventId=ev1" class="schedule-showtime-link">
+                <span class="schedule-showtime-time"><span class="schedule-showtime-time-start">11:55</span>〜14:30</span>
+                <span class="schedule-showtime-screen">IMAX</span>
+                <span class="schedule-showtime-status">購入</span>
+              </a>
+            </li>
+            <li class="schedule-showtime-item disabled ended">
+              <a href="#" class="schedule-showtime-link">
+                <span class="schedule-showtime-time"><span class="schedule-showtime-time-start">08:30</span>〜11:05</span>
+                <span class="schedule-showtime-screen">スクリーン１</span>
+                <span class="schedule-showtime-status ended">販売終了</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(HumaxProvider, "_fetch_html", return_value=sample_html):
+            movies = provider.fetch_movies("narita_humax", date(2026, 12, 7))
+            self.assertEqual(len(movies), 1)
+            s_ended, s_avail = movies[0].screenings
+            self.assertEqual(s_ended.start_time, "08:30")
+            self.assertEqual(s_ended.end_time, "11:05")
+            self.assertEqual(s_ended.screen_name, "スクリーン1")
+            self.assertEqual(s_ended.seat_status, SeatStatus.UNSOLD)
+            self.assertEqual(s_ended.booking_url, "")
+            self.assertEqual(s_avail.screen_name, "IMAX")
+            self.assertEqual(s_avail.seat_status, SeatStatus.AVAILABLE)
+            self.assertIn("IMAX", s_avail.tags)
+            self.assertTrue(s_avail.booking_url.startswith("https://login.member.humax-cinema.co.jp/"))
+
+    def test_ikspiari_provider(self):
+        sample_html = """
+        <ul class="schedule-tab">
+          <li>
+            <span class="js-cinema-schedule-date-title-month">12</span>/<span class="js-cinema-schedule-date-title-day">7</span>
+            <div class="schedule-day__movie__lst__box02">
+              <p class="schedule-day__movie__lst__box02__ttl"><span class="schedule-day__movie__lst__box02__ttl__name">VIVANT</span></p>
+              <p class="schedule-day__movie__lst__box02__ttl__en">VIVANT</p>
+              <div class="schedule-day__movie__lst__box02__theater">
+                <p class="schedule-day__movie__lst__box02__theater__num">シアター No.5</p>
+                <div class="schedule-day__movie__lst__box02__theater__show">
+                  <ul><li><p>8:30〜</p></li></ul>
+                </div>
+              </div>
+            </div>
+            <div class="schedule-day__movie__lst__box02">
+              <p class="schedule-day__movie__lst__box02__ttl"><span class="schedule-day__movie__lst__box02__ttl__name">VIVANT</span></p>
+              <div class="schedule-day__movie__lst__box02__theater">
+                <p class="schedule-day__movie__lst__box02__theater__num">シアター No.12</p>
+                <div class="schedule-day__movie__lst__box02__theater__show">
+                  <ul><li><p>10:30〜</p></li></ul>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(IkspiariProvider, "_fetch_html", return_value=sample_html):
+            movies = provider.fetch_movies("cinema_ikspiari", date(2026, 12, 7))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_title, "VIVANT")
+            self.assertEqual(len(movies[0].screenings), 2)
+            self.assertEqual(movies[0].screenings[0].screen_name, "スクリーン5")
+            self.assertEqual(movies[0].screenings[0].start_time, "08:30")
+            self.assertEqual(movies[0].screenings[1].screen_name, "スクリーン12")
+
+    def test_sunmall_and_morinokoya_providers(self):
+        sunmall_html = """
+        <div class="schedule-panel" id="panel-2026-12-07">
+          <div class="movie-item">
+            <h3 class="movie-title"><a href="https://www.sunmall.jp/movie/2840/">VIVANT</a></h3>
+            <div class="screening-item">
+              <span class="time"><span class="start-time">9:30</span><span class="end-time">～12:08</span></span>
+              <span class="screen">スクリーン1</span>
+            </div>
+          </div>
+        </div>
+        """
+        morinokoya_html = """
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@graph":[
+          {"@type":"Movie","@id":"https://morinokoya.jp/#movie-1","name":"ロンガの海"},
+          {"@type":"ScreeningEvent","name":"映画『ロンガの海』上映","startDate":"2026-12-07T11:00:00+09:00","workPresented":{"@id":"https://morinokoya.jp/#movie-1"},"eventStatus":"https://schema.org/EventScheduled"}
+        ]}
+        </script>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(SunmallCinemaProvider, "_fetch_html", return_value=sunmall_html):
+            ms = provider.fetch_movies("sunmall_cinema", date(2026, 12, 7))
+            self.assertEqual(len(ms), 1)
+            self.assertEqual(ms[0].movie_title, "VIVANT")
+            self.assertEqual(ms[0].info_url, "https://www.sunmall.jp/movie/2840/")
+            self.assertEqual(ms[0].screenings[0].start_time, "09:30")
+            self.assertEqual(ms[0].screenings[0].end_time, "12:08")
+
+        with patch.object(MorinokoyaProvider, "_fetch_html", return_value=morinokoya_html):
+            ms2 = provider.fetch_movies("morinokoya", date(2026, 12, 7))
+            self.assertEqual(len(ms2), 1)
+            self.assertEqual(ms2[0].movie_title, "ロンガの海")
+            self.assertEqual(ms2[0].screenings[0].screen_name, "スクリーン1")
+            self.assertEqual(ms2[0].screenings[0].start_time, "11:00")
 
 
 if __name__ == "__main__":

@@ -118,7 +118,16 @@ var ALLOWED_CINEMA_DOMAINS = [
   "tsuchiura-central.jp",
   "www.ginsee.jp",
   "ginsee.jp",
-  "ginsee.cineticket.jp"
+  "ginsee.cineticket.jp",
+  "rosa10.cineticket.jp",
+  "www.kinejun-theater.com",
+  "kinejun-theater.com",
+  "www.humax-cinema.co.jp",
+  "humax-cinema.co.jp",
+  "login.member.humax-cinema.co.jp",
+  "www.ikspiari.com",
+  "www.sunmall.jp",
+  "morinokoya.jp"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)

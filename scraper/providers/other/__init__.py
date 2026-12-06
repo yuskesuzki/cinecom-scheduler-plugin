@@ -72,12 +72,29 @@ from .cineticket import (
     normalize_cineticket_screen_name,
     parse_cineticket_schedule_html,
 )
+from .eigaland_web import (
+    EigalandWebProvider,
+    map_eigaland_web_seat_status,
+    normalize_eigaland_web_screen_name,
+    parse_eigaland_web_schedule_json,
+)
 from .ginsee import (
     GinseeProvider,
     map_ginsee_seat_status,
     normalize_ginsee_screen_name,
     parse_ginsee_v1_schedule_json,
     parse_ginsee_v2_schedule_json,
+)
+from .humax import (
+    HumaxProvider,
+    map_humax_seat_status,
+    normalize_humax_screen_name,
+    parse_humax_schedule_html,
+)
+from .ikspiari import (
+    IkspiariProvider,
+    normalize_ikspiari_screen_name,
+    parse_ikspiari_schedule_html,
 )
 from .image_schedule import (
     ImageScheduleProvider,
@@ -98,6 +115,10 @@ from .morioka_lumiere import (
     build_morioka_lumiere_info_url,
     is_morioka_lumiere_closed_date,
     parse_morioka_lumiere_schedule_html,
+)
+from .morinokoya import (
+    MorinokoyaProvider,
+    parse_morinokoya_schedule_html,
 )
 from .official_link import (
     OFFICIAL_LINK_MESSAGE,
@@ -137,6 +158,11 @@ from .smt_legacy import (
     map_smt_legacy_seat_status,
     parse_smt_legacy_schedule_html,
 )
+from .sunmall import (
+    SunmallCinemaProvider,
+    normalize_sunmall_screen_name,
+    parse_sunmall_schedule_html,
+)
 from .theaterkino import (
     TheaterKinoProvider,
     expand_theaterkino_dates,
@@ -169,6 +195,11 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     AmayazaProvider.ADAPTER_ID: AmayazaProvider,
     Pole2HallProvider.ADAPTER_ID: Pole2HallProvider,
     GinseeProvider.ADAPTER_ID: GinseeProvider,
+    EigalandWebProvider.ADAPTER_ID: EigalandWebProvider,
+    HumaxProvider.ADAPTER_ID: HumaxProvider,
+    IkspiariProvider.ADAPTER_ID: IkspiariProvider,
+    SunmallCinemaProvider.ADAPTER_ID: SunmallCinemaProvider,
+    MorinokoyaProvider.ADAPTER_ID: MorinokoyaProvider,
 }
 
 
@@ -254,10 +285,14 @@ __all__ = [
     "CinemaTaurusProvider",
     "CinemaVillage8Provider",
     "CineticketProvider",
+    "EigalandWebProvider",
     "GinseeProvider",
+    "HumaxProvider",
+    "IkspiariProvider",
     "ImageScheduleProvider",
     "LeCinemaQuatreProvider",
     "MoriokaLumiereProvider",
+    "MorinokoyaProvider",
     "OFFICIAL_LINK_MESSAGE",
     "OfficialLinkProvider",
     "OsCinemasProvider",
@@ -267,6 +302,7 @@ __all__ = [
     "ShochikuAmzeProvider",
     "SmartTheaterProvider",
     "SmtLegacyProvider",
+    "SunmallCinemaProvider",
     "TheaterKinoProvider",
     "build_cinemadict_info_url",
     "build_image_schedule_page_url",

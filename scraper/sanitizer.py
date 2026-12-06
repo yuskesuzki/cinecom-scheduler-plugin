@@ -105,6 +105,15 @@ ALLOWED_DOMAINS: Set[str] = {
     "www.ginsee.jp",
     "ginsee.jp",
     "ginsee.cineticket.jp",
+    "rosa10.cineticket.jp",
+    "www.kinejun-theater.com",
+    "kinejun-theater.com",
+    "www.humax-cinema.co.jp",
+    "humax-cinema.co.jp",
+    "login.member.humax-cinema.co.jp",
+    "www.ikspiari.com",
+    "www.sunmall.jp",
+    "morinokoya.jp",
 }
 
 # 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)

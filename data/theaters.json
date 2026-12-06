@@ -39669,6 +39669,471 @@
             ]
           },
           "prefecture": "栃木県"
+        },
+        {
+          "id": "keisei_rosa10",
+          "code": "keisei",
+          "name": "京成ローザ10",
+          "region": "千葉県",
+          "adapter": "cineticket",
+          "base_url": "https://rosa10.cineticket.jp",
+          "schedule_path_prefix": "theater/keisei",
+          "official_url": "https://rosa10.cineticket.jp/theater/keisei/schedule",
+          "facility": {
+            "url": "https://rosa10.cineticket.jp/theater/keisei/schedule",
+            "screens": [
+              {
+                "name": "イースト1",
+                "features": [],
+                "total_seats": 92,
+                "seats": {
+                  "一般座席": 92
+                }
+              },
+              {
+                "name": "イースト2",
+                "features": [],
+                "total_seats": 88,
+                "seats": {
+                  "一般座席": 88
+                }
+              },
+              {
+                "name": "イースト3",
+                "features": [],
+                "total_seats": 73,
+                "seats": {
+                  "一般座席": 73
+                }
+              },
+              {
+                "name": "イースト4",
+                "features": [],
+                "total_seats": 240,
+                "seats": {
+                  "一般座席": 240
+                }
+              },
+              {
+                "name": "イースト5",
+                "features": [],
+                "total_seats": 309,
+                "seats": {
+                  "一般座席": 309
+                }
+              },
+              {
+                "name": "イースト6",
+                "features": [],
+                "total_seats": 239,
+                "seats": {
+                  "一般座席": 239
+                }
+              },
+              {
+                "name": "ウエスト1(2F)",
+                "features": [],
+                "total_seats": 194,
+                "seats": {
+                  "一般座席": 194
+                }
+              },
+              {
+                "name": "ウエスト2(2F)",
+                "features": [],
+                "total_seats": 118,
+                "seats": {
+                  "一般座席": 118
+                }
+              },
+              {
+                "name": "ウエスト3(4F)",
+                "features": [],
+                "total_seats": 180,
+                "seats": {
+                  "一般座席": 180
+                }
+              },
+              {
+                "name": "ウエスト4(4F)",
+                "features": [],
+                "total_seats": 130,
+                "seats": {
+                  "一般座席": 130
+                }
+              }
+            ]
+          },
+          "prefecture": "千葉県"
+        },
+        {
+          "id": "kinejun_theater",
+          "code": "kinejun_theater",
+          "name": "キネマ旬報シアター",
+          "region": "千葉県",
+          "adapter": "eigaland_web",
+          "base_url": "https://www.kinejun-theater.com",
+          "api_domain": "www.kinejun-theater.com",
+          "official_url": "https://www.kinejun-theater.com/",
+          "facility": {
+            "url": "https://www.kinejun-theater.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 160,
+                "seats": {
+                  "一般座席": 159,
+                  "車椅子席": 1
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 148,
+                "seats": {
+                  "一般座席": 147,
+                  "車椅子席": 1
+                }
+              },
+              {
+                "name": "スクリーン3",
+                "features": [],
+                "total_seats": 136,
+                "seats": {
+                  "一般座席": 135,
+                  "車椅子席": 1
+                }
+              }
+            ]
+          },
+          "prefecture": "千葉県"
+        },
+        {
+          "id": "narita_humax",
+          "code": "narita",
+          "name": "成田HUMAXシネマズ",
+          "region": "千葉県",
+          "adapter": "humax",
+          "base_url": "https://www.humax-cinema.co.jp",
+          "official_url": "https://www.humax-cinema.co.jp/narita/schedule/",
+          "facility": {
+            "url": "https://www.humax-cinema.co.jp/narita/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 405,
+                "seats": {
+                  "一般座席": 405
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 265,
+                "seats": {
+                  "一般座席": 265
+                }
+              },
+              {
+                "name": "スクリーン3",
+                "features": [],
+                "total_seats": 188,
+                "seats": {
+                  "一般座席": 188
+                }
+              },
+              {
+                "name": "スクリーン4",
+                "features": [],
+                "total_seats": 181,
+                "seats": {
+                  "一般座席": 181
+                }
+              },
+              {
+                "name": "スクリーン5",
+                "features": [],
+                "total_seats": 171,
+                "seats": {
+                  "一般座席": 171
+                }
+              },
+              {
+                "name": "スクリーン6",
+                "features": [],
+                "total_seats": 134,
+                "seats": {
+                  "一般座席": 134
+                }
+              },
+              {
+                "name": "スクリーン7",
+                "features": [],
+                "total_seats": 134,
+                "seats": {
+                  "一般座席": 134
+                }
+              },
+              {
+                "name": "スクリーン8",
+                "features": [],
+                "total_seats": 124,
+                "seats": {
+                  "一般座席": 124
+                }
+              },
+              {
+                "name": "IMAX",
+                "features": [
+                  "IMAX"
+                ],
+                "total_seats": 471,
+                "seats": {
+                  "一般座席": 471
+                }
+              },
+              {
+                "name": "スクリーン10",
+                "features": [],
+                "total_seats": 82,
+                "seats": {
+                  "一般座席": 82
+                }
+              }
+            ]
+          },
+          "prefecture": "千葉県"
+        },
+        {
+          "id": "cinema_ikspiari",
+          "code": "cinema_ikspiari",
+          "name": "シネマイクスピアリ",
+          "region": "千葉県",
+          "adapter": "ikspiari",
+          "base_url": "https://www.ikspiari.com",
+          "official_url": "https://www.ikspiari.com/cinema/schedule.html",
+          "facility": {
+            "url": "https://www.ikspiari.com/cinema/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 120,
+                "seats": {
+                  "一般座席": 120
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 164,
+                "seats": {
+                  "一般座席": 164
+                }
+              },
+              {
+                "name": "スクリーン3",
+                "features": [],
+                "total_seats": 190,
+                "seats": {
+                  "一般座席": 190
+                }
+              },
+              {
+                "name": "スクリーン4",
+                "features": [],
+                "total_seats": 314,
+                "seats": {
+                  "一般座席": 314
+                }
+              },
+              {
+                "name": "スクリーン5",
+                "features": [],
+                "total_seats": 314,
+                "seats": {
+                  "一般座席": 314
+                }
+              },
+              {
+                "name": "スクリーン6",
+                "features": [],
+                "total_seats": 190,
+                "seats": {
+                  "一般座席": 190
+                }
+              },
+              {
+                "name": "スクリーン7",
+                "features": [],
+                "total_seats": 164,
+                "seats": {
+                  "一般座席": 164
+                }
+              },
+              {
+                "name": "スクリーン8",
+                "features": [],
+                "total_seats": 120,
+                "seats": {
+                  "一般座席": 120
+                }
+              },
+              {
+                "name": "スクリーン9",
+                "features": [],
+                "total_seats": 120,
+                "seats": {
+                  "一般座席": 120
+                }
+              },
+              {
+                "name": "スクリーン10",
+                "features": [],
+                "total_seats": 164,
+                "seats": {
+                  "一般座席": 164
+                }
+              },
+              {
+                "name": "スクリーン11",
+                "features": [],
+                "total_seats": 190,
+                "seats": {
+                  "一般座席": 190
+                }
+              },
+              {
+                "name": "スクリーン12",
+                "features": [],
+                "total_seats": 314,
+                "seats": {
+                  "一般座席": 314
+                }
+              },
+              {
+                "name": "スクリーン13",
+                "features": [],
+                "total_seats": 314,
+                "seats": {
+                  "一般座席": 314
+                }
+              },
+              {
+                "name": "スクリーン14",
+                "features": [],
+                "total_seats": 190,
+                "seats": {
+                  "一般座席": 190
+                }
+              },
+              {
+                "name": "スクリーン15",
+                "features": [],
+                "total_seats": 164,
+                "seats": {
+                  "一般座席": 164
+                }
+              },
+              {
+                "name": "スクリーン16",
+                "features": [],
+                "total_seats": 120,
+                "seats": {
+                  "一般座席": 120
+                }
+              }
+            ]
+          },
+          "prefecture": "千葉県"
+        },
+        {
+          "id": "sunmall_cinema",
+          "code": "sunmall_cinema",
+          "name": "サンモールシネマ",
+          "region": "千葉県",
+          "adapter": "sunmall",
+          "base_url": "https://www.sunmall.jp",
+          "official_url": "https://www.sunmall.jp/cinema/",
+          "facility": {
+            "url": "https://www.sunmall.jp/cinema/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 310,
+                "seats": {
+                  "一般座席": 310
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 134,
+                "seats": {
+                  "一般座席": 134
+                }
+              },
+              {
+                "name": "スクリーン3",
+                "features": [],
+                "total_seats": 70,
+                "seats": {
+                  "一般座席": 70
+                }
+              },
+              {
+                "name": "スクリーン4",
+                "features": [],
+                "total_seats": 70,
+                "seats": {
+                  "一般座席": 70
+                }
+              },
+              {
+                "name": "スクリーン5",
+                "features": [],
+                "total_seats": 67,
+                "seats": {
+                  "一般座席": 67
+                }
+              },
+              {
+                "name": "スクリーン6",
+                "features": [],
+                "total_seats": 96,
+                "seats": {
+                  "一般座席": 96
+                }
+              }
+            ]
+          },
+          "prefecture": "千葉県"
+        },
+        {
+          "id": "morinokoya",
+          "code": "morinokoya",
+          "name": "もりのこや",
+          "region": "千葉県",
+          "adapter": "morinokoya",
+          "base_url": "https://morinokoya.jp",
+          "official_url": "https://morinokoya.jp/",
+          "facility": {
+            "url": "https://morinokoya.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 38,
+                "seats": {
+                  "一般座席": 38
+                }
+              }
+            ]
+          },
+          "prefecture": "千葉県"
         }
       ]
     }

@@ -2219,6 +2219,42 @@
       "id": "oyama_cinema_roble",
       "name": "小山シネマロブレ",
       "prefecture": "栃木県"
+    },
+    {
+      "chain_id": "other",
+      "id": "keisei_rosa10",
+      "name": "京成ローザ10",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "other",
+      "id": "kinejun_theater",
+      "name": "キネマ旬報シアター",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "other",
+      "id": "narita_humax",
+      "name": "成田HUMAXシネマズ",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_ikspiari",
+      "name": "シネマイクスピアリ",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "other",
+      "id": "sunmall_cinema",
+      "name": "サンモールシネマ",
+      "prefecture": "千葉県"
+    },
+    {
+      "chain_id": "other",
+      "id": "morinokoya",
+      "name": "もりのこや",
+      "prefecture": "千葉県"
     }
   ]
 }
