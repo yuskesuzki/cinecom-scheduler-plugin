@@ -2201,6 +2201,24 @@
       "id": "tsuchiura_central",
       "name": "土浦セントラルシネマズ",
       "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "other",
+      "id": "utsunomiya_hikariza",
+      "name": "宇都宮ヒカリ座",
+      "prefecture": "栃木県"
+    },
+    {
+      "chain_id": "other",
+      "id": "oyama_cinema_harvest",
+      "name": "小山シネマハーヴェスト",
+      "prefecture": "栃木県"
+    },
+    {
+      "chain_id": "other",
+      "id": "oyama_cinema_roble",
+      "name": "小山シネマロブレ",
+      "prefecture": "栃木県"
     }
   ]
 }

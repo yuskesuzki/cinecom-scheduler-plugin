@@ -102,6 +102,9 @@ ALLOWED_DOMAINS: Set[str] = {
     "amaya-za.com",
     "pole2hall.jp",
     "tsuchiura-central.jp",
+    "www.ginsee.jp",
+    "ginsee.jp",
+    "ginsee.cineticket.jp",
 }
 
 # 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)

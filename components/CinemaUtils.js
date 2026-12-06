@@ -115,7 +115,10 @@ var ALLOWED_CINEMA_DOMAINS = [
   "cinemasunrise.com",
   "amaya-za.com",
   "pole2hall.jp",
-  "tsuchiura-central.jp"
+  "tsuchiura-central.jp",
+  "www.ginsee.jp",
+  "ginsee.jp",
+  "ginsee.cineticket.jp"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)

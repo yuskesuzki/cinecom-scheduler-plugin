@@ -39485,6 +39485,190 @@
             ]
           },
           "prefecture": "茨城県"
+        },
+        {
+          "id": "utsunomiya_hikariza",
+          "code": "hikariza",
+          "name": "宇都宮ヒカリ座",
+          "region": "栃木県",
+          "adapter": "ginsee",
+          "api_version": "v2",
+          "base_url": "https://www.ginsee.jp",
+          "official_url": "https://www.ginsee.jp/hikariza/schedule/",
+          "facility": {
+            "url": "https://www.ginsee.jp/hikariza/facility/index.html",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 258,
+                "seats": {
+                  "一般座席": 258
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 140,
+                "seats": {
+                  "一般座席": 140
+                }
+              },
+              {
+                "name": "スクリーン3",
+                "features": [],
+                "total_seats": 72,
+                "seats": {
+                  "一般座席": 72
+                }
+              }
+            ]
+          },
+          "prefecture": "栃木県"
+        },
+        {
+          "id": "oyama_cinema_harvest",
+          "code": "harvest",
+          "name": "小山シネマハーヴェスト",
+          "region": "栃木県",
+          "adapter": "ginsee",
+          "api_version": "v1",
+          "base_url": "https://www.ginsee.jp",
+          "official_url": "https://www.ginsee.jp/harvest/schedule/",
+          "facility": {
+            "url": "https://www.ginsee.jp/harvest/facility/index.html",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 327,
+                "seats": {
+                  "一般座席": 323,
+                  "車椅子席": 4
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 121,
+                "seats": {
+                  "一般座席": 119,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "スクリーン3",
+                "features": [],
+                "total_seats": 154,
+                "seats": {
+                  "一般座席": 152,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "スクリーン4",
+                "features": [],
+                "total_seats": 105,
+                "seats": {
+                  "一般座席": 101,
+                  "車椅子席": 4
+                }
+              },
+              {
+                "name": "スクリーン5",
+                "features": [],
+                "total_seats": 117,
+                "seats": {
+                  "一般座席": 113,
+                  "車椅子席": 4
+                }
+              },
+              {
+                "name": "スクリーン6",
+                "features": [],
+                "total_seats": 101,
+                "seats": {
+                  "一般座席": 99,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "スクリーン7",
+                "features": [],
+                "total_seats": 201,
+                "seats": {
+                  "一般座席": 197,
+                  "車椅子席": 4
+                }
+              },
+              {
+                "name": "スクリーン8",
+                "features": [],
+                "total_seats": 374,
+                "seats": {
+                  "一般座席": 370,
+                  "車椅子席": 4
+                }
+              }
+            ]
+          },
+          "prefecture": "栃木県"
+        },
+        {
+          "id": "oyama_cinema_roble",
+          "code": "roble",
+          "name": "小山シネマロブレ",
+          "region": "栃木県",
+          "adapter": "ginsee",
+          "api_version": "v1",
+          "base_url": "https://www.ginsee.jp",
+          "official_url": "https://www.ginsee.jp/roble/schedule/",
+          "facility": {
+            "url": "https://www.ginsee.jp/roble/facility/index.html",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 108,
+                "seats": {
+                  "一般座席": 108
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 108,
+                "seats": {
+                  "一般座席": 108
+                }
+              },
+              {
+                "name": "スクリーン3",
+                "features": [],
+                "total_seats": 153,
+                "seats": {
+                  "一般座席": 153
+                }
+              },
+              {
+                "name": "スクリーン4",
+                "features": [],
+                "total_seats": 115,
+                "seats": {
+                  "一般座席": 115
+                }
+              },
+              {
+                "name": "スクリーン5",
+                "features": [],
+                "total_seats": 88,
+                "seats": {
+                  "一般座席": 88
+                }
+              }
+            ]
+          },
+          "prefecture": "栃木県"
         }
       ]
     }

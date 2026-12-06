@@ -20,6 +20,7 @@ from scraper.providers.other import (
     CinemaTaurusProvider,
     CinemaVillage8Provider,
     CineticketProvider,
+    GinseeProvider,
     ImageScheduleProvider,
     LeCinemaQuatreProvider,
     MoriokaLumiereProvider,
@@ -3569,6 +3570,100 @@ class TestIbarakiTheaters(unittest.TestCase):
                 resp.schedule_source_url,
                 "https://tsuchiura-central.jp/%E4%B8%8A%E6%98%A0%E6%99%82%E9%96%93",
             )
+
+
+class TestTochigiTheaters(unittest.TestCase):
+    def test_ginsee_v1_schedule_parsing_and_provider(self):
+        v1_payload = {
+            "theaterName": "小山シネマハーヴェスト",
+            "inMaintenance": False,
+            "schedules": [
+                {
+                    "date": "2026-12-07",
+                    "events": [],
+                    "movies": [
+                        {
+                            "code": "1418",
+                            "branch": "0",
+                            "title": "お姉ちゃんの翠くん",
+                            "times": [
+                                {
+                                    "startTime": "8:35",
+                                    "endTime": "10:40",
+                                    "screen": "5",
+                                    "status": "afford",
+                                    "url": "https://ginsee.cineticket.jp/ch/theater/cinemaharvest/screen/50/select_seat_pre?date=20261207&title=1418-0&start=0835&early=0",
+                                },
+                                {
+                                    "startTime": "13:25",
+                                    "endTime": "15:30",
+                                    "screen": "5",
+                                    "status": "little",
+                                    "url": "https://evil.example.com/phish",
+                                },
+                            ],
+                        }
+                    ],
+                }
+            ],
+        }
+        import json
+
+        provider = OtherCinemaProvider()
+        with patch.object(GinseeProvider, "_fetch_html", return_value=json.dumps(v1_payload)):
+            movies = provider.fetch_movies("oyama_cinema_harvest", date(2026, 12, 7))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_title, "お姉ちゃんの翠くん")
+            self.assertEqual(movies[0].movie_id, "1418-0")
+            self.assertEqual(len(movies[0].screenings), 2)
+            s0, s1 = movies[0].screenings
+            self.assertEqual(s0.screen_name, "スクリーン5")
+            self.assertEqual(s0.start_time, "08:35")
+            self.assertEqual(s0.end_time, "10:40")
+            self.assertEqual(s0.seat_status, SeatStatus.AVAILABLE)
+            self.assertTrue(s0.booking_url.startswith("https://ginsee.cineticket.jp/"))
+            self.assertEqual(s1.seat_status, SeatStatus.FEW)
+            self.assertEqual(s1.booking_url, "")
+
+            # 休館日（schedules に日付なし）
+            self.assertEqual(provider.fetch_movies("oyama_cinema_roble", date(2026, 12, 8)), [])
+
+    def test_ginsee_v2_schedule_parsing_and_provider(self):
+        v2_payload = {
+            "theaterName": "宇都宮ヒカリ座",
+            "inMaintenance": False,
+            "movies": [
+                {"id": 1440, "name": "【字幕】アングスト/不安 4K"},
+            ],
+            "schedules": [
+                {
+                    "screeningDate": "2026-12-07",
+                    "movieId": 1440,
+                    "screeningTimes": [
+                        {"screenId": 28, "screenName": "2", "beginTime": "16:50", "endTime": "18:20"}
+                    ],
+                },
+                {
+                    "screeningDate": "2026-12-07",
+                    "movieId": 1440,
+                    "screeningTimes": [
+                        {"screenId": 29, "screenName": "3", "beginTime": "19:00", "endTime": "20:30"}
+                    ],
+                },
+            ],
+        }
+        import json
+
+        provider = OtherCinemaProvider()
+        with patch.object(GinseeProvider, "_fetch_html", return_value=json.dumps(v2_payload)):
+            movies = provider.fetch_movies("utsunomiya_hikariza", date(2026, 12, 7))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_title, "【字幕】アングスト/不安 4K")
+            self.assertEqual(len(movies[0].screenings), 2)
+            self.assertEqual(movies[0].screenings[0].screen_name, "スクリーン2")
+            self.assertEqual(movies[0].screenings[0].seat_status, SeatStatus.UNKNOWN)
+            self.assertEqual(movies[0].screenings[1].screen_name, "スクリーン3")
+            self.assertEqual(provider.fetch_movies("utsunomiya_hikariza", date(2026, 12, 8)), [])
 
 
 if __name__ == "__main__":

@@ -72,6 +72,13 @@ from .cineticket import (
     normalize_cineticket_screen_name,
     parse_cineticket_schedule_html,
 )
+from .ginsee import (
+    GinseeProvider,
+    map_ginsee_seat_status,
+    normalize_ginsee_screen_name,
+    parse_ginsee_v1_schedule_json,
+    parse_ginsee_v2_schedule_json,
+)
 from .image_schedule import (
     ImageScheduleProvider,
     build_image_schedule_page_url,
@@ -161,6 +168,7 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     JmaxProvider.ADAPTER_ID: JmaxProvider,
     AmayazaProvider.ADAPTER_ID: AmayazaProvider,
     Pole2HallProvider.ADAPTER_ID: Pole2HallProvider,
+    GinseeProvider.ADAPTER_ID: GinseeProvider,
 }
 
 
@@ -246,6 +254,7 @@ __all__ = [
     "CinemaTaurusProvider",
     "CinemaVillage8Provider",
     "CineticketProvider",
+    "GinseeProvider",
     "ImageScheduleProvider",
     "LeCinemaQuatreProvider",
     "MoriokaLumiereProvider",
