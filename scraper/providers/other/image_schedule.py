@@ -1,4 +1,5 @@
 from datetime import date
+import posixpath
 import re
 from typing import Dict, List, Optional, Tuple
 import unicodedata
@@ -389,10 +390,60 @@ def _parse_gashima_dayori_images(
     return images, [], period_text
 
 
+def _parse_timetable_link_images(
+    html: str,
+    base_url: str,
+    page_url: str = "",
+) -> Tuple[List[str], List[str], Optional[str]]:
+    """
+    <a href="...jpg">タイムテーブルはこちら</a> のような画像リンク型スケジュールを抽出する。
+    """
+    base_parsed = urllib.parse.urlparse(page_url or base_url)
+    base_dir = posixpath.dirname(base_parsed.path or "/")
+    if not base_dir.endswith("/"):
+        base_dir += "/"
+
+    images: List[str] = []
+    seen = set()
+    for a_m in re.finditer(r"<a\b([^>]*)>(.*?)</a>", html, re.DOTALL | re.IGNORECASE):
+        link_text = clean_text(a_m.group(2))
+        if not any(k in link_text for k in ("タイムテーブル", "スケジュール", "時刻表")):
+            continue
+        raw_href = get_attr(a_m.group(1), "href")
+        if not raw_href:
+            continue
+        trimmed = raw_href.strip()
+        if _CONTROL_CHARS_RE.search(trimmed):
+            continue
+
+        parsed_href = urllib.parse.urlparse(trimmed)
+        if parsed_href.scheme or parsed_href.netloc:
+            candidate = trimmed
+        else:
+            joined_path = posixpath.normpath(posixpath.join(base_dir, parsed_href.path))
+            if not joined_path.startswith("/") or "/../" in joined_path:
+                continue
+            candidate = urllib.parse.urlunparse(
+                base_parsed._replace(path=joined_path, params="", query="", fragment="")
+            )
+
+        safe_url = sanitize_schedule_image_url(candidate, base_url=base_url)
+        if safe_url and safe_url not in seen:
+            seen.add(safe_url)
+            images.append(safe_url)
+
+    if not images:
+        return [], [], None
+
+    # ファイル名 (例: 26-11281225.jpg -> 11/28-12/25) 等からの簡易期間抽出は不要なら None
+    return images, [], None
+
+
 def parse_image_schedule_details(
     html: str,
     base_url: str,
     content_container_id: str = "content_area",
+    page_url: str = "",
 ) -> Tuple[List[str], List[str], Optional[str]]:
     """
     画像ベースの上映スケジュールページ HTML から安全な画像 URL 一覧・画像別ラベル・期間テキストを抽出する。
@@ -405,6 +456,12 @@ def parse_image_schedule_details(
     )
     if gashima_images:
         return gashima_images, gashima_labels, gashima_period
+
+    link_images, link_labels, link_period = _parse_timetable_link_images(
+        html, base_url=base_url, page_url=page_url
+    )
+    if link_images:
+        return link_images, link_labels, link_period
 
     content_html = _extract_main_content_html(html, content_container_id)
 
@@ -515,6 +572,7 @@ class ImageScheduleProvider(BaseCinemaProvider):
             html,
             base_url=base_url,
             content_container_id=container_id,
+            page_url=schedule_url,
         )
 
         return TheaterScheduleResponse(

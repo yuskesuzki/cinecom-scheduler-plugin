@@ -78,6 +78,11 @@ from .eigaland_web import (
     normalize_eigaland_web_screen_name,
     parse_eigaland_web_schedule_json,
 )
+from .fukaya_cinema import (
+    FukayaCinemaProvider,
+    expand_fukaya_period,
+    parse_fukaya_schedule_html,
+)
 from .ginsee import (
     GinseeProvider,
     map_ginsee_seat_status,
@@ -219,6 +224,7 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     TakasakiCcProvider.ADAPTER_ID: TakasakiCcProvider,
     MaecineProvider.ADAPTER_ID: MaecineProvider,
     GoogleCalendarIcalProvider.ADAPTER_ID: GoogleCalendarIcalProvider,
+    FukayaCinemaProvider.ADAPTER_ID: FukayaCinemaProvider,
 }
 
 
@@ -305,6 +311,7 @@ __all__ = [
     "CinemaVillage8Provider",
     "CineticketProvider",
     "EigalandWebProvider",
+    "FukayaCinemaProvider",
     "GinseeProvider",
     "GoogleCalendarIcalProvider",
     "HumaxProvider",

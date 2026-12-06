@@ -131,14 +131,20 @@ var ALLOWED_CINEMA_DOMAINS = [
   "takasaki-cc.jp",
   "maecine.com",
   "takasaki-denkikan.jp",
-  "calendar.google.com"
+  "calendar.google.com",
+  "ct-21.cineticket.jp",
+  "www.ct-21.jp",
+  "fukayacinema.jp",
+  "k-scalaza.com",
+  "otto-extended.com"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)
 var LEGACY_HTTP_CINEMA_DOMAINS = [
   "onariza.oodate.or.jp",
   "www.cinema-rione.jp",
-  "cinema-rione.jp"
+  "cinema-rione.jp",
+  "fukayacinema.jp"
 ];
 
 function findChainEntry(chainId) {

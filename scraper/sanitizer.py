@@ -118,6 +118,11 @@ ALLOWED_DOMAINS: Set[str] = {
     "maecine.com",
     "takasaki-denkikan.jp",
     "calendar.google.com",
+    "ct-21.cineticket.jp",
+    "www.ct-21.jp",
+    "fukayacinema.jp",
+    "k-scalaza.com",
+    "otto-extended.com",
 }
 
 # 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)
@@ -125,6 +130,7 @@ LEGACY_HTTP_ALLOWED_DOMAINS: Set[str] = {
     "onariza.oodate.or.jp",
     "www.cinema-rione.jp",
     "cinema-rione.jp",
+    "fukayacinema.jp",
 }
 
 # 制御文字の検出パターン

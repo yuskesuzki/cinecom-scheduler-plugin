@@ -40221,6 +40221,165 @@
             ]
           },
           "prefecture": "群馬県"
+        },
+        {
+          "id": "ct21_kumagaya",
+          "code": "kumagaya",
+          "name": "シネティアラ21",
+          "region": "埼玉県",
+          "adapter": "cineticket",
+          "base_url": "https://ct-21.cineticket.jp",
+          "schedule_path_prefix": "theater/kumagaya",
+          "official_url": "https://www.ct-21.jp/",
+          "facility": {
+            "url": "https://www.ct-21.jp/",
+            "screens": [
+              {
+                "name": "シネマ1",
+                "features": [],
+                "total_seats": 361,
+                "seats": {
+                  "一般座席": 359,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "シネマ2",
+                "features": [],
+                "total_seats": 246,
+                "seats": {
+                  "一般座席": 244,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "シネマ3",
+                "features": [],
+                "total_seats": 265,
+                "seats": {
+                  "一般座席": 263,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "シネマ4",
+                "features": [],
+                "total_seats": 140,
+                "seats": {
+                  "一般座席": 139,
+                  "車椅子席": 1
+                }
+              },
+              {
+                "name": "シネマ5",
+                "features": [],
+                "total_seats": 116,
+                "seats": {
+                  "一般座席": 115,
+                  "車椅子席": 1
+                }
+              },
+              {
+                "name": "シネマ6",
+                "features": [],
+                "total_seats": 162,
+                "seats": {
+                  "一般座席": 161,
+                  "車椅子席": 1
+                }
+              },
+              {
+                "name": "シネマ7",
+                "features": [],
+                "total_seats": 98,
+                "seats": {
+                  "一般座席": 97,
+                  "車椅子席": 1
+                }
+              },
+              {
+                "name": "シネマ8",
+                "features": [],
+                "total_seats": 113,
+                "seats": {
+                  "一般座席": 112,
+                  "車椅子席": 1
+                }
+              }
+            ]
+          },
+          "prefecture": "埼玉県"
+        },
+        {
+          "id": "fukaya_cinema",
+          "code": "fukaya_cinema",
+          "name": "深谷シネマ",
+          "region": "埼玉県",
+          "adapter": "fukaya_cinema",
+          "base_url": "http://fukayacinema.jp",
+          "official_url": "http://fukayacinema.jp/",
+          "facility": {
+            "url": "http://fukayacinema.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 58,
+                "seats": {
+                  "一般座席": 57,
+                  "車椅子席": 1
+                }
+              }
+            ]
+          },
+          "prefecture": "埼玉県"
+        },
+        {
+          "id": "kawagoe_scalaza",
+          "code": "kawagoe_scalaza",
+          "name": "川越スカラ座",
+          "region": "埼玉県",
+          "adapter": "image_schedule",
+          "base_url": "https://k-scalaza.com",
+          "schedule_path": "screening/screening.html",
+          "official_url": "https://k-scalaza.com/screening/screening.html",
+          "facility": {
+            "url": "https://k-scalaza.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 124,
+                "seats": {
+                  "一般座席": 124
+                }
+              }
+            ]
+          },
+          "prefecture": "埼玉県"
+        },
+        {
+          "id": "otto_omiya",
+          "code": "otto_omiya",
+          "name": "OttO",
+          "region": "埼玉県",
+          "adapter": "official_link",
+          "base_url": "https://otto-extended.com",
+          "official_url": "https://otto-extended.com/cinema",
+          "facility": {
+            "url": "https://otto-extended.com/cinema",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 50,
+                "seats": {
+                  "一般座席": 50
+                }
+              }
+            ]
+          },
+          "prefecture": "埼玉県"
         }
       ]
     }

@@ -2273,6 +2273,30 @@
       "id": "takasaki_denkikan",
       "name": "高崎電気館",
       "prefecture": "群馬県"
+    },
+    {
+      "chain_id": "other",
+      "id": "ct21_kumagaya",
+      "name": "シネティアラ21",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "other",
+      "id": "fukaya_cinema",
+      "name": "深谷シネマ",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "other",
+      "id": "kawagoe_scalaza",
+      "name": "川越スカラ座",
+      "prefecture": "埼玉県"
+    },
+    {
+      "chain_id": "other",
+      "id": "otto_omiya",
+      "name": "OttO",
+      "prefecture": "埼玉県"
     }
   ]
 }

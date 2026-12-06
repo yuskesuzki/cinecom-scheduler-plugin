@@ -21,6 +21,7 @@ from scraper.providers.other import (
     CinemaVillage8Provider,
     CineticketProvider,
     EigalandWebProvider,
+    FukayaCinemaProvider,
     GinseeProvider,
     GoogleCalendarIcalProvider,
     HumaxProvider,
@@ -3947,6 +3948,79 @@ class TestGunmaTheaters(unittest.TestCase):
             self.assertEqual(movies[1].movie_title, "ノッティングヒルの恋人")
             self.assertEqual(movies[1].screenings[0].start_time, "15:50")
             self.assertEqual(movies[1].screenings[0].seat_status, SeatStatus.UNKNOWN)
+
+
+class TestSaitamaTheaters(unittest.TestCase):
+    def test_ct21_kumagaya_cineticket_booking_url(self):
+        provider = OtherCinemaProvider()
+        url = provider.build_booking_url(
+            "ct21_kumagaya",
+            "evt1",
+            {
+                "screen": "70",
+                "date": "20261207",
+                "title": "1001-0",
+                "start": "0945",
+            },
+        )
+        self.assertEqual(
+            url,
+            "https://ct-21.cineticket.jp/theater/kumagaya/screen/70/select_seat_pre"
+            "?date=20261207&title=1001-0&start=0945&early=0",
+        )
+
+    def test_fukaya_cinema_provider_and_http_legacy(self):
+        sample_html = """
+        <p><font size="4"><b>12月6日(日)〜12日（土）</b></font><br />
+        <a href="http://fukayacinema.jp/?eid=2192"><b>『ハワの手習い』</b><br />9:30</a></p>
+        <p><a href="http://fukayacinema.jp/?eid=2194"><b>『セブン』4K版</b><br />13:10</a></p>
+        <hr />
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(FukayaCinemaProvider, "_fetch_html", return_value=sample_html):
+            movies = provider.fetch_movies("fukaya_cinema", date(2026, 12, 7))
+            self.assertEqual(len(movies), 2)
+            self.assertEqual(movies[0].movie_title, "ハワの手習い")
+            self.assertEqual(movies[0].screenings[0].start_time, "09:30")
+            self.assertEqual(movies[1].movie_title, "セブン 4K版")
+            self.assertEqual(movies[1].screenings[0].start_time, "13:10")
+            self.assertEqual(provider.fetch_movies("fukaya_cinema", date(2026, 12, 13)), [])
+
+        # レガシーHTTP許可確認
+        from scraper.sanitizer import build_safe_url
+        self.assertEqual(build_safe_url("http://fukayacinema.jp/"), "http://fukayacinema.jp/")
+
+    def test_kawagoe_scalaza_image_schedule_link(self):
+        sample_html = """
+        <html><body>
+          <img src="../screeningheader.jpg" alt="上映作品" />
+          <a href="../schedule/26-11281225.jpg" target="_blank">タイムテーブルはこちら</a>
+        </body></html>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(ImageScheduleProvider, "_fetch_html", return_value=sample_html):
+            resp = provider.get_schedule_response("kawagoe_scalaza", date(2026, 12, 7))
+            self.assertEqual(resp.movies, [])
+            self.assertEqual(
+                resp.schedule_images,
+                ["https://k-scalaza.com/schedule/26-11281225.jpg"],
+            )
+            self.assertEqual(
+                resp.schedule_source_url,
+                "https://k-scalaza.com/screening/screening.html",
+            )
+
+    def test_otto_omiya_official_link_no_network_calls(self):
+        provider = OtherCinemaProvider()
+        with patch(
+            "urllib.request.urlopen",
+            side_effect=AssertionError("OfficialLinkProvider must not perform network requests"),
+        ):
+            self.assertEqual(provider.fetch_movies("otto_omiya", date(2026, 12, 7)), [])
+            resp = provider.get_schedule_response("otto_omiya", date(2026, 12, 7))
+            self.assertEqual(resp.movies, [])
+            self.assertEqual(resp.schedule_source_url, "https://otto-extended.com/cinema")
+            self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
 
 
 if __name__ == "__main__":
