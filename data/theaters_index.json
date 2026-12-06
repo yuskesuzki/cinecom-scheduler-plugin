@@ -2363,6 +2363,24 @@
       "id": "nagano_aioiza",
       "name": "長野相生座・ロキシー",
       "prefecture": "長野県"
+    },
+    {
+      "chain_id": "other",
+      "id": "jmax_toyama",
+      "name": "J MAX THEATERとやま",
+      "prefecture": "富山県"
+    },
+    {
+      "chain_id": "other",
+      "id": "hotori_za",
+      "name": "ほとり座",
+      "prefecture": "富山県"
+    },
+    {
+      "chain_id": "other",
+      "id": "otayaza",
+      "name": "御旅屋座",
+      "prefecture": "富山県"
     }
   ]
 }

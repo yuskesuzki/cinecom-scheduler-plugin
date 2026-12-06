@@ -94,6 +94,10 @@ from .google_calendar_ical import (
     GoogleCalendarIcalProvider,
     parse_ical_schedule,
 )
+from .hotori import (
+    HotoriProvider,
+    parse_hotori_schedule_html,
+)
 from .humax import (
     HumaxProvider,
     map_humax_seat_status,
@@ -152,6 +156,10 @@ from .oscinemas import (
     OsCinemasProvider,
     map_oscinemas_seat_status,
     parse_oscinemas_schedule_html,
+)
+from .otayaza import (
+    OtayazaProvider,
+    parse_otayaza_events_json,
 )
 from .pole2hall import (
     Pole2HallProvider,
@@ -242,6 +250,8 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     OkayaScalazaProvider.ADAPTER_ID: OkayaScalazaProvider,
     InaAsahizaProvider.ADAPTER_ID: InaAsahizaProvider,
     SengekiProvider.ADAPTER_ID: SengekiProvider,
+    HotoriProvider.ADAPTER_ID: HotoriProvider,
+    OtayazaProvider.ADAPTER_ID: OtayazaProvider,
 }
 
 
@@ -331,6 +341,7 @@ __all__ = [
     "FukayaCinemaProvider",
     "GinseeProvider",
     "GoogleCalendarIcalProvider",
+    "HotoriProvider",
     "HumaxProvider",
     "IkspiariProvider",
     "ImageScheduleProvider",
@@ -343,6 +354,7 @@ __all__ = [
     "OfficialLinkProvider",
     "OkayaScalazaProvider",
     "OsCinemasProvider",
+    "OtayazaProvider",
     "OtherCinemaProvider",
     "Pole2HallProvider",
     "SboTicketProvider",

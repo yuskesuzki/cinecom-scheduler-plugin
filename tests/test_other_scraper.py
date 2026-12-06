@@ -24,6 +24,7 @@ from scraper.providers.other import (
     FukayaCinemaProvider,
     GinseeProvider,
     GoogleCalendarIcalProvider,
+    HotoriProvider,
     HumaxProvider,
     IkspiariProvider,
     ImageScheduleProvider,
@@ -36,6 +37,7 @@ from scraper.providers.other import (
     OfficialLinkProvider,
     OkayaScalazaProvider,
     OsCinemasProvider,
+    OtayazaProvider,
     OtherCinemaProvider,
     Pole2HallProvider,
     SboTicketProvider,
@@ -4173,6 +4175,109 @@ class TestNaganoTheaters(unittest.TestCase):
                 self.assertEqual(resp.movies, [])
                 self.assertEqual(resp.schedule_source_url, expected_url)
                 self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
+
+
+class TestToyamaTheaters(unittest.TestCase):
+    def test_jmax_toyama_eigaland_web_provider(self):
+        import json
+
+        payload = [
+            {
+                "movieDetail": {"movieId": "m200", "movieName": "テスト映画"},
+                "houseList": [
+                    {
+                        "houseName": "シアター　3",
+                        "showList": [
+                            {
+                                "showId": "sh_toyama_1",
+                                "startTime": "2026-12-07T09:30:00+09:00",
+                                "endTime": "2026-12-07T11:35:00+09:00",
+                                "version": "2D",
+                                "screenName": "シアター　3",
+                                "ticketingUrl": "https://app.eigaland.com/booking?&scheduleId=sh_toyama_1",
+                                "remainingSeat": 100,
+                                "congestionStatus": "◯ 余裕あり",
+                                "purchasable": True,
+                            }
+                        ],
+                    }
+                ],
+            }
+        ]
+        provider = OtherCinemaProvider()
+        with patch.object(EigalandWebProvider, "_fetch_html", return_value=json.dumps(payload)):
+            movies = provider.fetch_movies("jmax_toyama", date(2026, 12, 7))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_title, "テスト映画")
+            s = movies[0].screenings[0]
+            self.assertEqual(s.screen_name, "シアター3")
+            self.assertEqual(s.start_time, "09:30")
+            self.assertEqual(s.end_time, "11:35")
+            self.assertEqual(s.seat_status, SeatStatus.AVAILABLE)
+
+    def test_hotori_za_provider(self):
+        sample_html = """
+        <article class="schedule-card">
+          <header class="schedule-card_hd">
+            <h3 class="schedule-card_hd_ttl_text">わたしの知らない子どもたち</h3>
+          </header>
+          <ul class="schedule-card_settion_list">
+            <li class="schedule-card_settion_item -soldout">
+              <span class="schedule-card_settion_item_time"><em>10:00</em> 〜 12:35 </span>
+              <span class="schedule-card_settion_item_screen">シネマホール</span>
+              <span class="schedule-card_settion_item_btn">× 販売終了</span>
+            </li>
+            <li class="schedule-card_settion_item">
+              <span class="schedule-card_settion_item_time"><em>14:00</em> 〜 16:35 </span>
+              <span class="schedule-card_settion_item_screen">シネマホール</span>
+              <a class="schedule-card_settion_item_btn" href="https://hotori.jp/reserve/1">購入</a>
+            </li>
+          </ul>
+          <a class="schedule-card_link button" href="https://hotori.jp/movies/1632">作品情報</a>
+        </article>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(HotoriProvider, "_fetch_html", return_value=sample_html):
+            movies = provider.fetch_movies("hotori_za", date(2026, 12, 7))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_id, "1632")
+            self.assertEqual(movies[0].info_url, "https://hotori.jp/movies/1632")
+            s0, s1 = movies[0].screenings
+            self.assertEqual(s0.start_time, "10:00")
+            self.assertEqual(s0.end_time, "12:35")
+            self.assertEqual(s0.screen_name, "シネマホール")
+            self.assertEqual(s0.seat_status, SeatStatus.UNSOLD)
+            self.assertEqual(s0.booking_url, "")
+            self.assertEqual(s1.seat_status, SeatStatus.AVAILABLE)
+            self.assertEqual(s1.booking_url, "https://hotori.jp/reserve/1")
+
+    def test_otayaza_provider(self):
+        import json
+
+        payload = [
+            {
+                "title": "レンタル家族",
+                "url": "https://otayatomos.jp/events/event/event-153724/",
+                "allDay": False,
+                "start": "2026-12-07T13:00:00",
+                "end": "2026-12-07T14:30:00",
+            },
+            {
+                "title": "【追加上映なし】",
+                "url": "https://otayatomos.jp/events/event/event-153769/",
+                "allDay": False,
+                "start": "2026-12-07T16:00:00",
+                "end": "2026-12-07T18:00:00",
+            },
+        ]
+        provider = OtherCinemaProvider()
+        with patch.object(OtayazaProvider, "_fetch_html", return_value=json.dumps(payload)):
+            movies = provider.fetch_movies("otayaza", date(2026, 12, 7))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_title, "レンタル家族")
+            self.assertEqual(movies[0].info_url, "https://otayatomos.jp/events/event/event-153724/")
+            self.assertEqual(movies[0].screenings[0].start_time, "13:00")
+            self.assertEqual(movies[0].screenings[0].end_time, "14:30")
 
 
 if __name__ == "__main__":

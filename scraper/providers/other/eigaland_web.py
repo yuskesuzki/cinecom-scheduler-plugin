@@ -188,16 +188,27 @@ class EigalandWebProvider(BaseCinemaProvider):
         safe_theater = sanitize_identifier(theater_id)
         theater_info = self.get_theater_info(safe_theater)
         base_url = theater_info.get("base_url") or "https://www.kinejun-theater.com"
-        domain = str(theater_info.get("api_domain") or "www.kinejun-theater.com").strip()
+        web_key = str(theater_info.get("web_key") or "").strip()
 
-        api_url = build_safe_url(
-            base_url,
-            path_segments=["api", "website", "show", "listByDomainAndDate"],
-            query_params={
-                "domain": domain,
-                "date": target_date.isoformat(),
-            },
-        )
+        if web_key:
+            api_url = build_safe_url(
+                base_url,
+                path_segments=["api", "schedulePage", "show", "listByCinemaIdAndDate"],
+                query_params={
+                    "webKey": sanitize_identifier(web_key),
+                    "date": target_date.isoformat(),
+                },
+            )
+        else:
+            domain = str(theater_info.get("api_domain") or "www.kinejun-theater.com").strip()
+            api_url = build_safe_url(
+                base_url,
+                path_segments=["api", "website", "show", "listByDomainAndDate"],
+                query_params={
+                    "domain": domain,
+                    "date": target_date.isoformat(),
+                },
+            )
         raw_json = self._fetch_html(
             api_url,
             encoding="utf-8",

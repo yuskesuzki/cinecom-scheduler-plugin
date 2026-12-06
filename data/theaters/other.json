@@ -3698,6 +3698,152 @@
         ]
       },
       "prefecture": "長野県"
+    },
+    {
+      "id": "jmax_toyama",
+      "code": "toyama",
+      "name": "J MAX THEATERとやま",
+      "region": "富山県",
+      "adapter": "eigaland_web",
+      "base_url": "https://schedule.eigaland.com",
+      "web_key": "3eecc451-f78f-4b7b-bcd7-49f607a7e77e",
+      "official_url": "https://www.j-max.jp/toyama/schedule/",
+      "facility": {
+        "url": "https://www.j-max.jp/toyama/",
+        "screens": [
+          {
+            "name": "シアター1",
+            "features": [
+              "Auro 11.1ch"
+            ],
+            "total_seats": 318,
+            "seats": {
+              "一般座席": 316,
+              "車椅子席": 2
+            }
+          },
+          {
+            "name": "シアター2",
+            "features": [],
+            "total_seats": 78,
+            "seats": {
+              "一般座席": 77,
+              "車椅子席": 1
+            }
+          },
+          {
+            "name": "シアター3",
+            "features": [],
+            "total_seats": 127,
+            "seats": {
+              "一般座席": 125,
+              "車椅子席": 2
+            }
+          },
+          {
+            "name": "シアター4",
+            "features": [],
+            "total_seats": 87,
+            "seats": {
+              "一般座席": 86,
+              "車椅子席": 1
+            }
+          },
+          {
+            "name": "シアター5",
+            "features": [],
+            "total_seats": 78,
+            "seats": {
+              "一般座席": 77,
+              "車椅子席": 1
+            }
+          },
+          {
+            "name": "シアター6",
+            "features": [],
+            "total_seats": 127,
+            "seats": {
+              "一般座席": 125,
+              "車椅子席": 2
+            }
+          },
+          {
+            "name": "シアター7",
+            "features": [],
+            "total_seats": 169,
+            "seats": {
+              "一般座席": 167,
+              "車椅子席": 2
+            }
+          },
+          {
+            "name": "シアター8",
+            "features": [],
+            "total_seats": 207,
+            "seats": {
+              "一般座席": 205,
+              "車椅子席": 2
+            }
+          }
+        ]
+      },
+      "prefecture": "富山県"
+    },
+    {
+      "id": "hotori_za",
+      "code": "hotori_za",
+      "name": "ほとり座",
+      "region": "富山県",
+      "adapter": "hotori",
+      "base_url": "https://hotori.jp",
+      "official_url": "https://hotori.jp/schedule",
+      "facility": {
+        "url": "https://hotori.jp/",
+        "screens": [
+          {
+            "name": "シネマホール",
+            "features": [
+              "Dolby 7.1ch"
+            ],
+            "total_seats": 92,
+            "seats": {
+              "一般座席": 92
+            }
+          },
+          {
+            "name": "ライブホール",
+            "features": [],
+            "total_seats": 30,
+            "seats": {
+              "一般座席": 30
+            }
+          }
+        ]
+      },
+      "prefecture": "富山県"
+    },
+    {
+      "id": "otayaza",
+      "code": "otayaza",
+      "name": "御旅屋座",
+      "region": "富山県",
+      "adapter": "otayaza",
+      "base_url": "https://otayatomos.jp",
+      "official_url": "https://otayatomos.jp/otayaza/",
+      "facility": {
+        "url": "https://otayatomos.jp/otayaza/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": [],
+            "total_seats": 40,
+            "seats": {
+              "一般座席": 40
+            }
+          }
+        ]
+      },
+      "prefecture": "富山県"
     }
   ]
 }

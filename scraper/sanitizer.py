@@ -135,6 +135,9 @@ ALLOWED_DOMAINS: Set[str] = {
     "tokiwa-movie.com",
     "www.inouedp.co.jp",
     "www.naganoaioiza.com",
+    "schedule.eigaland.com",
+    "hotori.jp",
+    "otayatomos.jp",
 }
 
 # 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)
