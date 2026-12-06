@@ -11,6 +11,7 @@ from scraper.providers.base import BaseCinemaProvider
 from scraper.providers.other import (
     ADAPTER_REGISTRY,
     AlveTheaterProvider,
+    AmayazaProvider,
     ChugekiProvider,
     CinemaDictProvider,
     CinemaFrontierProvider,
@@ -26,6 +27,7 @@ from scraper.providers.other import (
     OfficialLinkProvider,
     OsCinemasProvider,
     OtherCinemaProvider,
+    Pole2HallProvider,
     SboTicketProvider,
     ShochikuAmzeProvider,
     SmartTheaterProvider,
@@ -57,6 +59,7 @@ from scraper.providers.other import (
     normalize_cineticket_screen_name,
     normalize_smart_theater_screen_name,
     parse_alve_schedule_json,
+    parse_amayaza_schedule_html,
     parse_chugeki_schedule_html,
     parse_cinema_frontier_schedule_html,
     parse_cinema_rione_schedule_html,
@@ -76,6 +79,7 @@ from scraper.providers.other import (
     parse_lecinemaquatre_schedule_html,
     parse_morioka_lumiere_schedule_html,
     parse_oscinemas_schedule_html,
+    parse_pole2hall_schedule_html,
     parse_sboticket_schedule_html,
     parse_shochiku_amze_schedule_html,
     parse_smart_theater_work_schedule,
@@ -3451,6 +3455,120 @@ class TestMiyagiTheaters(unittest.TestCase):
                 resp.schedule_source_url, "https://www.r-ishinomaki.com/kinematica"
             )
             self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
+
+
+class TestIbarakiTheaters(unittest.TestCase):
+    def test_amayaza_schedule_parsing_and_provider(self):
+        sample_html = """
+        <div class="amz">
+          <div class="amz-sec">
+            <div class="amz-head"><div class="amz-period">2026/12/5（<span class="amz-sat">土</span>）・12/7（月）〜 12/11（金）</div><span class="amz-tag">水曜定休</span></div>
+            <div class="amz-list">
+              <div class="amz-row"><div class="amz-time"><b>10:05</b><span>〜11:35</span></div><div class="amz-title">『<a href="https://amaya-za.com/2013/12/01/post-10167/">NAZA ナザ</a>』</div></div>
+            </div>
+          </div>
+          <div class="amz-sec">
+            <div class="amz-head"><div class="amz-period">2026/12/6（<span class="amz-sun">日</span>）</div><span class="amz-tag">舞台挨拶あり</span></div>
+            <div class="amz-list">
+              <div class="amz-row amz-limited"><div class="amz-time"><b>10:05</b><span>〜11:20</span></div><div><div class="amz-only">舞台挨拶付き上映</div><div class="amz-title">『<a href="https://amaya-za.com/2013/12/01/post-10164/">あふれた..</a>』</div></div></div>
+            </div>
+          </div>
+          <div class="amz-sec">
+            <div class="amz-head"><div class="amz-period">2026/12/19（<span class="amz-sat">土</span>）〜 12/25（金）</div><span class="amz-tag">水曜定休</span></div>
+            <div class="amz-list">
+              <div class="amz-row amz-retro"><div class="amz-time"><b>17:15</b><span>〜</span></div><div><div class="amz-series"><a href="https://amaya-za.com/2013/12/01/post-10214/">特集</a></div><div class="amz-days">
+                <div class="amz-li"><span class="amz-d">12/19（<span class="amz-sat">土</span>）・25（金）</span><span class="amz-title">『ストレンジャー・ザン・パラダイス』</span></div>
+                <div class="amz-li"><span class="amz-d">12/20（<span class="amz-sun">日</span>）</span><span class="amz-title">『ダウン・バイ・ロー』</span></div>
+              </div></div></div>
+            </div>
+          </div>
+        </div>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(AmayazaProvider, "_fetch_html", return_value=sample_html):
+            movies_sun = provider.fetch_movies("amaya_za", date(2026, 12, 6))
+            self.assertEqual(len(movies_sun), 1)
+            self.assertEqual(movies_sun[0].movie_title, "あふれた..")
+            self.assertEqual(movies_sun[0].screenings[0].tags, ["舞台挨拶付き上映"])
+            self.assertEqual(
+                movies_sun[0].info_url,
+                "https://amaya-za.com/2013/12/01/post-10164/",
+            )
+
+            # 12/9 は水曜定休のため 0 件
+            self.assertEqual(provider.fetch_movies("amaya_za", date(2026, 12, 9)), [])
+
+            # 日替わり特集（12/19 と 12/20 で別作品、12/23 は水曜定休）
+            movies_19 = provider.fetch_movies("amaya_za", date(2026, 12, 19))
+            self.assertEqual(movies_19[0].movie_title, "ストレンジャー・ザン・パラダイス")
+            self.assertEqual(movies_19[0].screenings[0].start_time, "17:15")
+            self.assertEqual(movies_19[0].screenings[0].end_time, "")
+            movies_20 = provider.fetch_movies("amaya_za", date(2026, 12, 20))
+            self.assertEqual(movies_20[0].movie_title, "ダウン・バイ・ロー")
+            self.assertEqual(provider.fetch_movies("amaya_za", date(2026, 12, 23)), [])
+
+    def test_pole2hall_schedule_parsing_and_provider(self):
+        sample_html = """
+        <div>
+          <h4 class="elementor-heading-title elementor-size-default">映画『Michael／マイケル』</h4>
+          <p>12月4日（金）～12月10日（木）<br />10:15～12:27<br />15:10～17:22</p>
+          <h4 class="elementor-heading-title elementor-size-default">『スパイダーマン　ブランド・ニューデイ（吹替版）』\u200b</h4>
+          <p>12月4日（金）～12月10日（木）<br />16:00～18:28</p>
+          <h2>上映予定作品</h2>
+          <h4 class="elementor-heading-title elementor-size-default">映画『次回作』</h4>
+          <p>12月11日（金）～</p>
+        </div>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(Pole2HallProvider, "_fetch_html", return_value=sample_html):
+            movies = provider.fetch_movies("pole2hall", date(2026, 12, 7))
+            self.assertEqual(len(movies), 2)
+            self.assertEqual(movies[0].movie_title, "Michael／マイケル")
+            self.assertEqual(len(movies[0].screenings), 2)
+            self.assertEqual(movies[0].screenings[0].screen_name, "スクリーン未定")
+            self.assertEqual(movies[0].screenings[0].start_time, "10:15")
+            self.assertEqual(movies[0].screenings[0].end_time, "12:27")
+            self.assertEqual(
+                movies[1].movie_title, "スパイダーマン ブランド・ニューデイ（吹替版）"
+            )
+            self.assertEqual(provider.fetch_movies("pole2hall", date(2026, 12, 11)), [])
+
+    def test_ibaraki_cineticket_and_image_schedule_theaters(self):
+        provider = OtherCinemaProvider()
+        booking_url = provider.build_booking_url(
+            "cinema_sunrise",
+            "evt1",
+            {
+                "screen": "100",
+                "date": "20261207",
+                "title": "20355-0",
+                "start": "1030",
+            },
+        )
+        self.assertEqual(
+            booking_url,
+            "https://cinemasunrise.cineticket.jp/theater/hitachi/screen/100/select_seat_pre"
+            "?date=20261207&title=20355-0&start=1030&early=0",
+        )
+
+        sample_tc_html = """
+        <main id="content_area">
+          <figure class="wp-block-image">
+            <img src="https://tsuchiura-central.jp/wp-content/uploads/2026/11/11281218-1.png" />
+          </figure>
+        </main>
+        """
+        with patch.object(ImageScheduleProvider, "_fetch_html", return_value=sample_tc_html):
+            resp = provider.get_schedule_response("tsuchiura_central", date(2026, 12, 7))
+            self.assertEqual(resp.movies, [])
+            self.assertEqual(
+                resp.schedule_images,
+                ["https://tsuchiura-central.jp/wp-content/uploads/2026/11/11281218-1.png"],
+            )
+            self.assertEqual(
+                resp.schedule_source_url,
+                "https://tsuchiura-central.jp/%E4%B8%8A%E6%98%A0%E6%99%82%E9%96%93",
+            )
 
 
 if __name__ == "__main__":

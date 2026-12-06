@@ -109,7 +109,13 @@ var ALLOWED_CINEMA_DOMAINS = [
   "www.cinema-rione.jp",
   "cinema-rione.jp",
   "www.r-ishinomaki.com",
-  "r-ishinomaki.com"
+  "r-ishinomaki.com",
+  "cinemasunrise.cineticket.jp",
+  "www.cinemasunrise.com",
+  "cinemasunrise.com",
+  "amaya-za.com",
+  "pole2hall.jp",
+  "tsuchiura-central.jp"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)

@@ -2177,6 +2177,30 @@
       "id": "gashima_cinema",
       "name": "ガシマシネマ",
       "prefecture": "新潟県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_sunrise",
+      "name": "シネマサンライズ",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "other",
+      "id": "amaya_za",
+      "name": "あまや座",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "other",
+      "id": "pole2hall",
+      "name": "ポレポレ笠間シネマズ",
+      "prefecture": "茨城県"
+    },
+    {
+      "chain_id": "other",
+      "id": "tsuchiura_central",
+      "name": "土浦セントラルシネマズ",
+      "prefecture": "茨城県"
     }
   ]
 }

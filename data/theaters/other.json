@@ -1859,7 +1859,10 @@
         "screens": [
           {
             "name": "スクリーン1",
-            "features": ["AURO MAX 3D", "3D"],
+            "features": [
+              "AURO MAX 3D",
+              "3D"
+            ],
             "total_seats": 321,
             "seats": {
               "一般座席": 321,
@@ -1868,7 +1871,9 @@
           },
           {
             "name": "スクリーン2",
-            "features": ["3D"],
+            "features": [
+              "3D"
+            ],
             "total_seats": 95,
             "seats": {
               "一般座席": 95,
@@ -1925,7 +1930,9 @@
           },
           {
             "name": "スクリーン9",
-            "features": ["3D"],
+            "features": [
+              "3D"
+            ],
             "total_seats": 215,
             "seats": {
               "一般座席": 215
@@ -2124,6 +2131,133 @@
         ]
       },
       "prefecture": "新潟県"
+    },
+    {
+      "id": "cinema_sunrise",
+      "code": "hitachi",
+      "name": "シネマサンライズ",
+      "region": "茨城県",
+      "adapter": "cineticket",
+      "base_url": "https://cinemasunrise.cineticket.jp",
+      "schedule_path_prefix": "theater/hitachi",
+      "official_url": "https://www.cinemasunrise.com/",
+      "facility": {
+        "url": "https://www.cinemasunrise.com/",
+        "screens": [
+          {
+            "name": "THEATER",
+            "features": [],
+            "total_seats": 352,
+            "seats": {
+              "一般座席": 350,
+              "車椅子席": 2
+            }
+          }
+        ]
+      },
+      "prefecture": "茨城県"
+    },
+    {
+      "id": "amaya_za",
+      "code": "amaya_za",
+      "name": "あまや座",
+      "region": "茨城県",
+      "adapter": "amayaza",
+      "base_url": "https://amaya-za.com",
+      "official_url": "https://amaya-za.com/schedule/",
+      "facility": {
+        "url": "https://amaya-za.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": [],
+            "total_seats": 31,
+            "seats": {
+              "一般座席": 31
+            }
+          }
+        ]
+      },
+      "prefecture": "茨城県"
+    },
+    {
+      "id": "pole2hall",
+      "code": "pole2hall",
+      "name": "ポレポレ笠間シネマズ",
+      "region": "茨城県",
+      "adapter": "pole2hall",
+      "base_url": "https://pole2hall.jp",
+      "official_url": "https://pole2hall.jp/calendar/",
+      "facility": {
+        "url": "https://pole2hall.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": [],
+            "total_seats": 94,
+            "seats": {
+              "一般座席": 94
+            }
+          },
+          {
+            "name": "スクリーン2",
+            "features": [],
+            "total_seats": 76,
+            "seats": {
+              "一般座席": 76
+            }
+          }
+        ]
+      },
+      "prefecture": "茨城県"
+    },
+    {
+      "id": "tsuchiura_central",
+      "code": "tsuchiura_central",
+      "name": "土浦セントラルシネマズ",
+      "region": "茨城県",
+      "adapter": "image_schedule",
+      "base_url": "https://tsuchiura-central.jp",
+      "schedule_path": "%e4%b8%8a%e6%98%a0%e6%99%82%e9%96%93/",
+      "official_url": "https://tsuchiura-central.jp/%e4%b8%8a%e6%98%a0%e6%99%82%e9%96%93/",
+      "facility": {
+        "url": "https://tsuchiura-central.jp/",
+        "screens": [
+          {
+            "name": "シネマ1",
+            "features": [],
+            "total_seats": 300,
+            "seats": {
+              "一般座席": 300
+            }
+          },
+          {
+            "name": "シネマ2",
+            "features": [],
+            "total_seats": 280,
+            "seats": {
+              "一般座席": 280
+            }
+          },
+          {
+            "name": "シネマ3",
+            "features": [],
+            "total_seats": 210,
+            "seats": {
+              "一般座席": 210
+            }
+          },
+          {
+            "name": "シネマ4",
+            "features": [],
+            "total_seats": 170,
+            "seats": {
+              "一般座席": 170
+            }
+          }
+        ]
+      },
+      "prefecture": "茨城県"
     }
   ]
 }

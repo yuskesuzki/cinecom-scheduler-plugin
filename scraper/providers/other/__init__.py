@@ -10,6 +10,11 @@ from .alve_theater import (
     map_alve_seat_status,
     parse_alve_schedule_json,
 )
+from .amayaza import (
+    AmayazaProvider,
+    expand_amayaza_period,
+    parse_amayaza_schedule_html,
+)
 from .chugeki import (
     ChugekiProvider,
     is_chugeki_closed_date,
@@ -96,6 +101,11 @@ from .oscinemas import (
     map_oscinemas_seat_status,
     parse_oscinemas_schedule_html,
 )
+from .pole2hall import (
+    Pole2HallProvider,
+    expand_pole2hall_period,
+    parse_pole2hall_schedule_html,
+)
 from .sboticket import (
     SboTicketProvider,
     is_sboticket_closed_date,
@@ -149,6 +159,8 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     CinemaRioneProvider.ADAPTER_ID: CinemaRioneProvider,
     CinewindProvider.ADAPTER_ID: CinewindProvider,
     JmaxProvider.ADAPTER_ID: JmaxProvider,
+    AmayazaProvider.ADAPTER_ID: AmayazaProvider,
+    Pole2HallProvider.ADAPTER_ID: Pole2HallProvider,
 }
 
 
@@ -225,6 +237,7 @@ class OtherCinemaProvider(BaseCinemaProvider):
 __all__ = [
     "ADAPTER_REGISTRY",
     "AlveTheaterProvider",
+    "AmayazaProvider",
     "ChugekiProvider",
     "CinemaDictProvider",
     "CinemaFrontierProvider",
@@ -240,6 +253,7 @@ __all__ = [
     "OfficialLinkProvider",
     "OsCinemasProvider",
     "OtherCinemaProvider",
+    "Pole2HallProvider",
     "SboTicketProvider",
     "ShochikuAmzeProvider",
     "SmartTheaterProvider",

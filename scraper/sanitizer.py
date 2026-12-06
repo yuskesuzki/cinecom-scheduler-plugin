@@ -96,6 +96,12 @@ ALLOWED_DOMAINS: Set[str] = {
     "cinema-rione.jp",
     "www.r-ishinomaki.com",
     "r-ishinomaki.com",
+    "cinemasunrise.cineticket.jp",
+    "www.cinemasunrise.com",
+    "cinemasunrise.com",
+    "amaya-za.com",
+    "pole2hall.jp",
+    "tsuchiura-central.jp",
 }
 
 # 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)
