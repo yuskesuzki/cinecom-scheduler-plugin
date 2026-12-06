@@ -341,6 +341,54 @@ def _parse_smartslider_slides(
     return images, labels
 
 
+def _parse_gashima_dayori_images(
+    html: str, base_url: str
+) -> Tuple[List[str], List[str], Optional[str]]:
+    """ガシマシネマの【ガシマシネマだより】ウィジェットから最新のスケジュール画像 URL を抽出する。"""
+    widget_match = re.search(
+        r'<section\b[^>]*>\s*<h2\b[^>]*>\s*【ガシマシネマだより】\s*</h2>(.*?)</section>',
+        html,
+        re.DOTALL | re.IGNORECASE,
+    )
+    if not widget_match:
+        return [], [], None
+
+    widget_html = widget_match.group(1)
+    # 最新の月セクション（【YYYY.M月】または【YYYY.M月号】）以降の画像リンクを優先する
+    month_headers = list(re.finditer(r"【(\d{4}\.\d{1,2}月(?:号)?)】", widget_html))
+    if month_headers:
+        last_header = month_headers[-1]
+        target_html = widget_html[last_header.start() :]
+        period_text = last_header.group(1)
+    else:
+        target_html = widget_html
+        period_text = None
+
+    images: List[str] = []
+    seen = set()
+    base_host = (urllib.parse.urlparse(base_url).hostname or "").lower()
+    for a_m in re.finditer(r'<a\b([^>]*)>', target_html, re.IGNORECASE):
+        href = get_attr(a_m.group(1), "href")
+        if not href or "ガシマシネマだより" not in href:
+            continue
+        parsed = urllib.parse.urlparse(href.strip())
+        if (parsed.hostname or "").lower() != base_host:
+            continue
+        if not parsed.path.lower().endswith(_ALLOWED_IMAGE_EXTS):
+            continue
+        encoded_href = urllib.parse.urlunparse(
+            parsed._replace(
+                scheme="https",
+                path=urllib.parse.quote(parsed.path, safe="/%"),
+            )
+        )
+        if encoded_href not in seen:
+            seen.add(encoded_href)
+            images.append(encoded_href)
+
+    return images, [], period_text
+
+
 def parse_image_schedule_details(
     html: str,
     base_url: str,
@@ -351,6 +399,12 @@ def parse_image_schedule_details(
     """
     if not html or not html.strip():
         return [], [], None
+
+    gashima_images, gashima_labels, gashima_period = _parse_gashima_dayori_images(
+        html, base_url=base_url
+    )
+    if gashima_images:
+        return gashima_images, gashima_labels, gashima_period
 
     content_html = _extract_main_content_html(html, content_container_id)
 

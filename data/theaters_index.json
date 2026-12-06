@@ -2141,6 +2141,42 @@
       "id": "theater_kinematica",
       "name": "シアターキネマティカ",
       "prefecture": "宮城県"
+    },
+    {
+      "chain_id": "other",
+      "id": "polepole_iwaki_onahama",
+      "name": "ポレポレシネマズいわき小名浜",
+      "prefecture": "福島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "machipole_iwaki",
+      "name": "まちポレいわき",
+      "prefecture": "福島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cine_wind",
+      "name": "新潟・市民映画館シネ・ウインド",
+      "prefecture": "新潟県"
+    },
+    {
+      "chain_id": "other",
+      "id": "jmax_joetsu",
+      "name": "JMAX THEATER 上越",
+      "prefecture": "新潟県"
+    },
+    {
+      "chain_id": "other",
+      "id": "takada_sekaikan",
+      "name": "高田世界館",
+      "prefecture": "新潟県"
+    },
+    {
+      "chain_id": "other",
+      "id": "gashima_cinema",
+      "name": "ガシマシネマ",
+      "prefecture": "新潟県"
     }
   ]
 }

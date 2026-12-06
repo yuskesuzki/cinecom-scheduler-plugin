@@ -29,6 +29,15 @@ from .cinema_rione import (
     is_cinema_rione_closed_date,
     parse_cinema_rione_schedule_html,
 )
+from .cinewind import (
+    CinewindProvider,
+    parse_cinewind_schedule_html,
+)
+from .jmax import (
+    JmaxProvider,
+    find_jmax_daily_schedule_path,
+    parse_jmax_schedule_html,
+)
 from .cinemadict import (
     CinemaDictProvider,
     build_cinemadict_info_url,
@@ -138,6 +147,8 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     AlveTheaterProvider.ADAPTER_ID: AlveTheaterProvider,
     SboTicketProvider.ADAPTER_ID: SboTicketProvider,
     CinemaRioneProvider.ADAPTER_ID: CinemaRioneProvider,
+    CinewindProvider.ADAPTER_ID: CinewindProvider,
+    JmaxProvider.ADAPTER_ID: JmaxProvider,
 }
 
 

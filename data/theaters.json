@@ -39071,6 +39071,293 @@
             ]
           },
           "prefecture": "宮城県"
+        },
+        {
+          "id": "polepole_iwaki_onahama",
+          "code": "onahama",
+          "name": "ポレポレシネマズいわき小名浜",
+          "region": "福島県",
+          "adapter": "cineticket",
+          "base_url": "https://plpl.cineticket.jp",
+          "schedule_path_prefix": "theater/onahama",
+          "official_url": "https://polepole-cinemas.com/",
+          "facility": {
+            "url": "https://polepole-cinemas.com/theater/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [
+                  "AURO MAX 3D",
+                  "3D"
+                ],
+                "total_seats": 321,
+                "seats": {
+                  "一般座席": 321,
+                  "車椅子席": 3
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [
+                  "3D"
+                ],
+                "total_seats": 95,
+                "seats": {
+                  "一般座席": 95,
+                  "車椅子席": 1
+                }
+              },
+              {
+                "name": "スクリーン3",
+                "features": [],
+                "total_seats": 95,
+                "seats": {
+                  "一般座席": 95
+                }
+              },
+              {
+                "name": "スクリーン4",
+                "features": [],
+                "total_seats": 95,
+                "seats": {
+                  "一般座席": 95
+                }
+              },
+              {
+                "name": "スクリーン5",
+                "features": [],
+                "total_seats": 95,
+                "seats": {
+                  "一般座席": 95
+                }
+              },
+              {
+                "name": "スクリーン6",
+                "features": [],
+                "total_seats": 173,
+                "seats": {
+                  "一般座席": 173
+                }
+              },
+              {
+                "name": "スクリーン7",
+                "features": [],
+                "total_seats": 163,
+                "seats": {
+                  "一般座席": 163
+                }
+              },
+              {
+                "name": "スクリーン8",
+                "features": [],
+                "total_seats": 75,
+                "seats": {
+                  "一般座席": 75
+                }
+              },
+              {
+                "name": "スクリーン9",
+                "features": [
+                  "3D"
+                ],
+                "total_seats": 215,
+                "seats": {
+                  "一般座席": 215
+                }
+              }
+            ]
+          },
+          "prefecture": "福島県"
+        },
+        {
+          "id": "machipole_iwaki",
+          "code": "machipole_iwaki",
+          "name": "まちポレいわき",
+          "region": "福島県",
+          "adapter": "official_link",
+          "base_url": "https://machipole-iwaki.com",
+          "official_url": "https://theaterpass.net/theater/15?all-dates",
+          "facility": {
+            "url": "https://machipole-iwaki.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 63,
+                "seats": {
+                  "一般座席": 63
+                }
+              },
+              {
+                "name": "スクリーン2",
+                "features": [],
+                "total_seats": 51,
+                "seats": {
+                  "一般座席": 51
+                }
+              }
+            ]
+          },
+          "prefecture": "福島県"
+        },
+        {
+          "id": "cine_wind",
+          "code": "cine_wind",
+          "name": "新潟・市民映画館シネ・ウインド",
+          "region": "新潟県",
+          "adapter": "cinewind",
+          "base_url": "https://www.cinewind.com",
+          "official_url": "https://www.cinewind.com/schedule/",
+          "facility": {
+            "url": "https://www.cinewind.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 64,
+                "seats": {
+                  "一般座席": 64,
+                  "車椅子席": 1
+                }
+              }
+            ]
+          },
+          "prefecture": "新潟県"
+        },
+        {
+          "id": "jmax_joetsu",
+          "code": "joetsu",
+          "name": "JMAX THEATER 上越",
+          "region": "新潟県",
+          "adapter": "jmax",
+          "base_url": "https://www.j-max.jp",
+          "official_url": "https://www.j-max.jp/joetsu/schedule/",
+          "facility": {
+            "url": "https://www.j-max.jp/joetsu/facility/",
+            "screens": [
+              {
+                "name": "シアター1",
+                "features": [],
+                "total_seats": 312,
+                "seats": {
+                  "一般座席": 312,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "シアター2",
+                "features": [],
+                "total_seats": 182,
+                "seats": {
+                  "一般座席": 182,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "シアター3",
+                "features": [],
+                "total_seats": 103,
+                "seats": {
+                  "一般座席": 103,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "シアター4",
+                "features": [],
+                "total_seats": 103,
+                "seats": {
+                  "一般座席": 103,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "シアター5",
+                "features": [],
+                "total_seats": 93,
+                "seats": {
+                  "一般座席": 93,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "シアター6",
+                "features": [],
+                "total_seats": 93,
+                "seats": {
+                  "一般座席": 93,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "シアター7",
+                "features": [],
+                "total_seats": 93,
+                "seats": {
+                  "一般座席": 93,
+                  "車椅子席": 2
+                }
+              },
+              {
+                "name": "シアター8",
+                "features": [],
+                "total_seats": 204,
+                "seats": {
+                  "一般座席": 204,
+                  "車椅子席": 2
+                }
+              }
+            ]
+          },
+          "prefecture": "新潟県"
+        },
+        {
+          "id": "takada_sekaikan",
+          "code": "takada_sekaikan",
+          "name": "高田世界館",
+          "region": "新潟県",
+          "adapter": "image_schedule",
+          "base_url": "https://takadasekaikan.com",
+          "schedule_path": "schedule",
+          "official_url": "https://takadasekaikan.com/schedule",
+          "facility": {
+            "url": "https://takadasekaikan.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 181,
+                "seats": {
+                  "一般座席": 181
+                }
+              }
+            ]
+          },
+          "prefecture": "新潟県"
+        },
+        {
+          "id": "gashima_cinema",
+          "code": "gashima_cinema",
+          "name": "ガシマシネマ",
+          "region": "新潟県",
+          "adapter": "image_schedule",
+          "base_url": "https://gashimacinema.info",
+          "schedule_path": "",
+          "official_url": "https://gashimacinema.info/",
+          "facility": {
+            "url": "https://gashimacinema.info/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": [],
+                "total_seats": 20,
+                "seats": {
+                  "一般座席": 20
+                }
+              }
+            ]
+          },
+          "prefecture": "新潟県"
         }
       ]
     }
