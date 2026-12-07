@@ -2453,6 +2453,114 @@
       "id": "kamakura_kawakita",
       "name": "鎌倉市川喜多映画記念館",
       "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cine_monde",
+      "name": "シネモンド",
+      "prefecture": "石川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "theatre_cinq",
+      "name": "テアトルサンク",
+      "prefecture": "福井県"
+    },
+    {
+      "chain_id": "other",
+      "id": "fukui_metro",
+      "name": "福井メトロ劇場",
+      "prefecture": "福井県"
+    },
+    {
+      "chain_id": "other",
+      "id": "sabae_alex",
+      "name": "鯖江アレックスシネマ",
+      "prefecture": "福井県"
+    },
+    {
+      "chain_id": "other",
+      "id": "tsuruga_alex",
+      "name": "敦賀アレックスシネマ",
+      "prefecture": "福井県"
+    },
+    {
+      "chain_id": "other",
+      "id": "hikone_vivacity",
+      "name": "彦根ビバシティシネマ",
+      "prefecture": "滋賀県"
+    },
+    {
+      "chain_id": "other",
+      "id": "minakuchi_alex",
+      "name": "水口アレックスシネマ",
+      "prefecture": "滋賀県"
+    },
+    {
+      "chain_id": "other",
+      "id": "gifu_cinex",
+      "name": "CINEX",
+      "prefecture": "岐阜県"
+    },
+    {
+      "chain_id": "other",
+      "id": "royal_theater",
+      "name": "ロイヤル劇場",
+      "prefecture": "岐阜県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinex_mago",
+      "name": "シネックスマーゴ",
+      "prefecture": "岐阜県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinecity_zart",
+      "name": "シネシティ ザート",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cineplaza_suntomoon",
+      "name": "シネプラザ サントムーン",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "shizuoka_cine_gallery",
+      "name": "静岡シネ・ギャラリー",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "kinboshi_cinema",
+      "name": "金星シネマ",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_era",
+      "name": "CINEMA e_ra",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "shizuoka_toho",
+      "name": "静岡東宝会館",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "fujieda_cineprego",
+      "name": "藤枝CINE PREGO",
+      "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "joyland_mishima",
+      "name": "ジョイランドシネマみしま",
+      "prefecture": "静岡県"
     }
   ]
 }

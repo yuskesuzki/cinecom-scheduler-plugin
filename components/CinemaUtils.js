@@ -164,7 +164,24 @@ var ALLOWED_CINEMA_DOMAINS = [
   "cinekoya.com",
   "cinemarine.co.jp",
   "cinema-amigo.com",
-  "kamakura-kawakita.org"
+  "kamakura-kawakita.org",
+  "cine-monde.jimdofree.com",
+  "www.theatrecinq.jp",
+  "fukuimetro.jp",
+  "schedule.alex-cinemas.com",
+  "alex-cinemas.com",
+  "www.vivacitycinema.co.jp",
+  "www.tochiko.co.jp",
+  "cinex.cineticket.jp",
+  "www.cinex.jp",
+  "zart.cineticket.jp",
+  "www.zart.jp",
+  "cineplaza.cineticket.jp",
+  "www.cineplaza.net",
+  "www.cine-gallery.jp",
+  "kinboshicinema.com",
+  "cinemae-ra.jp",
+  "joyland.jp"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)
@@ -175,7 +192,9 @@ var LEGACY_HTTP_CINEMA_DOMAINS = [
   "fukayacinema.jp",
   "www.sengeki.co.jp",
   "www.sengokugekijyou.com",
-  "www.naganoaioiza.com"
+  "www.naganoaioiza.com",
+  "www.cine-gallery.jp",
+  "cinemae-ra.jp"
 ];
 
 function findChainEntry(chainId) {

@@ -41391,6 +41391,595 @@
               }
             ]
           }
+        },
+        {
+          "id": "cine_monde",
+          "code": "cine_monde",
+          "name": "シネモンド",
+          "region": "石川県",
+          "prefecture": "石川県",
+          "adapter": "cine_monde",
+          "base_url": "https://cine-monde.jimdofree.com",
+          "official_url": "https://cine-monde.jimdofree.com/%E3%82%B9%E3%82%B1%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB/",
+          "facility": {
+            "url": "https://cine-monde.jimdofree.com/%E5%8A%87%E5%A0%B4%E6%A1%88%E5%86%85/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "theatre_cinq",
+          "code": "theatre_cinq",
+          "name": "テアトルサンク",
+          "region": "福井県",
+          "prefecture": "福井県",
+          "adapter": "theatre_cinq",
+          "base_url": "https://www.theatrecinq.jp",
+          "official_url": "https://www.theatrecinq.jp/schedule/",
+          "facility": {
+            "url": "https://www.theatrecinq.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              },
+              {
+                "name": "スクリーン4",
+                "features": []
+              },
+              {
+                "name": "スクリーン5",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "fukui_metro",
+          "code": "fukui_metro",
+          "name": "福井メトロ劇場",
+          "region": "福井県",
+          "prefecture": "福井県",
+          "adapter": "fukui_metro",
+          "base_url": "https://fukuimetro.jp",
+          "official_url": "https://fukuimetro.jp/blog-category-2.html",
+          "facility": {
+            "url": "https://fukuimetro.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "sabae_alex",
+          "code": "sabae_alex",
+          "name": "鯖江アレックスシネマ",
+          "region": "福井県",
+          "prefecture": "福井県",
+          "adapter": "official_link",
+          "base_url": "https://alex-cinemas.com",
+          "official_url": "https://schedule.alex-cinemas.com/schedules/004",
+          "facility": {
+            "url": "https://alex-cinemas.com/sabae/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              },
+              {
+                "name": "スクリーン4",
+                "features": []
+              },
+              {
+                "name": "スクリーン5",
+                "features": []
+              },
+              {
+                "name": "スクリーン6",
+                "features": []
+              },
+              {
+                "name": "スクリーン7",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "tsuruga_alex",
+          "code": "tsuruga_alex",
+          "name": "敦賀アレックスシネマ",
+          "region": "福井県",
+          "prefecture": "福井県",
+          "adapter": "official_link",
+          "base_url": "https://alex-cinemas.com",
+          "official_url": "https://schedule.alex-cinemas.com/schedules/002",
+          "facility": {
+            "url": "https://alex-cinemas.com/turuga/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "hikone_vivacity",
+          "code": "hikone_vivacity",
+          "name": "彦根ビバシティシネマ",
+          "region": "滋賀県",
+          "prefecture": "滋賀県",
+          "adapter": "hikone_vivacity",
+          "base_url": "https://www.vivacitycinema.co.jp",
+          "official_url": "https://www.vivacitycinema.co.jp/schedule/",
+          "facility": {
+            "url": "https://www.vivacitycinema.co.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              },
+              {
+                "name": "スクリーン4",
+                "features": []
+              },
+              {
+                "name": "スクリーン5",
+                "features": []
+              },
+              {
+                "name": "スクリーン6",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "minakuchi_alex",
+          "code": "minakuchi_alex",
+          "name": "水口アレックスシネマ",
+          "region": "滋賀県",
+          "prefecture": "滋賀県",
+          "adapter": "official_link",
+          "base_url": "https://alex-cinemas.com",
+          "official_url": "https://schedule.alex-cinemas.com/schedules/001",
+          "facility": {
+            "url": "https://alex-cinemas.com/minakuti/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "gifu_cinex",
+          "code": "cinex",
+          "name": "CINEX",
+          "region": "岐阜県",
+          "prefecture": "岐阜県",
+          "adapter": "tochiko",
+          "base_url": "https://www.tochiko.co.jp",
+          "official_url": "https://www.tochiko.co.jp/schedule.html",
+          "facility": {
+            "url": "https://www.tochiko.co.jp/",
+            "screens": [
+              {
+                "name": "CINEX",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "royal_theater",
+          "code": "royal",
+          "name": "ロイヤル劇場",
+          "region": "岐阜県",
+          "prefecture": "岐阜県",
+          "adapter": "tochiko",
+          "base_url": "https://www.tochiko.co.jp",
+          "official_url": "https://www.tochiko.co.jp/schedule.html",
+          "facility": {
+            "url": "https://www.tochiko.co.jp/royal.html",
+            "screens": [
+              {
+                "name": "ロイヤル劇場",
+                "features": [],
+                "total_seats": 298,
+                "seats": {
+                  "一般座席": 298
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "cinex_mago",
+          "code": "mago",
+          "name": "シネックスマーゴ",
+          "region": "岐阜県",
+          "prefecture": "岐阜県",
+          "adapter": "cineticket",
+          "base_url": "https://cinex.cineticket.jp",
+          "schedule_path_prefix": "theater/mago",
+          "official_url": "https://www.cinex.jp/schedule/",
+          "facility": {
+            "url": "https://www.cinex.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              },
+              {
+                "name": "スクリーン4",
+                "features": []
+              },
+              {
+                "name": "スクリーン5",
+                "features": []
+              },
+              {
+                "name": "スクリーン6",
+                "features": []
+              },
+              {
+                "name": "スクリーン7",
+                "features": []
+              },
+              {
+                "name": "スクリーン8",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "cinecity_zart",
+          "code": "cinecity",
+          "name": "シネシティ ザート",
+          "region": "静岡県",
+          "prefecture": "静岡県",
+          "adapter": "cineticket",
+          "base_url": "https://zart.cineticket.jp",
+          "schedule_path_prefix": "theater/cinecity",
+          "official_url": "https://www.zart.jp/",
+          "facility": {
+            "url": "https://www.zart.jp/",
+            "screens": [
+              {
+                "name": "シアター1",
+                "features": []
+              },
+              {
+                "name": "シアター2",
+                "features": []
+              },
+              {
+                "name": "シアター3",
+                "features": []
+              },
+              {
+                "name": "シアター4",
+                "features": []
+              },
+              {
+                "name": "シアター5",
+                "features": []
+              },
+              {
+                "name": "シアター6",
+                "features": []
+              },
+              {
+                "name": "シアター7",
+                "features": []
+              },
+              {
+                "name": "シアター8",
+                "features": []
+              },
+              {
+                "name": "シアター9",
+                "features": []
+              },
+              {
+                "name": "シアター10",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "cineplaza_suntomoon",
+          "code": "suntomoon",
+          "name": "シネプラザ サントムーン",
+          "region": "静岡県",
+          "prefecture": "静岡県",
+          "adapter": "cineticket",
+          "base_url": "https://cineplaza.cineticket.jp",
+          "schedule_path_prefix": "theater/suntomoon",
+          "official_url": "https://www.cineplaza.net/",
+          "facility": {
+            "url": "https://www.cineplaza.net/",
+            "screens": [
+              {
+                "name": "シアター1",
+                "features": []
+              },
+              {
+                "name": "シアター2",
+                "features": []
+              },
+              {
+                "name": "シアター3",
+                "features": []
+              },
+              {
+                "name": "シアター4",
+                "features": []
+              },
+              {
+                "name": "シアター5",
+                "features": []
+              },
+              {
+                "name": "シアター6",
+                "features": []
+              },
+              {
+                "name": "シアター7",
+                "features": []
+              },
+              {
+                "name": "シアター8",
+                "features": []
+              },
+              {
+                "name": "シアター9",
+                "features": []
+              },
+              {
+                "name": "シアター10",
+                "features": []
+              },
+              {
+                "name": "シアター11",
+                "features": []
+              },
+              {
+                "name": "シアター12",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "shizuoka_cine_gallery",
+          "code": "shizuoka_cine_gallery",
+          "name": "静岡シネ・ギャラリー",
+          "region": "静岡県",
+          "prefecture": "静岡県",
+          "adapter": "shizuoka_cine_gallery",
+          "base_url": "http://www.cine-gallery.jp",
+          "official_url": "http://www.cine-gallery.jp/",
+          "facility": {
+            "url": "http://www.cine-gallery.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "kinboshi_cinema",
+          "code": "kinboshi_cinema",
+          "name": "金星シネマ",
+          "region": "静岡県",
+          "prefecture": "静岡県",
+          "adapter": "kinboshi_cinema",
+          "base_url": "https://kinboshicinema.com",
+          "official_url": "https://kinboshicinema.com/",
+          "facility": {
+            "url": "https://kinboshicinema.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "cinema_era",
+          "code": "cinema_era",
+          "name": "CINEMA e_ra",
+          "region": "静岡県",
+          "prefecture": "静岡県",
+          "adapter": "cinema_era",
+          "base_url": "http://cinemae-ra.jp",
+          "official_url": "http://cinemae-ra.jp/schedule.html",
+          "facility": {
+            "url": "http://cinemae-ra.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "shizuoka_toho",
+          "code": "shizuoka_toho",
+          "name": "静岡東宝会館",
+          "region": "静岡県",
+          "prefecture": "静岡県",
+          "adapter": "official_link",
+          "base_url": "https://schedule.eigaland.com",
+          "official_url": "https://schedule.eigaland.com/schedule?webKey=10231199-348e-4b65-99ad-8c5eab8c66ca",
+          "facility": {
+            "url": "https://www.cine-7.com/",
+            "screens": [
+              {
+                "name": "シアター1",
+                "features": []
+              },
+              {
+                "name": "シアター2",
+                "features": []
+              },
+              {
+                "name": "シアター3",
+                "features": []
+              },
+              {
+                "name": "シアター4",
+                "features": []
+              },
+              {
+                "name": "シアター5",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "fujieda_cineprego",
+          "code": "fujieda_cineprego",
+          "name": "藤枝CINE PREGO",
+          "region": "静岡県",
+          "prefecture": "静岡県",
+          "adapter": "official_link",
+          "base_url": "https://schedule.eigaland.com",
+          "official_url": "https://schedule.eigaland.com/schedule?webKey=037c8f6e-fe5c-4751-a0d5-2ce560f9e0b2",
+          "facility": {
+            "url": "https://www.cineprego.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              },
+              {
+                "name": "スクリーン4",
+                "features": []
+              },
+              {
+                "name": "スクリーン5",
+                "features": []
+              },
+              {
+                "name": "スクリーン6",
+                "features": []
+              },
+              {
+                "name": "スクリーン7",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "joyland_mishima",
+          "code": "joyland_mishima",
+          "name": "ジョイランドシネマみしま",
+          "region": "静岡県",
+          "prefecture": "静岡県",
+          "adapter": "official_link",
+          "base_url": "https://joyland.jp",
+          "official_url": "https://joyland.jp/contents/cinema/calendar.html",
+          "facility": {
+            "url": "https://joyland.jp/contents/cinema/",
+            "screens": [
+              {
+                "name": "シネマ1",
+                "features": []
+              },
+              {
+                "name": "シネマ2",
+                "features": []
+              },
+              {
+                "name": "シネマ3",
+                "features": []
+              },
+              {
+                "name": "シネマ4",
+                "features": []
+              }
+            ]
+          }
         }
       ]
     }

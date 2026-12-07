@@ -21,6 +21,14 @@ from .chugeki import (
     parse_chugeki_schedule_html,
     validate_chugeki_booking_url,
 )
+from .cine_monde import (
+    CineMondeProvider,
+    parse_cine_monde_schedule_html,
+)
+from .cinema_era import (
+    CinemaEraProvider,
+    parse_cinema_era_schedule_html,
+)
 from .cinema_frontier import (
     CinemaFrontierProvider,
     clean_cinema_frontier_title,
@@ -93,6 +101,15 @@ from .fukaya_cinema import (
     expand_fukaya_period,
     parse_fukaya_schedule_html,
 )
+from .fukui_metro import (
+    FukuiMetroProvider,
+    parse_fukui_metro_entry_html,
+    select_fukui_metro_entry_url,
+)
+from .hikone_vivacity import (
+    HikoneVivacityProvider,
+    parse_hikone_vivacity_schedule_html,
+)
 from .ginsee import (
     GinseeProvider,
     map_ginsee_seat_status,
@@ -131,6 +148,10 @@ from .jack_and_betty import (
 from .kawasaki_ac import (
     KawasakiAcProvider,
     parse_kawasaki_ac_schedule_html,
+)
+from .kinboshi_cinema import (
+    KinboshiCinemaProvider,
+    parse_kinboshi_cinema_html,
 )
 from .konandai_cinesalon import (
     KonandaiCinesalonProvider,
@@ -207,6 +228,10 @@ from .sengeki import (
     expand_sengeki_period,
     parse_sengeki_schedule_html,
 )
+from .shizuoka_cine_gallery import (
+    ShizuokaCineGalleryProvider,
+    parse_shizuoka_cine_gallery_html,
+)
 from .shochiku_amze import (
     ShochikuAmzeProvider,
     is_shochiku_amze_closed_date,
@@ -240,6 +265,15 @@ from .theaterkino import (
     expand_theaterkino_dates,
     parse_theaterkino_period,
     parse_theaterkino_schedule_html,
+)
+from .theatre_cinq import (
+    TheatreCinqProvider,
+    map_theatrecinq_seat_status,
+    parse_theatre_cinq_schedule_html,
+)
+from .tochiko import (
+    TochikoProvider,
+    parse_tochiko_schedule_html,
 )
 
 ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
@@ -287,6 +321,14 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     KawasakiAcProvider.ADAPTER_ID: KawasakiAcProvider,
     KonandaiCinesalonProvider.ADAPTER_ID: KonandaiCinesalonProvider,
     JackAndBettyProvider.ADAPTER_ID: JackAndBettyProvider,
+    CineMondeProvider.ADAPTER_ID: CineMondeProvider,
+    TheatreCinqProvider.ADAPTER_ID: TheatreCinqProvider,
+    FukuiMetroProvider.ADAPTER_ID: FukuiMetroProvider,
+    HikoneVivacityProvider.ADAPTER_ID: HikoneVivacityProvider,
+    TochikoProvider.ADAPTER_ID: TochikoProvider,
+    ShizuokaCineGalleryProvider.ADAPTER_ID: ShizuokaCineGalleryProvider,
+    KinboshiCinemaProvider.ADAPTER_ID: KinboshiCinemaProvider,
+    CinemaEraProvider.ADAPTER_ID: CinemaEraProvider,
 }
 
 
@@ -366,6 +408,7 @@ __all__ = [
     "AmayazaProvider",
     "ChugekiProvider",
     "CinemaDictProvider",
+    "CinemaEraProvider",
     "CinemaFrontierProvider",
     "CinemaIrisProvider",
     "CinemaRioneProvider",
@@ -374,10 +417,13 @@ __all__ = [
     "CinecittaProvider",
     "CineticketProvider",
     "CineYamaProvider",
+    "CineMondeProvider",
     "EigalandWebProvider",
     "FukayaCinemaProvider",
+    "FukuiMetroProvider",
     "GinseeProvider",
     "GoogleCalendarIcalProvider",
+    "HikoneVivacityProvider",
     "HotoriProvider",
     "HumaxProvider",
     "IkspiariProvider",
@@ -385,6 +431,7 @@ __all__ = [
     "InaAsahizaProvider",
     "JackAndBettyProvider",
     "KawasakiAcProvider",
+    "KinboshiCinemaProvider",
     "KonandaiCinesalonProvider",
     "LeCinemaQuatreProvider",
     "MaecineProvider",
@@ -400,12 +447,15 @@ __all__ = [
     "Pole2HallProvider",
     "SboTicketProvider",
     "SengekiProvider",
+    "ShizuokaCineGalleryProvider",
     "ShochikuAmzeProvider",
     "SmartTheaterProvider",
     "SmtLegacyProvider",
     "SunmallCinemaProvider",
     "TakasakiCcProvider",
     "TheaterKinoProvider",
+    "TheatreCinqProvider",
+    "TochikoProvider",
     "build_cinemadict_info_url",
     "build_image_schedule_page_url",
     "build_lecinemaquatre_booking_url",

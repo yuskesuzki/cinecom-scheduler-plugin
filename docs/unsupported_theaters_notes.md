@@ -57,3 +57,33 @@
 ### 鎌倉市川喜多映画記念館（現在は `official_link` で暫定対応）
 - 所在地: 神奈川県鎌倉市雪ノ下2-2-12
 - スケジュール取得が難しい理由: 上映一覧ページ（`https://kamakura-kawakita.org/screening00/tobescreened/`）に直接の上映時刻一覧がなく、各企画・イベントの個別ページおよび PDF での案内となっているため。
+
+## 福井県
+
+### 鯖江アレックスシネマ（現在は `official_link` で暫定対応）
+- 所在地: 福井県鯖江市下河端町16-16-1
+- スケジュール取得が難しい理由: スケジュールページ（`https://schedule.alex-cinemas.com/schedules/004`）が静的 HTML に上映時刻が含まれない SPA 構成のため。
+
+### 敦賀アレックスシネマ（現在は `official_link` で暫定対応）
+- 所在地: 福井県敦賀市白銀町11-5
+- スケジュール取得が難しい理由: スケジュールページ（`https://schedule.alex-cinemas.com/schedules/002`）が静的 HTML に上映時刻が含まれない SPA 構成のため。
+
+## 滋賀県
+
+### 水口アレックスシネマ（現在は `official_link` で暫定対応）
+- 所在地: 滋賀県甲賀市水口町本綾野566-1
+- スケジュール取得が難しい理由: スケジュールページ（`https://schedule.alex-cinemas.com/schedules/001`）が静的 HTML に上映時刻が含まれない SPA 構成のため。
+
+## 静岡県
+
+### 静岡東宝会館（現在は `official_link` で暫定対応）
+- 所在地: 静岡県静岡市葵区七間町12
+- スケジュール取得が難しい理由: 公式トップ（`https://www.cine-7.com/`）から eigaland SPA（`https://schedule.eigaland.com/schedule?webKey=10231199-348e-4b65-99ad-8c5eab8c66ca`）へリンクしており、静的 HTML からの直接取得が難しいため。
+
+### 藤枝CINE PREGO（現在は `official_link` で暫定対応）
+- 所在地: 静岡県藤枝市前島1-7-10
+- スケジュール取得が難しい理由: 公式トップ（`https://www.cineprego.jp/`）から eigaland SPA（`https://schedule.eigaland.com/schedule?webKey=037c8f6e-fe5c-4751-a0d5-2ce560f9e0b2`）へリンクしており、静的 HTML からの直接取得が難しいため。
+
+### ジョイランドシネマみしま（現在は `official_link` で暫定対応）
+- 所在地: 静岡県三島市梅名308-6
+- スケジュール取得が難しい理由: `https://joyland.jp/contents/cinema/calendar.html` は日付枠のみで静的 HTML 内に時刻が含まれない JS 動的描画構成のため。
