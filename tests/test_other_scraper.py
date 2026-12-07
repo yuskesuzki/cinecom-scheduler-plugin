@@ -12,6 +12,8 @@ from scraper.providers.other import (
     ADAPTER_REGISTRY,
     AlveTheaterProvider,
     AmayazaProvider,
+    BunpakuProvider,
+    CanartHallProvider,
     ChugekiProvider,
     CinemaDictProvider,
     CinemaEraProvider,
@@ -24,6 +26,7 @@ from scraper.providers.other import (
     CineMondeProvider,
     CinecittaProvider,
     CineticketProvider,
+    DemachizaProvider,
     EigalandWebProvider,
     FukayaCinemaProvider,
     FukuiMetroProvider,
@@ -35,14 +38,20 @@ from scraper.providers.other import (
     IkspiariProvider,
     ImageScheduleProvider,
     InaAsahizaProvider,
+    IseShintomizaProvider,
     JackAndBettyProvider,
     KawasakiAcProvider,
     KinboshiCinemaProvider,
+    KobeEigaProvider,
     KonandaiCinesalonProvider,
+    KyotoCinemaProvider,
     LeCinemaQuatreProvider,
     MaecineProvider,
+    MaizuruYachiyoProvider,
     MoriokaLumiereProvider,
     MorinokoyaProvider,
+    MotomachiCinemaProvider,
+    NanageiSboticketProvider,
     OFFICIAL_LINK_MESSAGE,
     OdawaraCinemaProvider,
     OfficialLinkProvider,
@@ -62,6 +71,8 @@ from scraper.providers.other import (
     TheaterKinoProvider,
     TheatreCinqProvider,
     TochikoProvider,
+    TokaiSouzouProvider,
+    XystCinemaProvider,
     build_cinemadict_info_url,
     build_image_schedule_page_url,
     build_lecinemaquatre_booking_url,
@@ -4651,6 +4662,167 @@ class TestChubuAndShigaTheaters(unittest.TestCase):
             resp = provider.get_schedule_response(tid, date(2026, 12, 9))
             self.assertEqual(resp.movies, [])
             self.assertEqual(resp.schedule_source_url, expected_url)
+            self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
+
+
+class TestKinkiAndAichiTheaters(unittest.TestCase):
+    def test_tokai_souzou_provider(self):
+        sample_html = """
+        <div class="date-detail">
+          <h3 class="time-box-ttl">12月7日（月）</h3>
+          <div class="time-item">
+            <h4 class="time-item-ttl">映像ホール１（100席）</h4>
+            <a href="https://tokai-souzou.jp/archives/p7323/"><time>9:10〜</time><p class="ttl">白鳥とコウモリ</p></a>
+          </div>
+        </div>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(TokaiSouzouProvider, "_fetch_html", return_value=sample_html):
+            movies = provider.fetch_movies("tokai_souzou", date(2026, 12, 7))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_title, "白鳥とコウモリ")
+            self.assertEqual(movies[0].screenings[0].screen_name, "映像ホール1")
+            self.assertEqual(movies[0].screenings[0].start_time, "09:10")
+
+    def test_ise_shintomiza_provider(self):
+        sample_html = """
+        <table>
+          <tr><td colspan="3"><font size="+2"><a href="https://example.com">男ともだち</a></font></td></tr>
+          <tr><td rowspan="2"><img src="a.jpg"></td><td>12/8(火)</td><td>12/9(水)</td></tr>
+          <tr><td><p>09:45 ～12:00</p></td><td><p>15:00 ～17:15</p></td></tr>
+        </table>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(IseShintomizaProvider, "_fetch_html", return_value=sample_html):
+            movies = provider.fetch_movies("ise_shintomiza", date(2026, 12, 9))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].movie_title, "男ともだち")
+            self.assertEqual(movies[0].screenings[0].start_time, "15:00")
+            self.assertEqual(movies[0].screenings[0].end_time, "17:15")
+
+    def test_xystcinema_provider(self):
+        sample_html = """
+        <div id="theater_wakayama" class="search-theater_wrap">
+          <div class="search-theater_date_item" data-target="d1">
+            <p class="search-theater_date_item_day">12/9</p>
+          </div>
+          <div id="d1" class="search-theater_datawrap_date_box">
+            <div class="search-theater_dataitem">
+              <p class="search-theater_dataitem_tit">VIVANT</p>
+              <div class="search-theater_dataitem_schduleitem">
+                <p class="search-theater_dataitem_theater-num">シネマ9</p>
+                <p class="search-theater_dataitem_start">09:30～</p>
+                <p class="search-theater_dataitem_end">12:10</p>
+                <p class="search-theater_dataitem_ticket"><span>○</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(XystCinemaProvider, "_fetch_html", return_value=sample_html):
+            movies = provider.fetch_movies("xyst_wakayama", date(2026, 12, 9))
+            self.assertEqual(len(movies), 1)
+            self.assertEqual(movies[0].screenings[0].screen_name, "シネマ9")
+            self.assertEqual(movies[0].screenings[0].start_time, "09:30")
+            self.assertEqual(movies[0].screenings[0].seat_status, SeatStatus.AVAILABLE)
+
+    def test_nanagei_sboticket_provider(self):
+        sample_html = """
+        <div id="scheduleByDay">
+          <h3 data-content-id="3" data-date="20261209">12/9(水)</h3>
+          <div data-content-id="3" class="">
+            <section>
+              <div class="title">作品A</div>
+              <ul class="time"><li><div class="timeTxt"><span class="logoIcon logoNanagei">ナナゲイ</span>10:00 〜 11:30</div><div class="ticket"><a href="/reserve?schedule=111">購入</a></div></li></ul>
+            </section>
+          </div>
+          <div data-content-id="3" class="">
+            <section>
+              <div class="title">作品B</div>
+              <ul class="time"><li><div class="timeTxt"><span class="logoIcon logoTheater7">セブン</span>11:50 〜 13:40</div><div class="ticket"><a href="/reserve?schedule=222">購入</a></div></li></ul>
+            </section>
+          </div>
+        </div>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(NanageiSboticketProvider, "_fetch_html", return_value=sample_html):
+            m_n = provider.fetch_movies("nanagei", date(2026, 12, 9))
+            self.assertEqual(len(m_n), 1)
+            self.assertEqual(m_n[0].movie_title, "作品A")
+            m_7 = provider.fetch_movies("theater_seven", date(2026, 12, 9))
+            self.assertEqual(len(m_7), 1)
+            self.assertEqual(m_7[0].movie_title, "作品B")
+
+    def test_kyoto_and_hyogo_html_providers(self):
+        kc_html = """
+        <ul class="main-movie-tab"><li>12.9 (水)</li></ul>
+        <ul class="main-movie-content"><li class="main-movie-content-once">
+          <div class="main-movie-once">
+            <h2 class="main-movie-title">ピリオン</h2>
+            <a href="https://www.kyotocinema.jp/movie/1/">詳細</a>
+            <table><tr><td>14:20 <span>(-16:15)</span></td></tr></table>
+          </div>
+        </li></ul>
+        """
+        dm_html = """
+        <h3 class="schedule-item-date"><span class="schedule-date-title">12/9<span>(水)</span></span></h3>
+        <div class="schedule-program-item">
+          <a href="https://demachiza.com/movies/1"><h4 class="schedule-program-title">男ともだち</h4>
+          <ul class="schedule-program-times"><li>08:55 - 11:06</li></ul></a>
+        </div>
+        """
+        bp_html = """
+        <h4><div><p>12月9日（水）</p><span>13：30〜</span></div></h4>
+        <div class="film_item"><h5>『血煙高田の馬場』</h5></div>
+        """
+        my_html = """
+        <div class="week-container"><h3>▶ 12月4日(金)</h3>
+          <div class="movie"><div class="title"><span>VIVANT</span></div>
+          <ul class="time"><li>① 9:20～11:50</li></ul></div>
+        </div>
+        """
+        mt_html = """
+        <h6 class="term"><span>2026.</span>12.5-12.11</h6>
+        <ul><li><div class="today_ymd">10:00</div><span class="today_ttl">さよなら、私のロシア</span></li></ul>
+        """
+        cn_html = """
+        <div class="movie_Box"><h4 class="movie_ttl">『Michael マイケル』</h4>
+          <dt>カナートホール<br>上映予定時間</dt><dd>2027年1月8日（金）～1月14日（木）<br>②12:45～14:55</dd>
+        </div>
+        """
+        kb_html = """
+        <a rel="prev" href="/1/">2026年11月</a></li><li><a href="/2/">2026年12月</a>
+        <div class="date">7日（月 ）</div><div class="txt"><p>16：00 <a href="https://kobe-eiga.net/programs/2591/">『刺青』</a></p></div>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(KyotoCinemaProvider, "_fetch_html", return_value=kc_html):
+            self.assertEqual(provider.fetch_movies("kyoto_cinema", date(2026, 12, 9))[0].movie_title, "ピリオン")
+        with patch.object(DemachizaProvider, "_fetch_html", return_value=dm_html):
+            self.assertEqual(provider.fetch_movies("demachiza", date(2026, 12, 9))[0].movie_title, "男ともだち")
+        with patch.object(BunpakuProvider, "_fetch_html", return_value=bp_html):
+            self.assertEqual(provider.fetch_movies("bunpaku_film", date(2026, 12, 9))[0].movie_title, "血煙高田の馬場")
+        with patch.object(MaizuruYachiyoProvider, "_fetch_html", return_value=my_html):
+            self.assertEqual(provider.fetch_movies("maizuru_yachiyo", date(2026, 12, 4))[0].screenings[0].start_time, "09:20")
+        with patch.object(MotomachiCinemaProvider, "_fetch_html", return_value=mt_html):
+            self.assertEqual(provider.fetch_movies("motomachi_cinema", date(2026, 12, 9))[0].movie_title, "さよなら、私のロシア")
+        with patch.object(CanartHallProvider, "_fetch_html", return_value=cn_html):
+            self.assertEqual(provider.fetch_movies("canart_hall", date(2027, 1, 10))[0].movie_title, "Michael マイケル")
+        with patch.object(KobeEigaProvider, "_fetch_html", return_value=kb_html):
+            self.assertEqual(provider.fetch_movies("kobe_eiga", date(2026, 12, 7))[0].movie_title, "刺青")
+
+    def test_kinki_aichi_official_link_theaters(self):
+        provider = OtherCinemaProvider()
+        for tid in (
+            "theater_cafe", "cinema_skhole", "mitsukoshi_eigagekijo",
+            "cinema203", "fukuchiyama_cinema", "abeno_apollo", "takatsuki_alex",
+            "ogimachi_kinema", "theater_aimyou", "planet_plus_one", "cine_nouveau",
+            "cine_nouveau_x", "pal_cinema", "cine_pipia", "toyooka_gekijo",
+            "cinema_kobe", "sumoto_orion", "plat_ako_cinema", "earth_cinemas_himeji",
+        ):
+            resp = provider.get_schedule_response(tid, date(2026, 12, 9))
+            self.assertEqual(resp.movies, [])
+            self.assertTrue(resp.schedule_source_url)
             self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
 
 

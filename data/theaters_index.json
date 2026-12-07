@@ -2561,6 +2561,246 @@
       "id": "joyland_mishima",
       "name": "ジョイランドシネマみしま",
       "prefecture": "静岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "fushimi_million",
+      "name": "伏見ミリオン座",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "century_cinema",
+      "name": "センチュリーシネマ",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "nagoya_kinema_neu",
+      "name": "ナゴヤキネマ・ノイ",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "tokai_souzou",
+      "name": "東海市創造の杜交流館",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "theater_cafe",
+      "name": "シアターカフェ",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "midland_nagoya_airport",
+      "name": "ミッドランドシネマ 名古屋空港",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_skhole",
+      "name": "シネマスコーレ",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "mitsukoshi_eigagekijo",
+      "name": "三越映画劇場",
+      "prefecture": "愛知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "ise_shintomiza",
+      "name": "伊勢 進富座",
+      "prefecture": "三重県"
+    },
+    {
+      "chain_id": "other",
+      "id": "xyst_wakayama",
+      "name": "ジストシネマ和歌山",
+      "prefecture": "和歌山県"
+    },
+    {
+      "chain_id": "other",
+      "id": "xyst_gobo",
+      "name": "ジストシネマ御坊",
+      "prefecture": "和歌山県"
+    },
+    {
+      "chain_id": "other",
+      "id": "xyst_tanabe",
+      "name": "ジストシネマ田辺",
+      "prefecture": "和歌山県"
+    },
+    {
+      "chain_id": "other",
+      "id": "xyst_nanki",
+      "name": "ジストシネマ南紀",
+      "prefecture": "和歌山県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema203",
+      "name": "シネマ203",
+      "prefecture": "和歌山県"
+    },
+    {
+      "chain_id": "other",
+      "id": "uplink_kyoto",
+      "name": "アップリンク京都",
+      "prefecture": "京都府"
+    },
+    {
+      "chain_id": "other",
+      "id": "kyoto_cinema",
+      "name": "京都シネマ",
+      "prefecture": "京都府"
+    },
+    {
+      "chain_id": "other",
+      "id": "demachiza",
+      "name": "出町座",
+      "prefecture": "京都府"
+    },
+    {
+      "chain_id": "other",
+      "id": "bunpaku_film",
+      "name": "京都文化博物館フィルムシアター",
+      "prefecture": "京都府"
+    },
+    {
+      "chain_id": "other",
+      "id": "maizuru_yachiyo",
+      "name": "舞鶴八千代館",
+      "prefecture": "京都府"
+    },
+    {
+      "chain_id": "other",
+      "id": "fukuchiyama_cinema",
+      "name": "福知山シネマ",
+      "prefecture": "京都府"
+    },
+    {
+      "chain_id": "other",
+      "id": "nanagei",
+      "name": "第七藝術劇場",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "other",
+      "id": "theater_seven",
+      "name": "シアターセブン",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "other",
+      "id": "abeno_apollo",
+      "name": "あべのアポロシネマ",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "other",
+      "id": "takatsuki_alex",
+      "name": "高槻アレックスシネマ",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "other",
+      "id": "ogimachi_kinema",
+      "name": "扇町キネマ",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "other",
+      "id": "theater_aimyou",
+      "name": "シアターエミュ (Theater Aimyou)",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "other",
+      "id": "planet_plus_one",
+      "name": "プラネットプラスワン",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "other",
+      "id": "cine_nouveau",
+      "name": "シネ・ヌーヴォ",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "other",
+      "id": "cine_nouveau_x",
+      "name": "シネ・ヌーヴォX",
+      "prefecture": "大阪府"
+    },
+    {
+      "chain_id": "other",
+      "id": "tsukaguchi_sunsun",
+      "name": "塚口サンサン劇場",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "motomachi_cinema",
+      "name": "元町映画館",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "canart_hall",
+      "name": "カナートホール",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "kobe_eiga",
+      "name": "神戸映画資料館",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "pal_cinema",
+      "name": "パルシネマしんこうえん",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cine_pipia",
+      "name": "シネ・ピピア（1・2）",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "toyooka_gekijo",
+      "name": "豊岡劇場",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_kobe",
+      "name": "Cinema KOBE",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "sumoto_orion",
+      "name": "洲本オリオン",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "plat_ako_cinema",
+      "name": "プラット赤穂シネマ",
+      "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "earth_cinemas_himeji",
+      "name": "アースシネマズ姫路",
+      "prefecture": "兵庫県"
     }
   ]
 }

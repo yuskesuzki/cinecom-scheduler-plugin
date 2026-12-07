@@ -15,6 +15,14 @@ from .amayaza import (
     expand_amayaza_period,
     parse_amayaza_schedule_html,
 )
+from .bunpaku import (
+    BunpakuProvider,
+    parse_bunpaku_schedule_html,
+)
+from .canart_hall import (
+    CanartHallProvider,
+    parse_canart_hall_schedule_html,
+)
 from .chugeki import (
     ChugekiProvider,
     is_chugeki_closed_date,
@@ -86,6 +94,10 @@ from .cineticket import (
     normalize_cineticket_screen_name,
     parse_cineticket_schedule_html,
 )
+from .demachiza import (
+    DemachizaProvider,
+    parse_demachiza_schedule_html,
+)
 from .cineyama import (
     CineYamaProvider,
     parse_cineyama_schedule_html,
@@ -141,6 +153,10 @@ from .ina_asahiza import (
     expand_asahiza_period,
     parse_ina_asahiza_html,
 )
+from .ise_shintomiza import (
+    IseShintomizaProvider,
+    parse_ise_shintomiza_schedule_html,
+)
 from .jack_and_betty import (
     JackAndBettyProvider,
     parse_jack_and_betty_schedule_html,
@@ -153,10 +169,18 @@ from .kinboshi_cinema import (
     KinboshiCinemaProvider,
     parse_kinboshi_cinema_html,
 )
+from .kobe_eiga import (
+    KobeEigaProvider,
+    parse_kobe_eiga_schedule_html,
+)
 from .konandai_cinesalon import (
     KonandaiCinesalonProvider,
     map_konandai_seat_status,
     parse_konandai_cinesalon_schedule_html,
+)
+from .kyoto_cinema import (
+    KyotoCinemaProvider,
+    parse_kyoto_cinema_schedule_html,
 )
 from .image_schedule import (
     ImageScheduleProvider,
@@ -178,6 +202,10 @@ from .maecine import (
     normalize_maecine_screen_name,
     parse_maecine_schedule_html,
 )
+from .maizuru_yachiyo import (
+    MaizuruYachiyoProvider,
+    parse_maizuru_yachiyo_schedule_html,
+)
 from .morioka_lumiere import (
     MoriokaLumiereProvider,
     build_morioka_lumiere_info_url,
@@ -187,6 +215,14 @@ from .morioka_lumiere import (
 from .morinokoya import (
     MorinokoyaProvider,
     parse_morinokoya_schedule_html,
+)
+from .motomachi_cinema import (
+    MotomachiCinemaProvider,
+    parse_motomachi_cinema_schedule_html,
+)
+from .nanagei_sboticket import (
+    NanageiSboticketProvider,
+    parse_nanagei_sboticket_html,
 )
 from .odawara_cinema import (
     OdawaraCinemaProvider,
@@ -275,6 +311,14 @@ from .tochiko import (
     TochikoProvider,
     parse_tochiko_schedule_html,
 )
+from .tokai_souzou import (
+    TokaiSouzouProvider,
+    parse_tokai_souzou_schedule_html,
+)
+from .xystcinema import (
+    XystCinemaProvider,
+    parse_xystcinema_schedule_html,
+)
 
 ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     SmtLegacyProvider.ADAPTER_ID: SmtLegacyProvider,
@@ -329,6 +373,17 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     ShizuokaCineGalleryProvider.ADAPTER_ID: ShizuokaCineGalleryProvider,
     KinboshiCinemaProvider.ADAPTER_ID: KinboshiCinemaProvider,
     CinemaEraProvider.ADAPTER_ID: CinemaEraProvider,
+    XystCinemaProvider.ADAPTER_ID: XystCinemaProvider,
+    NanageiSboticketProvider.ADAPTER_ID: NanageiSboticketProvider,
+    TokaiSouzouProvider.ADAPTER_ID: TokaiSouzouProvider,
+    IseShintomizaProvider.ADAPTER_ID: IseShintomizaProvider,
+    KyotoCinemaProvider.ADAPTER_ID: KyotoCinemaProvider,
+    DemachizaProvider.ADAPTER_ID: DemachizaProvider,
+    BunpakuProvider.ADAPTER_ID: BunpakuProvider,
+    MaizuruYachiyoProvider.ADAPTER_ID: MaizuruYachiyoProvider,
+    MotomachiCinemaProvider.ADAPTER_ID: MotomachiCinemaProvider,
+    CanartHallProvider.ADAPTER_ID: CanartHallProvider,
+    KobeEigaProvider.ADAPTER_ID: KobeEigaProvider,
 }
 
 
@@ -406,6 +461,8 @@ __all__ = [
     "ADAPTER_REGISTRY",
     "AlveTheaterProvider",
     "AmayazaProvider",
+    "BunpakuProvider",
+    "CanartHallProvider",
     "ChugekiProvider",
     "CinemaDictProvider",
     "CinemaEraProvider",
@@ -416,6 +473,7 @@ __all__ = [
     "CinemaVillage8Provider",
     "CinecittaProvider",
     "CineticketProvider",
+    "DemachizaProvider",
     "CineYamaProvider",
     "CineMondeProvider",
     "EigalandWebProvider",
@@ -429,14 +487,20 @@ __all__ = [
     "IkspiariProvider",
     "ImageScheduleProvider",
     "InaAsahizaProvider",
+    "IseShintomizaProvider",
     "JackAndBettyProvider",
     "KawasakiAcProvider",
     "KinboshiCinemaProvider",
+    "KobeEigaProvider",
     "KonandaiCinesalonProvider",
+    "KyotoCinemaProvider",
     "LeCinemaQuatreProvider",
     "MaecineProvider",
+    "MaizuruYachiyoProvider",
     "MoriokaLumiereProvider",
     "MorinokoyaProvider",
+    "MotomachiCinemaProvider",
+    "NanageiSboticketProvider",
     "OFFICIAL_LINK_MESSAGE",
     "OdawaraCinemaProvider",
     "OfficialLinkProvider",
@@ -456,6 +520,8 @@ __all__ = [
     "TheaterKinoProvider",
     "TheatreCinqProvider",
     "TochikoProvider",
+    "TokaiSouzouProvider",
+    "XystCinemaProvider",
     "build_cinemadict_info_url",
     "build_image_schedule_page_url",
     "build_lecinemaquatre_booking_url",

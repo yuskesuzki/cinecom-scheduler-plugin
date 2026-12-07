@@ -4753,6 +4753,1081 @@
           }
         ]
       }
+    },
+    {
+      "id": "fushimi_million",
+      "code": "million",
+      "name": "伏見ミリオン座",
+      "region": "愛知県",
+      "prefecture": "愛知県",
+      "adapter": "cineticket",
+      "base_url": "https://www.starcat-ticket.com",
+      "schedule_path_prefix": "fm/theater/million",
+      "official_url": "https://eiga.starcat.co.jp/theater/million/",
+      "facility": {
+        "url": "https://eiga.starcat.co.jp/theater/million/",
+        "screens": [
+          {
+            "name": "ミリオン1",
+            "features": []
+          },
+          {
+            "name": "ミリオン2",
+            "features": []
+          },
+          {
+            "name": "ミリオン3",
+            "features": []
+          },
+          {
+            "name": "ミリオン4",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "century_cinema",
+      "code": "century",
+      "name": "センチュリーシネマ",
+      "region": "愛知県",
+      "prefecture": "愛知県",
+      "adapter": "cineticket",
+      "base_url": "https://www.starcat-ticket.com",
+      "schedule_path_prefix": "cc/theater/century",
+      "official_url": "https://eiga.starcat.co.jp/theater/century/",
+      "facility": {
+        "url": "https://eiga.starcat.co.jp/theater/century/",
+        "screens": [
+          {
+            "name": "センチュリー1",
+            "features": []
+          },
+          {
+            "name": "センチュリー2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "nagoya_kinema_neu",
+      "code": "nagoya_kinema_neu",
+      "name": "ナゴヤキネマ・ノイ",
+      "region": "愛知県",
+      "prefecture": "愛知県",
+      "adapter": "sboticket",
+      "base_url": "https://nkneu.sboticket.net",
+      "official_url": "https://nk-neu.com/",
+      "facility": {
+        "url": "https://nk-neu.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "tokai_souzou",
+      "code": "tokai_souzou",
+      "name": "東海市創造の杜交流館",
+      "region": "愛知県",
+      "prefecture": "愛知県",
+      "adapter": "tokai_souzou",
+      "base_url": "https://tokai-souzou.jp",
+      "official_url": "https://tokai-souzou.jp/film-showing/",
+      "facility": {
+        "url": "https://tokai-souzou.jp/film-showing/",
+        "screens": [
+          {
+            "name": "映像ホール1",
+            "features": [],
+            "total_seats": 100,
+            "seats": {
+              "一般座席": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "theater_cafe",
+      "code": "theater_cafe",
+      "name": "シアターカフェ",
+      "region": "愛知県",
+      "prefecture": "愛知県",
+      "adapter": "official_link",
+      "base_url": "https://theatercafe.jp",
+      "official_url": "https://theatercafe.jp/",
+      "facility": {
+        "url": "https://theatercafe.jp/",
+        "screens": [
+          {
+            "name": "シアターカフェ",
+            "features": [],
+            "total_seats": 19,
+            "seats": {
+              "一般座席": 19
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "midland_nagoya_airport",
+      "code": "0101",
+      "name": "ミッドランドシネマ 名古屋空港",
+      "region": "愛知県",
+      "prefecture": "愛知県",
+      "adapter": "smt_legacy",
+      "base_url": "https://www.midland-cinema.jp",
+      "official_url": "https://ticket.midlandcinema.jp/schedule/ticket/0101/index.html",
+      "facility": {
+        "url": "https://www.midland-cinema.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          },
+          {
+            "name": "スクリーン3",
+            "features": []
+          },
+          {
+            "name": "スクリーン4",
+            "features": []
+          },
+          {
+            "name": "スクリーン5",
+            "features": []
+          },
+          {
+            "name": "スクリーン6",
+            "features": []
+          },
+          {
+            "name": "スクリーン7",
+            "features": []
+          },
+          {
+            "name": "スクリーン8",
+            "features": []
+          },
+          {
+            "name": "スクリーン9",
+            "features": []
+          },
+          {
+            "name": "スクリーン10",
+            "features": []
+          },
+          {
+            "name": "スクリーン11",
+            "features": []
+          },
+          {
+            "name": "スクリーン12",
+            "features": []
+          }
+        ]
+      },
+      "schedule_base_url": "https://ticket.midlandcinema.jp",
+      "schedule_path_prefix": "schedule/schedule/pc",
+      "schedule_filename_suffix": "-1",
+      "ticket_host": "ticket.midlandcinema.jp"
+    },
+    {
+      "id": "cinema_skhole",
+      "code": "cinema_skhole",
+      "name": "シネマスコーレ",
+      "region": "愛知県",
+      "prefecture": "愛知県",
+      "adapter": "official_link",
+      "base_url": "http://www.cinemaskhole.co.jp",
+      "official_url": "http://www.cinemaskhole.co.jp/",
+      "facility": {
+        "url": "http://www.cinemaskhole.co.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "mitsukoshi_eigagekijo",
+      "code": "mitsukoshi_eigagekijo",
+      "name": "三越映画劇場",
+      "region": "愛知県",
+      "prefecture": "愛知県",
+      "adapter": "official_link",
+      "base_url": "https://www.mitsukoshi.mistore.jp",
+      "official_url": "https://www.mitsukoshi.mistore.jp/hoshigaoka/shops/floor9.html",
+      "facility": {
+        "url": "https://www.mitsukoshi.mistore.jp/hoshigaoka/shops/floor9.html",
+        "screens": [
+          {
+            "name": "三越映画劇場",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ise_shintomiza",
+      "code": "ise_shintomiza",
+      "name": "伊勢 進富座",
+      "region": "三重県",
+      "prefecture": "三重県",
+      "adapter": "ise_shintomiza",
+      "base_url": "http://shintomiza.whitesnow.jp",
+      "official_url": "http://shintomiza.whitesnow.jp/jouei/index.htm",
+      "facility": {
+        "url": "http://shintomiza.whitesnow.jp/index02.html",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "xyst_wakayama",
+      "code": "theater_wakayama",
+      "name": "ジストシネマ和歌山",
+      "region": "和歌山県",
+      "prefecture": "和歌山県",
+      "adapter": "xystcinema",
+      "base_url": "https://xystcinema.com",
+      "official_url": "https://xystcinema.com/search-theater/#theater_wakayama",
+      "facility": {
+        "url": "https://xystcinema.com/theater_wakayama/",
+        "screens": [
+          {
+            "name": "シネマ1",
+            "features": []
+          },
+          {
+            "name": "シネマ2",
+            "features": []
+          },
+          {
+            "name": "シネマ3",
+            "features": []
+          },
+          {
+            "name": "シネマ4",
+            "features": []
+          },
+          {
+            "name": "シネマ5",
+            "features": []
+          },
+          {
+            "name": "シネマ6",
+            "features": []
+          },
+          {
+            "name": "シネマ7",
+            "features": []
+          },
+          {
+            "name": "シネマ8",
+            "features": []
+          },
+          {
+            "name": "シネマ9",
+            "features": []
+          },
+          {
+            "name": "シネマ10",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "xyst_gobo",
+      "code": "theater_gobou",
+      "name": "ジストシネマ御坊",
+      "region": "和歌山県",
+      "prefecture": "和歌山県",
+      "adapter": "xystcinema",
+      "base_url": "https://xystcinema.com",
+      "official_url": "https://xystcinema.com/search-theater/#theater_gobou",
+      "facility": {
+        "url": "https://xystcinema.com/theater_gobou/",
+        "screens": [
+          {
+            "name": "シネマ1",
+            "features": []
+          },
+          {
+            "name": "シネマ2",
+            "features": []
+          },
+          {
+            "name": "シネマ3",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "xyst_tanabe",
+      "code": "theater_tanabe",
+      "name": "ジストシネマ田辺",
+      "region": "和歌山県",
+      "prefecture": "和歌山県",
+      "adapter": "xystcinema",
+      "base_url": "https://xystcinema.com",
+      "official_url": "https://xystcinema.com/search-theater/#theater_tanabe",
+      "facility": {
+        "url": "https://xystcinema.com/theater_tanabe/",
+        "screens": [
+          {
+            "name": "シネマ1",
+            "features": []
+          },
+          {
+            "name": "シネマ2",
+            "features": []
+          },
+          {
+            "name": "シネマ3",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "xyst_nanki",
+      "code": "theater_nanki",
+      "name": "ジストシネマ南紀",
+      "region": "和歌山県",
+      "prefecture": "和歌山県",
+      "adapter": "xystcinema",
+      "base_url": "https://xystcinema.com",
+      "official_url": "https://xystcinema.com/search-theater/#theater_nanki",
+      "facility": {
+        "url": "https://xystcinema.com/theater_nanki/",
+        "screens": [
+          {
+            "name": "シネマ1",
+            "features": []
+          },
+          {
+            "name": "シネマ2",
+            "features": []
+          },
+          {
+            "name": "シネマ3",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema203",
+      "code": "cinema203",
+      "name": "シネマ203",
+      "region": "和歌山県",
+      "prefecture": "和歌山県",
+      "adapter": "official_link",
+      "base_url": "https://cinema203.com",
+      "official_url": "https://cinema203.com/schedule/",
+      "facility": {
+        "url": "https://cinema203.com/",
+        "screens": [
+          {
+            "name": "シネマ203",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "uplink_kyoto",
+      "code": "uplink_kyoto",
+      "name": "アップリンク京都",
+      "region": "京都府",
+      "prefecture": "京都府",
+      "adapter": "sboticket",
+      "base_url": "https://uplinkkyoto.sboticket.net",
+      "official_url": "https://kyoto.uplink.co.jp/schedule",
+      "facility": {
+        "url": "https://kyoto.uplink.co.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          },
+          {
+            "name": "スクリーン3",
+            "features": []
+          },
+          {
+            "name": "スクリーン4",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "kyoto_cinema",
+      "code": "kyoto_cinema",
+      "name": "京都シネマ",
+      "region": "京都府",
+      "prefecture": "京都府",
+      "adapter": "kyoto_cinema",
+      "base_url": "https://www.kyotocinema.jp",
+      "official_url": "https://www.kyotocinema.jp/",
+      "facility": {
+        "url": "https://www.kyotocinema.jp/",
+        "screens": [
+          {
+            "name": "シネマ1",
+            "features": []
+          },
+          {
+            "name": "シネマ2",
+            "features": []
+          },
+          {
+            "name": "シネマ3",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "demachiza",
+      "code": "demachiza",
+      "name": "出町座",
+      "region": "京都府",
+      "prefecture": "京都府",
+      "adapter": "demachiza",
+      "base_url": "https://demachiza.com",
+      "official_url": "https://demachiza.com/schedule",
+      "facility": {
+        "url": "https://demachiza.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "bunpaku_film",
+      "code": "bunpaku_film",
+      "name": "京都文化博物館フィルムシアター",
+      "region": "京都府",
+      "prefecture": "京都府",
+      "adapter": "bunpaku",
+      "base_url": "https://www.bunpaku.or.jp",
+      "official_url": "https://www.bunpaku.or.jp/exhi_film/schedule/",
+      "facility": {
+        "url": "https://www.bunpaku.or.jp/exhi_film/",
+        "screens": [
+          {
+            "name": "フィルムシアター",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "maizuru_yachiyo",
+      "code": "maizuru_yachiyo",
+      "name": "舞鶴八千代館",
+      "region": "京都府",
+      "prefecture": "京都府",
+      "adapter": "maizuru_yachiyo",
+      "base_url": "https://maizuru-yachiyo.com",
+      "official_url": "https://maizuru-yachiyo.com/schedule.html",
+      "facility": {
+        "url": "https://maizuru-yachiyo.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "fukuchiyama_cinema",
+      "code": "fukuchiyama_cinema",
+      "name": "福知山シネマ",
+      "region": "京都府",
+      "prefecture": "京都府",
+      "adapter": "official_link",
+      "base_url": "https://fukuchiyama-cinema.com",
+      "official_url": "https://fukuchiyama-cinema.com/schedule.html",
+      "facility": {
+        "url": "https://fukuchiyama-cinema.com/",
+        "screens": [
+          {
+            "name": "シネマ1",
+            "features": []
+          },
+          {
+            "name": "シネマ2",
+            "features": []
+          },
+          {
+            "name": "シネマ3",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "nanagei",
+      "code": "nanagei",
+      "name": "第七藝術劇場",
+      "region": "大阪府",
+      "prefecture": "大阪府",
+      "adapter": "nanagei_sboticket",
+      "base_url": "https://nanageitheater7.sboticket.net",
+      "official_url": "https://www.nanagei.com/",
+      "facility": {
+        "url": "https://www.nanagei.com/",
+        "screens": [
+          {
+            "name": "ナナゲイ",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "theater_seven",
+      "code": "theater7",
+      "name": "シアターセブン",
+      "region": "大阪府",
+      "prefecture": "大阪府",
+      "adapter": "nanagei_sboticket",
+      "base_url": "https://nanageitheater7.sboticket.net",
+      "official_url": "https://www.theater-seven.com/",
+      "facility": {
+        "url": "https://www.theater-seven.com/",
+        "screens": [
+          {
+            "name": "BOX I",
+            "features": []
+          },
+          {
+            "name": "BOX II",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "abeno_apollo",
+      "code": "abeno_apollo",
+      "name": "あべのアポロシネマ",
+      "region": "大阪府",
+      "prefecture": "大阪府",
+      "adapter": "official_link",
+      "base_url": "https://apollocinema.kin-ei.co.jp",
+      "official_url": "https://apollocinema.kin-ei.co.jp/theaters/abeno/",
+      "facility": {
+        "url": "https://apollocinema.kin-ei.co.jp/theaters/abeno/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          },
+          {
+            "name": "スクリーン3",
+            "features": []
+          },
+          {
+            "name": "スクリーン4",
+            "features": []
+          },
+          {
+            "name": "スクリーン5",
+            "features": []
+          },
+          {
+            "name": "スクリーン6",
+            "features": []
+          },
+          {
+            "name": "スクリーン7",
+            "features": []
+          },
+          {
+            "name": "スクリーン8",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takatsuki_alex",
+      "code": "takatsuki_alex",
+      "name": "高槻アレックスシネマ",
+      "region": "大阪府",
+      "prefecture": "大阪府",
+      "adapter": "official_link",
+      "base_url": "https://alex-cinemas.com",
+      "official_url": "https://schedule.alex-cinemas.com/schedules/005",
+      "facility": {
+        "url": "https://alex-cinemas.com/takatsuki/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          },
+          {
+            "name": "スクリーン3",
+            "features": []
+          },
+          {
+            "name": "スクリーン4",
+            "features": []
+          },
+          {
+            "name": "スクリーン5",
+            "features": []
+          },
+          {
+            "name": "スクリーン6",
+            "features": []
+          },
+          {
+            "name": "スクリーン7",
+            "features": []
+          },
+          {
+            "name": "スクリーン8",
+            "features": []
+          },
+          {
+            "name": "スクリーン9",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ogimachi_kinema",
+      "code": "ogimachi_kinema",
+      "name": "扇町キネマ",
+      "region": "大阪府",
+      "prefecture": "大阪府",
+      "adapter": "official_link",
+      "base_url": "https://omcube.jp",
+      "official_url": "https://schedule.eigaland.com/schedule?webKey=a749ee0a-ee16-4d79-89cc-12c1457c1c65",
+      "facility": {
+        "url": "https://omcube.jp/kinema/",
+        "screens": [
+          {
+            "name": "扇町キネマ",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "theater_aimyou",
+      "code": "theater_aimyou",
+      "name": "シアターエミュ (Theater Aimyou)",
+      "region": "大阪府",
+      "prefecture": "大阪府",
+      "adapter": "official_link",
+      "base_url": "https://theateraimyou.com",
+      "official_url": "https://schedule.eigaland.com/schedule?webKey=d215203a-1826-4e28-a50b-ba4a9e9358f9",
+      "facility": {
+        "url": "https://theateraimyou.com/html/",
+        "screens": [
+          {
+            "name": "シアターエミュ",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "planet_plus_one",
+      "code": "planet_plus_one",
+      "name": "プラネットプラスワン",
+      "region": "大阪府",
+      "prefecture": "大阪府",
+      "adapter": "official_link",
+      "base_url": "https://planetplusone.studio.site",
+      "official_url": "https://planetplusone.studio.site/",
+      "facility": {
+        "url": "https://planetplusone.studio.site/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cine_nouveau",
+      "code": "cine_nouveau",
+      "name": "シネ・ヌーヴォ",
+      "region": "大阪府",
+      "prefecture": "大阪府",
+      "adapter": "official_link",
+      "base_url": "https://www.cinenouveau.com",
+      "official_url": "https://www.cinenouveau.com/schedule/schedule1.html",
+      "facility": {
+        "url": "https://www.cinenouveau.com/",
+        "screens": [
+          {
+            "name": "シネ・ヌーヴォ",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cine_nouveau_x",
+      "code": "cine_nouveau_x",
+      "name": "シネ・ヌーヴォX",
+      "region": "大阪府",
+      "prefecture": "大阪府",
+      "adapter": "official_link",
+      "base_url": "https://www.cinenouveau.com",
+      "official_url": "https://www.cinenouveau.com/schedule/schedule1.html",
+      "facility": {
+        "url": "https://www.cinenouveau.com/X/cinenouveau%20X.html",
+        "screens": [
+          {
+            "name": "シネ・ヌーヴォX",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "tsukaguchi_sunsun",
+      "code": "tsukaguchi",
+      "name": "塚口サンサン劇場",
+      "region": "兵庫県",
+      "prefecture": "兵庫県",
+      "adapter": "cineticket",
+      "base_url": "https://sunsun.cineticket.jp",
+      "schedule_path_prefix": "theater/tsukaguchi",
+      "official_url": "https://www.crents-ve.co.jp/",
+      "facility": {
+        "url": "https://www.crents-ve.co.jp/",
+        "screens": [
+          {
+            "name": "シアター1",
+            "features": []
+          },
+          {
+            "name": "シアター2",
+            "features": []
+          },
+          {
+            "name": "シアター3",
+            "features": []
+          },
+          {
+            "name": "シアター4",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "motomachi_cinema",
+      "code": "motomachi_cinema",
+      "name": "元町映画館",
+      "region": "兵庫県",
+      "prefecture": "兵庫県",
+      "adapter": "motomachi_cinema",
+      "base_url": "https://www.motoei.com",
+      "official_url": "https://www.motoei.com/post_schedule",
+      "facility": {
+        "url": "https://www.motoei.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "canart_hall",
+      "code": "canart_hall",
+      "name": "カナートホール",
+      "region": "兵庫県",
+      "prefecture": "兵庫県",
+      "adapter": "canart_hall",
+      "base_url": "https://h2o-scdev.co.jp",
+      "official_url": "https://h2o-scdev.co.jp/SC/nishikobe/hall/index.html",
+      "facility": {
+        "url": "https://h2o-scdev.co.jp/SC/nishikobe/hall/index.html",
+        "screens": [
+          {
+            "name": "カナートホール",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "kobe_eiga",
+      "code": "kobe_eiga",
+      "name": "神戸映画資料館",
+      "region": "兵庫県",
+      "prefecture": "兵庫県",
+      "adapter": "kobe_eiga",
+      "base_url": "https://kobe-eiga.net",
+      "official_url": "https://kobe-eiga.net/schedule/",
+      "facility": {
+        "url": "https://kobe-eiga.net/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "pal_cinema",
+      "code": "pal_cinema",
+      "name": "パルシネマしんこうえん",
+      "region": "兵庫県",
+      "prefecture": "兵庫県",
+      "adapter": "official_link",
+      "base_url": "https://www.palcinema.net",
+      "official_url": "https://www.palcinema.net/",
+      "facility": {
+        "url": "https://www.palcinema.net/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cine_pipia",
+      "code": "cine_pipia",
+      "name": "シネ・ピピア（1・2）",
+      "region": "兵庫県",
+      "prefecture": "兵庫県",
+      "adapter": "official_link",
+      "base_url": "http://www.cinepipia.com",
+      "official_url": "http://www.cinepipia.com/schedule.htm",
+      "facility": {
+        "url": "http://www.cinepipia.com/",
+        "screens": [
+          {
+            "name": "シネ・ピピア1",
+            "features": []
+          },
+          {
+            "name": "シネ・ピピア2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "toyooka_gekijo",
+      "code": "toyooka_gekijo",
+      "name": "豊岡劇場",
+      "region": "兵庫県",
+      "prefecture": "兵庫県",
+      "adapter": "official_link",
+      "base_url": "https://toyogeki.jp",
+      "official_url": "https://toyogeki.jp/schedule/",
+      "facility": {
+        "url": "https://toyogeki.jp/",
+        "screens": [
+          {
+            "name": "大ホール",
+            "features": []
+          },
+          {
+            "name": "小ホール",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema_kobe",
+      "code": "cinema_kobe",
+      "name": "Cinema KOBE",
+      "region": "兵庫県",
+      "prefecture": "兵庫県",
+      "adapter": "official_link",
+      "base_url": "https://cinemakobe.jimdofree.com",
+      "official_url": "https://cinemakobe.jimdofree.com/",
+      "facility": {
+        "url": "https://cinemakobe.jimdofree.com/",
+        "screens": [
+          {
+            "name": "シネマ1",
+            "features": []
+          },
+          {
+            "name": "シネマ2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "sumoto_orion",
+      "code": "sumoto_orion",
+      "name": "洲本オリオン",
+      "region": "兵庫県",
+      "prefecture": "兵庫県",
+      "adapter": "official_link",
+      "base_url": "https://www.sumoto-orion.com",
+      "official_url": "https://www.sumoto-orion.com/",
+      "facility": {
+        "url": "https://www.sumoto-orion.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "plat_ako_cinema",
+      "code": "plat_ako_cinema",
+      "name": "プラット赤穂シネマ",
+      "region": "兵庫県",
+      "prefecture": "兵庫県",
+      "adapter": "official_link",
+      "base_url": "https://www.plat-ako.com",
+      "official_url": "https://www.plat-ako.com/schedule/",
+      "facility": {
+        "url": "https://www.plat-ako.com/",
+        "screens": [
+          {
+            "name": "シアター1",
+            "features": []
+          },
+          {
+            "name": "シアター2",
+            "features": []
+          },
+          {
+            "name": "シアター3",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "earth_cinemas_himeji",
+      "code": "earth_cinemas_himeji",
+      "name": "アースシネマズ姫路",
+      "region": "兵庫県",
+      "prefecture": "兵庫県",
+      "adapter": "official_link",
+      "base_url": "https://earthcinemas.co.jp",
+      "official_url": "https://earthcinemas.co.jp/",
+      "facility": {
+        "url": "https://earthcinemas.co.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          },
+          {
+            "name": "スクリーン3",
+            "features": []
+          },
+          {
+            "name": "スクリーン4",
+            "features": []
+          },
+          {
+            "name": "スクリーン5",
+            "features": []
+          },
+          {
+            "name": "スクリーン6",
+            "features": []
+          },
+          {
+            "name": "スクリーン7",
+            "features": []
+          },
+          {
+            "name": "スクリーン8",
+            "features": []
+          },
+          {
+            "name": "スクリーン9",
+            "features": []
+          },
+          {
+            "name": "スクリーン10",
+            "features": []
+          },
+          {
+            "name": "スクリーン11",
+            "features": []
+          },
+          {
+            "name": "スクリーン12",
+            "features": []
+          }
+        ]
+      }
     }
   ]
 }

@@ -181,7 +181,46 @@ var ALLOWED_CINEMA_DOMAINS = [
   "www.cine-gallery.jp",
   "kinboshicinema.com",
   "cinemae-ra.jp",
-  "joyland.jp"
+  "joyland.jp",
+  "www.starcat-ticket.com",
+  "eiga.starcat.co.jp",
+  "sunsun.cineticket.jp",
+  "www.crents-ve.co.jp",
+  "nkneu.sboticket.net",
+  "nk-neu.com",
+  "uplinkkyoto.sboticket.net",
+  "kyoto.uplink.co.jp",
+  "theatercafe.jp",
+  "xystcinema.com",
+  "nanageitheater7.sboticket.net",
+  "www.nanagei.com",
+  "www.theater-seven.com",
+  "tokai-souzou.jp",
+  "shintomiza.whitesnow.jp",
+  "www.kyotocinema.jp",
+  "demachiza.com",
+  "www.bunpaku.or.jp",
+  "maizuru-yachiyo.com",
+  "www.motoei.com",
+  "h2o-scdev.co.jp",
+  "kobe-eiga.net",
+  "www.palcinema.net",
+  "www.midland-cinema.jp",
+  "www.cinemaskhole.co.jp",
+  "www.mitsukoshi.mistore.jp",
+  "cinema203.com",
+  "fukuchiyama-cinema.com",
+  "apollocinema.kin-ei.co.jp",
+  "omcube.jp",
+  "theateraimyou.com",
+  "planetplusone.studio.site",
+  "www.cinenouveau.com",
+  "www.cinepipia.com",
+  "toyogeki.jp",
+  "cinemakobe.jimdofree.com",
+  "www.sumoto-orion.com",
+  "www.plat-ako.com",
+  "earthcinemas.co.jp"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)
@@ -194,7 +233,10 @@ var LEGACY_HTTP_CINEMA_DOMAINS = [
   "www.sengokugekijyou.com",
   "www.naganoaioiza.com",
   "www.cine-gallery.jp",
-  "cinemae-ra.jp"
+  "cinemae-ra.jp",
+  "shintomiza.whitesnow.jp",
+  "www.cinemaskhole.co.jp",
+  "www.cinepipia.com"
 ];
 
 function findChainEntry(chainId) {
