@@ -39,3 +39,21 @@
 ### 塩山シネマ
 - 所在地: 山梨県甲州市塩山上於曽1138-1
 - 後回し理由: 休館中であり、公式HP（`enzan-cinema.com` / `enzancinema.goope.jp`）もアクセス不可（名前解決不可）のため。
+
+## 神奈川県
+
+### シネコヤ（現在は `official_link` で暫定対応）
+- 所在地: 神奈川県藤沢市鵠沼海岸3-4-6
+- スケジュール取得が難しい理由: 公式HP（`https://cinekoya.com/`）が JavaScript による SPA 構成となっており、通常の HTML パースではスケジュールが取得できないため。
+
+### 横浜シネマリン（現在は `official_link` で暫定対応）
+- 所在地: 神奈川県横浜市中区長者町6-95
+- スケジュール取得が難しい理由: 公式のマンスリースケジュール（`https://cinemarine.co.jp/schedule/`）が JPG 画像で提供されており、オンライン予約ページ（`schedule.eigaland.com`）も SPA 構成のため。
+
+### CINEMA AMIGO（現在は `official_link` で暫定対応）
+- 所在地: 神奈川県逗子市新宿1-5-14
+- スケジュール取得が難しい理由: 公式スケジュールページ（`https://cinema-amigo.com/schedule/`）が PDF ファイル（`schedule.pdf`）へのリダイレクトのみでの提供となっているため。
+
+### 鎌倉市川喜多映画記念館（現在は `official_link` で暫定対応）
+- 所在地: 神奈川県鎌倉市雪ノ下2-2-12
+- スケジュール取得が難しい理由: 上映一覧ページ（`https://kamakura-kawakita.org/screening00/tobescreened/`）に直接の上映時刻一覧がなく、各企画・イベントの個別ページおよび PDF での案内となっているため。

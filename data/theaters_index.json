@@ -2387,6 +2387,72 @@
       "id": "cineyama",
       "name": "CineYama",
       "prefecture": "山梨県"
+    },
+    {
+      "chain_id": "other",
+      "id": "yokosuka_humax",
+      "name": "横須賀HUMAXシネマズ",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "atsugi_kiki",
+      "name": "あつぎのえいがかんkiki",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinecitta",
+      "name": "チネチッタ",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "odawara_cinema",
+      "name": "小田原シネマ館",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "kawasaki_ac",
+      "name": "川崎市アートセンター",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "konandai_cinesalon",
+      "name": "港南台シネサロン",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "jack_and_betty",
+      "name": "シネマ・ジャック&ベティ",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinekoya",
+      "name": "シネコヤ",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "yokohama_cinemarine",
+      "name": "横浜シネマリン",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_amigo",
+      "name": "CINEMA AMIGO",
+      "prefecture": "神奈川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "kamakura_kawakita",
+      "name": "鎌倉市川喜多映画記念館",
+      "prefecture": "神奈川県"
     }
   ]
 }

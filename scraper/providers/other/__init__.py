@@ -66,6 +66,12 @@ from .cinemavillage8 import (
     parse_cinemavillage8_period,
     parse_cinemavillage8_schedule_html,
 )
+from .cinecitta import (
+    CinecittaProvider,
+    map_cinecitta_seat_status,
+    normalize_cinecitta_screen_name,
+    parse_cinecitta_schedule_html,
+)
 from .cineticket import (
     CineticketProvider,
     map_cineticket_seat_status,
@@ -118,6 +124,19 @@ from .ina_asahiza import (
     expand_asahiza_period,
     parse_ina_asahiza_html,
 )
+from .jack_and_betty import (
+    JackAndBettyProvider,
+    parse_jack_and_betty_schedule_html,
+)
+from .kawasaki_ac import (
+    KawasakiAcProvider,
+    parse_kawasaki_ac_schedule_html,
+)
+from .konandai_cinesalon import (
+    KonandaiCinesalonProvider,
+    map_konandai_seat_status,
+    parse_konandai_cinesalon_schedule_html,
+)
 from .image_schedule import (
     ImageScheduleProvider,
     build_image_schedule_page_url,
@@ -147,6 +166,12 @@ from .morioka_lumiere import (
 from .morinokoya import (
     MorinokoyaProvider,
     parse_morinokoya_schedule_html,
+)
+from .odawara_cinema import (
+    OdawaraCinemaProvider,
+    map_odawara_seat_status,
+    normalize_odawara_screen_name,
+    parse_odawara_cinema_schedule_html,
 )
 from .official_link import (
     OFFICIAL_LINK_MESSAGE,
@@ -257,6 +282,11 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     HotoriProvider.ADAPTER_ID: HotoriProvider,
     OtayazaProvider.ADAPTER_ID: OtayazaProvider,
     CineYamaProvider.ADAPTER_ID: CineYamaProvider,
+    CinecittaProvider.ADAPTER_ID: CinecittaProvider,
+    OdawaraCinemaProvider.ADAPTER_ID: OdawaraCinemaProvider,
+    KawasakiAcProvider.ADAPTER_ID: KawasakiAcProvider,
+    KonandaiCinesalonProvider.ADAPTER_ID: KonandaiCinesalonProvider,
+    JackAndBettyProvider.ADAPTER_ID: JackAndBettyProvider,
 }
 
 
@@ -341,6 +371,7 @@ __all__ = [
     "CinemaRioneProvider",
     "CinemaTaurusProvider",
     "CinemaVillage8Provider",
+    "CinecittaProvider",
     "CineticketProvider",
     "CineYamaProvider",
     "EigalandWebProvider",
@@ -352,11 +383,15 @@ __all__ = [
     "IkspiariProvider",
     "ImageScheduleProvider",
     "InaAsahizaProvider",
+    "JackAndBettyProvider",
+    "KawasakiAcProvider",
+    "KonandaiCinesalonProvider",
     "LeCinemaQuatreProvider",
     "MaecineProvider",
     "MoriokaLumiereProvider",
     "MorinokoyaProvider",
     "OFFICIAL_LINK_MESSAGE",
+    "OdawaraCinemaProvider",
     "OfficialLinkProvider",
     "OkayaScalazaProvider",
     "OsCinemasProvider",

@@ -3867,6 +3867,303 @@
         ]
       },
       "prefecture": "山梨県"
+    },
+    {
+      "id": "yokosuka_humax",
+      "code": "yokosuka",
+      "name": "横須賀HUMAXシネマズ",
+      "region": "神奈川県",
+      "prefecture": "神奈川県",
+      "adapter": "humax",
+      "base_url": "https://humax-cinema.co.jp",
+      "official_url": "https://humax-cinema.co.jp/yokosuka/schedule/",
+      "facility": {
+        "url": "https://humax-cinema.co.jp/yokosuka/",
+        "screens": [
+          {
+            "name": "シアター1",
+            "features": []
+          },
+          {
+            "name": "シアター2",
+            "features": []
+          },
+          {
+            "name": "シアター3",
+            "features": []
+          },
+          {
+            "name": "シアター4",
+            "features": []
+          },
+          {
+            "name": "シアター5",
+            "features": []
+          },
+          {
+            "name": "シアター6",
+            "features": []
+          },
+          {
+            "name": "シアター7",
+            "features": []
+          },
+          {
+            "name": "シアター8",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "atsugi_kiki",
+      "code": "atsugi_kiki",
+      "name": "あつぎのえいがかんkiki",
+      "region": "神奈川県",
+      "prefecture": "神奈川県",
+      "adapter": "sboticket",
+      "base_url": "https://atsugikiki.sboticket.net",
+      "official_url": "https://atsuginoeigakan-kiki.com/schedule/",
+      "facility": {
+        "url": "https://atsuginoeigakan-kiki.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          },
+          {
+            "name": "スクリーン3",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinecitta",
+      "code": "cinecitta",
+      "name": "チネチッタ",
+      "region": "神奈川県",
+      "prefecture": "神奈川県",
+      "adapter": "cinecitta",
+      "base_url": "https://cinecitta.co.jp",
+      "official_url": "https://cinecitta.co.jp/schedule",
+      "facility": {
+        "url": "https://cinecitta.co.jp/about/",
+        "screens": [
+          {
+            "name": "CINE1",
+            "features": []
+          },
+          {
+            "name": "CINE2",
+            "features": []
+          },
+          {
+            "name": "CINE3",
+            "features": []
+          },
+          {
+            "name": "CINE4",
+            "features": []
+          },
+          {
+            "name": "CINE5",
+            "features": []
+          },
+          {
+            "name": "CINE6",
+            "features": []
+          },
+          {
+            "name": "CINE7",
+            "features": []
+          },
+          {
+            "name": "CINE8",
+            "features": []
+          },
+          {
+            "name": "CINE9",
+            "features": []
+          },
+          {
+            "name": "CINE10",
+            "features": []
+          },
+          {
+            "name": "CINE11",
+            "features": []
+          },
+          {
+            "name": "CINE12",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "odawara_cinema",
+      "code": "odawara_cinema",
+      "name": "小田原シネマ館",
+      "region": "神奈川県",
+      "prefecture": "神奈川県",
+      "adapter": "odawara_cinema",
+      "base_url": "https://odawara-cinema.jp",
+      "official_url": "https://odawara-cinema.jp/schedule/",
+      "facility": {
+        "url": "https://odawara-cinema.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": [],
+            "total_seats": 43,
+            "seats": {
+              "一般座席": 43
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "kawasaki_ac",
+      "code": "kawasaki_ac",
+      "name": "川崎市アートセンター",
+      "region": "神奈川県",
+      "prefecture": "神奈川県",
+      "adapter": "kawasaki_ac",
+      "base_url": "https://kawasaki-ac.jp",
+      "official_url": "https://kawasaki-ac.jp/movie/schedule/",
+      "facility": {
+        "url": "https://kawasaki-ac.jp/movie/",
+        "screens": [
+          {
+            "name": "アルテリオ映像館",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "konandai_cinesalon",
+      "code": "konandai_cinesalon",
+      "name": "港南台シネサロン",
+      "region": "神奈川県",
+      "prefecture": "神奈川県",
+      "adapter": "konandai_cinesalon",
+      "base_url": "https://www.konandai-birds.com",
+      "official_url": "https://www.konandai-birds.com/cinema/movie/contents/",
+      "facility": {
+        "url": "https://www.konandai-birds.com/cinema/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "jack_and_betty",
+      "code": "jack_and_betty",
+      "name": "シネマ・ジャック&ベティ",
+      "region": "神奈川県",
+      "prefecture": "神奈川県",
+      "adapter": "jack_and_betty",
+      "base_url": "https://www.jackandbetty.net",
+      "official_url": "https://www.jackandbetty.net/",
+      "facility": {
+        "url": "https://www.jackandbetty.net/theater.html",
+        "screens": [
+          {
+            "name": "シネマ・ジャック",
+            "features": []
+          },
+          {
+            "name": "シネマ・ベティ",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinekoya",
+      "code": "cinekoya",
+      "name": "シネコヤ",
+      "region": "神奈川県",
+      "prefecture": "神奈川県",
+      "adapter": "official_link",
+      "base_url": "https://cinekoya.com",
+      "official_url": "https://cinekoya.com/",
+      "facility": {
+        "url": "https://cinekoya.com/",
+        "screens": [
+          {
+            "name": "シアター",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "yokohama_cinemarine",
+      "code": "yokohama_cinemarine",
+      "name": "横浜シネマリン",
+      "region": "神奈川県",
+      "prefecture": "神奈川県",
+      "adapter": "official_link",
+      "base_url": "https://cinemarine.co.jp",
+      "official_url": "https://cinemarine.co.jp/schedule/",
+      "facility": {
+        "url": "https://cinemarine.co.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema_amigo",
+      "code": "cinema_amigo",
+      "name": "CINEMA AMIGO",
+      "region": "神奈川県",
+      "prefecture": "神奈川県",
+      "adapter": "official_link",
+      "base_url": "https://cinema-amigo.com",
+      "official_url": "https://cinema-amigo.com/schedule/",
+      "facility": {
+        "url": "https://cinema-amigo.com/",
+        "screens": [
+          {
+            "name": "シアター",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "kamakura_kawakita",
+      "code": "kamakura_kawakita",
+      "name": "鎌倉市川喜多映画記念館",
+      "region": "神奈川県",
+      "prefecture": "神奈川県",
+      "adapter": "official_link",
+      "base_url": "https://kamakura-kawakita.org",
+      "official_url": "https://kamakura-kawakita.org/screening00/tobescreened/",
+      "facility": {
+        "url": "https://kamakura-kawakita.org/",
+        "screens": [
+          {
+            "name": "映像資料室",
+            "features": []
+          }
+        ]
+      }
     }
   ]
 }

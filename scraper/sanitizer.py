@@ -140,6 +140,17 @@ ALLOWED_DOMAINS: Set[str] = {
     "otayatomos.jp",
     "www.cineyama.com",
     "cineyama.com",
+    "atsugikiki.sboticket.net",
+    "atsuginoeigakan-kiki.com",
+    "cinecitta.co.jp",
+    "odawara-cinema.jp",
+    "kawasaki-ac.jp",
+    "www.konandai-birds.com",
+    "www.jackandbetty.net",
+    "cinekoya.com",
+    "cinemarine.co.jp",
+    "cinema-amigo.com",
+    "kamakura-kawakita.org",
 }
 
 # 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)
