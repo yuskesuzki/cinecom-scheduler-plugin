@@ -29,6 +29,10 @@ from .chugeki import (
     parse_chugeki_schedule_html,
     validate_chugeki_booking_url,
 )
+from .cinema5 import (
+    Cinema5Provider,
+    parse_cinema5_schedule_html,
+)
 from .cine_monde import (
     CineMondeProvider,
     parse_cine_monde_schedule_html,
@@ -133,6 +137,30 @@ from .hall_soleil import (
     HallSoleilProvider,
     find_hall_soleil_timetable_url,
     parse_hall_soleil_schedule_html,
+)
+from .hondo_daiichi import (
+    HondoDaiichiProvider,
+    parse_hondo_daiichi_schedule_html,
+)
+from .kbc_cinema import (
+    KbcCinemaProvider,
+    parse_kbc_cinema_schedule_html,
+)
+from .kinema_lantern import (
+    KinemaLanternProvider,
+    parse_kinema_lantern_schedule_html,
+)
+from .nagasaki_central import (
+    NagasakiCentralProvider,
+    parse_nagasaki_central_schedule_html,
+)
+from .theater_ciema import (
+    TheaterCiemaProvider,
+    parse_theater_ciema_schedule_html,
+)
+from .theater_enya import (
+    TheaterEnyaProvider,
+    parse_theater_enya_schedule_html,
 )
 from .google_calendar_ical import (
     GoogleCalendarIcalProvider,
@@ -417,6 +445,13 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     YcamProvider.ADAPTER_ID: YcamProvider,
     UfotableCinemaProvider.ADAPTER_ID: UfotableCinemaProvider,
     HallSoleilProvider.ADAPTER_ID: HallSoleilProvider,
+    KbcCinemaProvider.ADAPTER_ID: KbcCinemaProvider,
+    TheaterCiemaProvider.ADAPTER_ID: TheaterCiemaProvider,
+    TheaterEnyaProvider.ADAPTER_ID: TheaterEnyaProvider,
+    NagasakiCentralProvider.ADAPTER_ID: NagasakiCentralProvider,
+    HondoDaiichiProvider.ADAPTER_ID: HondoDaiichiProvider,
+    KinemaLanternProvider.ADAPTER_ID: KinemaLanternProvider,
+    Cinema5Provider.ADAPTER_ID: Cinema5Provider,
 }
 
 
@@ -625,4 +660,18 @@ __all__ = [
     "HallSoleilProvider",
     "find_hall_soleil_timetable_url",
     "parse_hall_soleil_schedule_html",
+    "KbcCinemaProvider",
+    "parse_kbc_cinema_schedule_html",
+    "TheaterCiemaProvider",
+    "parse_theater_ciema_schedule_html",
+    "TheaterEnyaProvider",
+    "parse_theater_enya_schedule_html",
+    "NagasakiCentralProvider",
+    "parse_nagasaki_central_schedule_html",
+    "HondoDaiichiProvider",
+    "parse_hondo_daiichi_schedule_html",
+    "KinemaLanternProvider",
+    "parse_kinema_lantern_schedule_html",
+    "Cinema5Provider",
+    "parse_cinema5_schedule_html",
 ]

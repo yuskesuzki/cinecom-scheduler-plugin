@@ -2957,6 +2957,210 @@
       "id": "daishin_gekijo",
       "name": "大心劇場",
       "prefecture": "高知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "kbc_cinema",
+      "name": "KBCシネマ1・2",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "central_cinema_omuta",
+      "name": "セントラルシネマ大牟田",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "kokura_showakan",
+      "name": "小倉昭和館",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "okawa_cinema_hall",
+      "name": "大川シネマホール",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "fukuoka_cinela",
+      "name": "福岡市総合図書館 映像ホール・シネラ",
+      "prefecture": "福岡県"
+    },
+    {
+      "chain_id": "other",
+      "id": "theater_ciema",
+      "name": "シアター・シエマ",
+      "prefecture": "佐賀県"
+    },
+    {
+      "chain_id": "other",
+      "id": "theater_enya",
+      "name": "THEATER ENYA",
+      "prefecture": "佐賀県"
+    },
+    {
+      "chain_id": "other",
+      "id": "sasebo_cinema_box_taiyo",
+      "name": "佐世保シネマボックス太陽",
+      "prefecture": "長崎県"
+    },
+    {
+      "chain_id": "other",
+      "id": "nagasaki_central",
+      "name": "長崎セントラル劇場",
+      "prefecture": "長崎県"
+    },
+    {
+      "chain_id": "other",
+      "id": "hondo_daiichi",
+      "name": "本渡第一映劇",
+      "prefecture": "熊本県"
+    },
+    {
+      "chain_id": "other",
+      "id": "kinema_lantern",
+      "name": "キネマランタン",
+      "prefecture": "熊本県"
+    },
+    {
+      "chain_id": "other",
+      "id": "denkikan",
+      "name": "Denkikan",
+      "prefecture": "熊本県"
+    },
+    {
+      "chain_id": "other",
+      "id": "central_cinema_sanko",
+      "name": "セントラルシネマ三光",
+      "prefecture": "大分県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema5",
+      "name": "シネマ5 / シネマ5bis",
+      "prefecture": "大分県"
+    },
+    {
+      "chain_id": "other",
+      "id": "beppu_bluebird",
+      "name": "別府ブルーバード劇場",
+      "prefecture": "大分県"
+    },
+    {
+      "chain_id": "other",
+      "id": "hita_liberte",
+      "name": "日田シネマテーク・リベルテ",
+      "prefecture": "大分県"
+    },
+    {
+      "chain_id": "other",
+      "id": "tamatsu_totenko",
+      "name": "玉津東天紅",
+      "prefecture": "大分県"
+    },
+    {
+      "chain_id": "other",
+      "id": "central_cinema_miyazaki",
+      "name": "セントラルシネマ宮崎",
+      "prefecture": "宮崎県"
+    },
+    {
+      "chain_id": "other",
+      "id": "wonder_attic_cinema",
+      "name": "ワンダーアティックシネマ",
+      "prefecture": "宮崎県"
+    },
+    {
+      "chain_id": "other",
+      "id": "miyazaki_kinema",
+      "name": "宮崎キネマ館",
+      "prefecture": "宮崎県"
+    },
+    {
+      "chain_id": "other",
+      "id": "tenpara",
+      "name": "天文館シネマパラダイス",
+      "prefecture": "鹿児島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "gardens_cinema",
+      "name": "ガーデンズシネマ",
+      "prefecture": "鹿児島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "rina_theater",
+      "name": "リナシアター",
+      "prefecture": "鹿児島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_panic_amami",
+      "name": "ブックス十番館シネマパニック",
+      "prefecture": "鹿児島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "star_cinema_q",
+      "name": "シネマQ",
+      "prefecture": "沖縄県"
+    },
+    {
+      "chain_id": "other",
+      "id": "star_cinema_rycom",
+      "name": "シネマライカム",
+      "prefecture": "沖縄県"
+    },
+    {
+      "chain_id": "other",
+      "id": "star_mihama7plex",
+      "name": "ミハマ7プレックス",
+      "prefecture": "沖縄県"
+    },
+    {
+      "chain_id": "other",
+      "id": "star_southern_plex",
+      "name": "サザンプレックス",
+      "prefecture": "沖縄県"
+    },
+    {
+      "chain_id": "other",
+      "id": "star_cinema_palette",
+      "name": "シネマパレット",
+      "prefecture": "沖縄県"
+    },
+    {
+      "chain_id": "other",
+      "id": "star_cinema_plazahouse",
+      "name": "シネマプラザハウス",
+      "prefecture": "沖縄県"
+    },
+    {
+      "chain_id": "other",
+      "id": "faminchu_theater",
+      "name": "ファミンチュシアター",
+      "prefecture": "沖縄県"
+    },
+    {
+      "chain_id": "other",
+      "id": "sakurazaka_theater",
+      "name": "桜坂劇場",
+      "prefecture": "沖縄県"
+    },
+    {
+      "chain_id": "other",
+      "id": "theater_donut",
+      "name": "シアタードーナツ・オキナワ",
+      "prefecture": "沖縄県"
+    },
+    {
+      "chain_id": "other",
+      "id": "panipani_cinema",
+      "name": "南の島パニパニシネマ",
+      "prefecture": "沖縄県"
     }
   ]
 }

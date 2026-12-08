@@ -43647,6 +43647,989 @@
               }
             ]
           }
+        },
+        {
+          "id": "kbc_cinema",
+          "code": "kbc_cinema",
+          "name": "KBCシネマ1・2",
+          "region": "福岡県",
+          "prefecture": "福岡県",
+          "adapter": "kbc_cinema",
+          "base_url": "https://kbc-cinema.com",
+          "official_url": "https://kbc-cinema.com/pages/schedule",
+          "facility": {
+            "url": "https://kbc-cinema.com/",
+            "screens": [
+              {
+                "name": "シネマ1",
+                "features": []
+              },
+              {
+                "name": "シネマ2",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "central_cinema_omuta",
+          "code": "central_cinema_omuta",
+          "name": "セントラルシネマ大牟田",
+          "region": "福岡県",
+          "prefecture": "福岡県",
+          "adapter": "official_link",
+          "base_url": "https://reserve.smart-theater.com",
+          "official_url": "https://reserve.smart-theater.com/projects/centralcinema-production?theaterBranchCode=001",
+          "facility": {
+            "url": "https://www.mcc-9.jp/omuta/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              },
+              {
+                "name": "スクリーン4",
+                "features": []
+              },
+              {
+                "name": "スクリーン5",
+                "features": []
+              },
+              {
+                "name": "スクリーン6",
+                "features": []
+              },
+              {
+                "name": "スクリーン7",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "kokura_showakan",
+          "code": "kokura_showakan",
+          "name": "小倉昭和館",
+          "region": "福岡県",
+          "prefecture": "福岡県",
+          "adapter": "official_link",
+          "base_url": "https://kokura-showakan.co.jp",
+          "official_url": "https://kokura-showakan.co.jp/schedule/",
+          "facility": {
+            "url": "https://kokura-showakan.co.jp/",
+            "screens": [
+              {
+                "name": "1号館",
+                "features": []
+              },
+              {
+                "name": "2号館",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "okawa_cinema_hall",
+          "code": "okawa_cinema_hall",
+          "name": "大川シネマホール",
+          "region": "福岡県",
+          "prefecture": "福岡県",
+          "adapter": "official_link",
+          "base_url": "https://cinema.okawa-kouryuplaza.jp",
+          "official_url": "https://cinema.okawa-kouryuplaza.jp/calendar/",
+          "facility": {
+            "url": "https://cinema.okawa-kouryuplaza.jp/",
+            "screens": [
+              {
+                "name": "大川シネマホール",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "fukuoka_cinela",
+          "code": "fukuoka_cinela",
+          "name": "福岡市総合図書館 映像ホール・シネラ",
+          "region": "福岡県",
+          "prefecture": "福岡県",
+          "adapter": "official_link",
+          "base_url": "https://toshokan.city.fukuoka.lg.jp",
+          "official_url": "https://toshokan.city.fukuoka.lg.jp/cinela/schedules/",
+          "facility": {
+            "url": "https://toshokan.city.fukuoka.lg.jp/cinela/",
+            "screens": [
+              {
+                "name": "映像ホール・シネラ",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "theater_ciema",
+          "code": "theater_ciema",
+          "name": "シアター・シエマ",
+          "region": "佐賀県",
+          "prefecture": "佐賀県",
+          "adapter": "theater_ciema",
+          "base_url": "http://ciema.info",
+          "official_url": "http://ciema.info/",
+          "facility": {
+            "url": "http://ciema.info/",
+            "screens": [
+              {
+                "name": "シアター1",
+                "features": []
+              },
+              {
+                "name": "シアター2",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "theater_enya",
+          "code": "theater_enya",
+          "name": "THEATER ENYA",
+          "region": "佐賀県",
+          "prefecture": "佐賀県",
+          "adapter": "theater_enya",
+          "base_url": "https://theater-enya.com",
+          "official_url": "https://theater-enya.com/schedule",
+          "facility": {
+            "url": "https://theater-enya.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "sasebo_cinema_box_taiyo",
+          "code": "sasebo",
+          "name": "佐世保シネマボックス太陽",
+          "region": "長崎県",
+          "prefecture": "長崎県",
+          "adapter": "cineticket",
+          "base_url": "https://cinema-taiyo.cineticket.jp",
+          "schedule_path_prefix": "theater/sasebo",
+          "official_url": "https://www.cinema-taiyo.co.jp/",
+          "facility": {
+            "url": "https://www.cinema-taiyo.co.jp/",
+            "screens": [
+              {
+                "name": "シアター1",
+                "features": []
+              },
+              {
+                "name": "シアター2",
+                "features": []
+              },
+              {
+                "name": "シアター3",
+                "features": []
+              },
+              {
+                "name": "シアター4",
+                "features": []
+              },
+              {
+                "name": "シアター5",
+                "features": []
+              },
+              {
+                "name": "シアター6",
+                "features": []
+              },
+              {
+                "name": "シアター7",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "nagasaki_central",
+          "code": "nagasaki_central",
+          "name": "長崎セントラル劇場",
+          "region": "長崎県",
+          "prefecture": "長崎県",
+          "adapter": "nagasaki_central",
+          "base_url": "https://cinema-central.com",
+          "official_url": "https://cinema-central.com/",
+          "facility": {
+            "url": "https://cinema-central.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "hondo_daiichi",
+          "code": "hondo_daiichi",
+          "name": "本渡第一映劇",
+          "region": "熊本県",
+          "prefecture": "熊本県",
+          "adapter": "hondo_daiichi",
+          "base_url": "https://daiichieigeki.com",
+          "official_url": "https://daiichieigeki.com/schedule/",
+          "facility": {
+            "url": "https://daiichieigeki.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "kinema_lantern",
+          "code": "kinema_lantern",
+          "name": "キネマランタン",
+          "region": "熊本県",
+          "prefecture": "熊本県",
+          "adapter": "kinema_lantern",
+          "base_url": "https://kinema-lantern.com",
+          "official_url": "https://kinema-lantern.com/",
+          "facility": {
+            "url": "https://kinema-lantern.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "denkikan",
+          "code": "denkikan",
+          "name": "Denkikan",
+          "region": "熊本県",
+          "prefecture": "熊本県",
+          "adapter": "official_link",
+          "base_url": "https://www.denkikan.com",
+          "official_url": "https://www.denkikan.com/",
+          "facility": {
+            "url": "https://www.denkikan.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "central_cinema_sanko",
+          "code": "sanko",
+          "name": "セントラルシネマ三光",
+          "region": "大分県",
+          "prefecture": "大分県",
+          "adapter": "cineticket",
+          "base_url": "https://central.cineticket.jp",
+          "schedule_path_prefix": "sk/theater/sanko",
+          "official_url": "https://www.mcc-9.jp/sanko/",
+          "facility": {
+            "url": "https://www.mcc-9.jp/sanko/",
+            "screens": [
+              {
+                "name": "シネマ1",
+                "features": []
+              },
+              {
+                "name": "シネマ2",
+                "features": []
+              },
+              {
+                "name": "シネマ3",
+                "features": []
+              },
+              {
+                "name": "シネマ4",
+                "features": []
+              },
+              {
+                "name": "シネマ5",
+                "features": []
+              },
+              {
+                "name": "シネマ6",
+                "features": []
+              },
+              {
+                "name": "シネマ7",
+                "features": []
+              },
+              {
+                "name": "シネマ8",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "cinema5",
+          "code": "cinema5",
+          "name": "シネマ5 / シネマ5bis",
+          "region": "大分県",
+          "prefecture": "大分県",
+          "adapter": "cinema5",
+          "base_url": "https://www.cinema5.gr.jp",
+          "official_url": "https://www.cinema5.gr.jp/index.html#01",
+          "facility": {
+            "url": "https://www.cinema5.gr.jp/",
+            "screens": [
+              {
+                "name": "シネマ5",
+                "features": []
+              },
+              {
+                "name": "シネマ5bis",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "beppu_bluebird",
+          "code": "beppu_bluebird",
+          "name": "別府ブルーバード劇場",
+          "region": "大分県",
+          "prefecture": "大分県",
+          "adapter": "official_link",
+          "base_url": "https://www.beppu-bluebird.info",
+          "official_url": "https://www.beppu-bluebird.info/category/schedule/",
+          "facility": {
+            "url": "https://www.beppu-bluebird.info/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "hita_liberte",
+          "code": "hita_liberte",
+          "name": "日田シネマテーク・リベルテ",
+          "region": "大分県",
+          "prefecture": "大分県",
+          "adapter": "official_link",
+          "base_url": "http://liberte.main.jp",
+          "official_url": "http://liberte.main.jp/",
+          "facility": {
+            "url": "http://liberte.main.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "tamatsu_totenko",
+          "code": "tamatsu_totenko",
+          "name": "玉津東天紅",
+          "region": "大分県",
+          "prefecture": "大分県",
+          "adapter": "official_link",
+          "base_url": "https://www.city.bungotakada.oita.jp",
+          "official_url": "https://www.city.bungotakada.oita.jp/site/showanomachi/1332.html",
+          "facility": {
+            "url": "https://www.city.bungotakada.oita.jp/site/showanomachi/1332.html",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "central_cinema_miyazaki",
+          "code": "miyazaki",
+          "name": "セントラルシネマ宮崎",
+          "region": "宮崎県",
+          "prefecture": "宮崎県",
+          "adapter": "cineticket",
+          "base_url": "https://central.cineticket.jp",
+          "schedule_path_prefix": "mz/theater/miyazaki",
+          "official_url": "https://www.mcc-9.jp/miyazaki/",
+          "facility": {
+            "url": "https://www.mcc-9.jp/miyazaki/",
+            "screens": [
+              {
+                "name": "シネマ1",
+                "features": []
+              },
+              {
+                "name": "シネマ2",
+                "features": []
+              },
+              {
+                "name": "シネマ3",
+                "features": []
+              },
+              {
+                "name": "シネマ4",
+                "features": []
+              },
+              {
+                "name": "シネマ5",
+                "features": []
+              },
+              {
+                "name": "シネマ6",
+                "features": []
+              },
+              {
+                "name": "シネマ7",
+                "features": []
+              },
+              {
+                "name": "シネマ8",
+                "features": []
+              },
+              {
+                "name": "シネマ9",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "wonder_attic_cinema",
+          "code": "wonder",
+          "name": "ワンダーアティックシネマ",
+          "region": "宮崎県",
+          "prefecture": "宮崎県",
+          "adapter": "cineticket",
+          "base_url": "https://central.cineticket.jp",
+          "schedule_path_prefix": "wa/theater/wonder",
+          "official_url": "https://www.mcc-9.jp/wonder-attic-cinema",
+          "facility": {
+            "url": "https://www.mcc-9.jp/wonder-attic-cinema",
+            "screens": [
+              {
+                "name": "シネマ1",
+                "features": []
+              },
+              {
+                "name": "シネマ2",
+                "features": []
+              },
+              {
+                "name": "シネマ3",
+                "features": []
+              },
+              {
+                "name": "シネマ4",
+                "features": []
+              },
+              {
+                "name": "シネマ5",
+                "features": []
+              },
+              {
+                "name": "シネマ6",
+                "features": []
+              },
+              {
+                "name": "シネマ7",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "miyazaki_kinema",
+          "code": "miyazaki_kinema",
+          "name": "宮崎キネマ館",
+          "region": "宮崎県",
+          "prefecture": "宮崎県",
+          "adapter": "official_link",
+          "base_url": "https://www.bunkahonpo.or.jp",
+          "official_url": "https://www.bunkahonpo.or.jp/cinema/time.htm",
+          "facility": {
+            "url": "https://www.bunkahonpo.or.jp/cinema/",
+            "screens": [
+              {
+                "name": "キネマ1",
+                "features": []
+              },
+              {
+                "name": "キネマ2",
+                "features": []
+              },
+              {
+                "name": "キネマ3",
+                "features": []
+              },
+              {
+                "name": "キネマ4",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "tenpara",
+          "code": "tenmonkan",
+          "name": "天文館シネマパラダイス",
+          "region": "鹿児島県",
+          "prefecture": "鹿児島県",
+          "adapter": "cineticket",
+          "base_url": "https://tenpara.cineticket.jp",
+          "schedule_path_prefix": "theater/tenmonkan",
+          "official_url": "https://tenpara.com/",
+          "facility": {
+            "url": "https://tenpara.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              },
+              {
+                "name": "スクリーン4",
+                "features": []
+              },
+              {
+                "name": "スクリーン5",
+                "features": []
+              },
+              {
+                "name": "スクリーン6",
+                "features": []
+              },
+              {
+                "name": "スクリーン7",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "gardens_cinema",
+          "code": "gardens_cinema",
+          "name": "ガーデンズシネマ",
+          "region": "鹿児島県",
+          "prefecture": "鹿児島県",
+          "adapter": "official_link",
+          "base_url": "https://kagocine.net",
+          "official_url": "https://kagocine.net/topics/weekly-timeschedule",
+          "facility": {
+            "url": "https://kagocine.net/",
+            "screens": [
+              {
+                "name": "ガーデンズシネマ",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "rina_theater",
+          "code": "rina_theater",
+          "name": "リナシアター",
+          "region": "鹿児島県",
+          "prefecture": "鹿児島県",
+          "adapter": "official_link",
+          "base_url": "https://www.kanoyashimin.jp",
+          "official_url": "https://www.kanoyashimin.jp/cinema/",
+          "facility": {
+            "url": "https://www.kanoyashimin.jp/cinema/",
+            "screens": [
+              {
+                "name": "リナシアター",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "cinema_panic_amami",
+          "code": "cinema_panic_amami",
+          "name": "ブックス十番館シネマパニック",
+          "region": "鹿児島県",
+          "prefecture": "鹿児島県",
+          "adapter": "official_link",
+          "base_url": "https://10bankanplus1.wixsite.com",
+          "official_url": "https://10bankanplus1.wixsite.com/books10bankan/blank",
+          "facility": {
+            "url": "https://10bankanplus1.wixsite.com/books10bankan/blank",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "star_cinema_q",
+          "code": "star_cinema_q",
+          "name": "シネマQ",
+          "region": "沖縄県",
+          "prefecture": "沖縄県",
+          "adapter": "official_link",
+          "base_url": "https://startheaters.jp",
+          "official_url": "https://startheaters.jp/",
+          "facility": {
+            "url": "https://startheaters.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              },
+              {
+                "name": "スクリーン4",
+                "features": []
+              },
+              {
+                "name": "スクリーン5",
+                "features": []
+              },
+              {
+                "name": "スクリーン6",
+                "features": []
+              },
+              {
+                "name": "スクリーン7",
+                "features": []
+              },
+              {
+                "name": "スクリーン8",
+                "features": []
+              },
+              {
+                "name": "スクリーン9",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "star_cinema_rycom",
+          "code": "star_cinema_rycom",
+          "name": "シネマライカム",
+          "region": "沖縄県",
+          "prefecture": "沖縄県",
+          "adapter": "official_link",
+          "base_url": "https://startheaters.jp",
+          "official_url": "https://startheaters.jp/",
+          "facility": {
+            "url": "https://startheaters.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              },
+              {
+                "name": "スクリーン4",
+                "features": []
+              },
+              {
+                "name": "スクリーン5",
+                "features": []
+              },
+              {
+                "name": "スクリーン6",
+                "features": []
+              },
+              {
+                "name": "スクリーン7",
+                "features": []
+              },
+              {
+                "name": "スクリーン8",
+                "features": []
+              },
+              {
+                "name": "スクリーン9",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "star_mihama7plex",
+          "code": "star_mihama7plex",
+          "name": "ミハマ7プレックス",
+          "region": "沖縄県",
+          "prefecture": "沖縄県",
+          "adapter": "official_link",
+          "base_url": "https://startheaters.jp",
+          "official_url": "https://startheaters.jp/",
+          "facility": {
+            "url": "https://startheaters.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              },
+              {
+                "name": "スクリーン4",
+                "features": []
+              },
+              {
+                "name": "スクリーン5",
+                "features": []
+              },
+              {
+                "name": "スクリーン6",
+                "features": []
+              },
+              {
+                "name": "スクリーン7",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "star_southern_plex",
+          "code": "star_southern_plex",
+          "name": "サザンプレックス",
+          "region": "沖縄県",
+          "prefecture": "沖縄県",
+          "adapter": "official_link",
+          "base_url": "https://startheaters.jp",
+          "official_url": "https://startheaters.jp/",
+          "facility": {
+            "url": "https://startheaters.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              },
+              {
+                "name": "スクリーン3",
+                "features": []
+              },
+              {
+                "name": "スクリーン4",
+                "features": []
+              },
+              {
+                "name": "スクリーン5",
+                "features": []
+              },
+              {
+                "name": "スクリーン6",
+                "features": []
+              },
+              {
+                "name": "スクリーン7",
+                "features": []
+              },
+              {
+                "name": "スクリーン8",
+                "features": []
+              },
+              {
+                "name": "スクリーン9",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "star_cinema_palette",
+          "code": "star_cinema_palette",
+          "name": "シネマパレット",
+          "region": "沖縄県",
+          "prefecture": "沖縄県",
+          "adapter": "official_link",
+          "base_url": "https://startheaters.jp",
+          "official_url": "https://startheaters.jp/",
+          "facility": {
+            "url": "https://startheaters.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "star_cinema_plazahouse",
+          "code": "star_cinema_plazahouse",
+          "name": "シネマプラザハウス",
+          "region": "沖縄県",
+          "prefecture": "沖縄県",
+          "adapter": "official_link",
+          "base_url": "https://startheaters.jp",
+          "official_url": "https://startheaters.jp/",
+          "facility": {
+            "url": "https://startheaters.jp/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              },
+              {
+                "name": "スクリーン2",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "faminchu_theater",
+          "code": "faminchu_theater",
+          "name": "ファミンチュシアター",
+          "region": "沖縄県",
+          "prefecture": "沖縄県",
+          "adapter": "official_link",
+          "base_url": "https://tabinchu-cinema.com",
+          "official_url": "https://tabinchu-cinema.com/",
+          "facility": {
+            "url": "https://tabinchu-cinema.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "sakurazaka_theater",
+          "code": "sakurazaka_theater",
+          "name": "桜坂劇場",
+          "region": "沖縄県",
+          "prefecture": "沖縄県",
+          "adapter": "official_link",
+          "base_url": "https://sakura-zaka.com",
+          "official_url": "https://sakura-zaka.com/?page_id=8575",
+          "facility": {
+            "url": "https://sakura-zaka.com/",
+            "screens": [
+              {
+                "name": "ホールA",
+                "features": []
+              },
+              {
+                "name": "ホールB",
+                "features": []
+              },
+              {
+                "name": "ホールC",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "theater_donut",
+          "code": "theater_donut",
+          "name": "シアタードーナツ・オキナワ",
+          "region": "沖縄県",
+          "prefecture": "沖縄県",
+          "adapter": "official_link",
+          "base_url": "https://theater-donut.com",
+          "official_url": "https://theater-donut.com/",
+          "facility": {
+            "url": "https://theater-donut.com/",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
+        },
+        {
+          "id": "panipani_cinema",
+          "code": "panipani_cinema",
+          "name": "南の島パニパニシネマ",
+          "region": "沖縄県",
+          "prefecture": "沖縄県",
+          "adapter": "official_link",
+          "base_url": "https://www.just.st",
+          "official_url": "https://www.just.st/?in=303626",
+          "facility": {
+            "url": "https://www.just.st/?in=303626",
+            "screens": [
+              {
+                "name": "スクリーン1",
+                "features": []
+              }
+            ]
+          }
         }
       ]
     }
