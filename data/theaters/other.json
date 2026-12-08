@@ -6317,6 +6317,109 @@
           }
         ]
       }
+    },
+    {
+      "id": "ufotable_cinema",
+      "code": "ufotable_cinema",
+      "name": "ufotable CINEMA",
+      "region": "徳島県",
+      "prefecture": "徳島県",
+      "adapter": "ufotable_cinema",
+      "base_url": "https://www.ufotable.com",
+      "official_url": "https://www.ufotable.com/cinema/schedule.html",
+      "facility": {
+        "url": "https://www.ufotable.com/cinema/",
+        "screens": [
+          {
+            "name": "シアター1",
+            "features": []
+          },
+          {
+            "name": "シアター2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "hall_soleil",
+      "code": "hall_soleil",
+      "name": "ホール・ソレイユ ／ ソレイユ・2",
+      "region": "香川県",
+      "prefecture": "香川県",
+      "adapter": "hall_soleil",
+      "base_url": "https://kagawa-soleil.co.jp",
+      "official_url": "https://kagawa-soleil.co.jp/timetable",
+      "facility": {
+        "url": "https://kagawa-soleil.co.jp/",
+        "screens": [
+          {
+            "name": "ホール・ソレイユ(4F)",
+            "features": []
+          },
+          {
+            "name": "ソレイユ・2(地下)",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "kinema_m",
+      "code": "kinema_m",
+      "name": "キネマM（キネマミュージアム）",
+      "region": "高知県",
+      "prefecture": "高知県",
+      "adapter": "official_link",
+      "base_url": "https://www.kinemam.com",
+      "official_url": "https://www.kinemam.com/movie",
+      "facility": {
+        "url": "https://www.kinemam.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "tosapic_theater",
+      "code": "tosapic_theater",
+      "name": "とさぴくシアター",
+      "region": "高知県",
+      "prefecture": "高知県",
+      "adapter": "official_link",
+      "base_url": "https://cinema-shikoku.com",
+      "official_url": "https://cinema-shikoku.com/?cat=25",
+      "facility": {
+        "url": "https://cinema-shikoku.com/?page_id=4101",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "daishin_gekijo",
+      "code": "daishin_gekijo",
+      "name": "大心劇場",
+      "region": "高知県",
+      "prefecture": "高知県",
+      "adapter": "official_link",
+      "base_url": "http://wwwc.pikara.ne.jp",
+      "official_url": "http://wwwc.pikara.ne.jp/mamedenkyu/",
+      "facility": {
+        "url": "http://wwwc.pikara.ne.jp/mamedenkyu/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
     }
   ]
 }

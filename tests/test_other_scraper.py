@@ -33,6 +33,7 @@ from scraper.providers.other import (
     FukuiMetroProvider,
     GinseeProvider,
     GoogleCalendarIcalProvider,
+    HallSoleilProvider,
     HikoneVivacityProvider,
     HotoriProvider,
     HumaxProvider,
@@ -75,6 +76,7 @@ from scraper.providers.other import (
     TheatreCinqProvider,
     TochikoProvider,
     TokaiSouzouProvider,
+    UfotableCinemaProvider,
     XystCinemaProvider,
     YcamProvider,
     build_cinemadict_info_url,
@@ -4829,6 +4831,41 @@ class TestKinkiAndAichiTheaters(unittest.TestCase):
             self.assertTrue(resp.schedule_source_url)
             self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
 
+    def test_shikoku_html_and_official_link_theaters(self):
+        ufo_html = """
+        <div class="scheduledate"><ul><li><a href="schedule.html">12/7(月)～12/10(木)</a></li></ul></div>
+        <table class="type1">
+          <thead><tr><th><a href="title/mahoyo.html">魔法使いの夜</a></th></tr></thead>
+          <tbody><tr><td class="theater">シアター1</td><td class="start">10：20<br><div class="end">～12：35</div></td></tr></tbody>
+        </table>
+        """
+        sol_idx = '<a href="https://kagawa-soleil.co.jp/36080">12/4(金)～12/10(木) 上映時間早見表</a>'
+        sol_post = """
+        <table><tbody>
+          <tr><td><strong>ホール・ソレイユ(4F)</strong></td><td><strong>ソレイユ・2(地下)</strong></td></tr>
+          <tr><td><a href="https://kagawa-soleil.co.jp/35611">本当にあった話（の話）</a> (本編120分)</td><td>ちっぽけな僕の、おおきな世界 (本編131分)</td></tr>
+          <tr><td>①10:00～12:12</td><td>①9:30～11:49</td></tr>
+        </tbody></table>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(UfotableCinemaProvider, "_fetch_html", return_value=ufo_html):
+            res = provider.fetch_movies("ufotable_cinema", date(2026, 12, 8))
+            self.assertEqual(res[0].movie_title, "魔法使いの夜")
+            self.assertEqual(res[0].screenings[0].screen_name, "シアター1")
+            self.assertEqual(res[0].screenings[0].start_time, "10:20")
+            self.assertEqual(res[0].screenings[0].end_time, "12:35")
+        with patch.object(HallSoleilProvider, "_fetch_html", side_effect=[sol_idx, sol_post]):
+            res = provider.fetch_movies("hall_soleil", date(2026, 12, 8))
+            self.assertEqual(len(res), 2)
+            self.assertEqual(res[0].screenings[0].start_time, "09:30")
+            self.assertEqual(res[1].screenings[0].start_time, "10:00")
+
+        for tid in ("kinema_m", "tosapic_theater", "daishin_gekijo"):
+            resp = provider.get_schedule_response(tid, date(2026, 12, 8))
+            self.assertEqual(resp.movies, [])
+            self.assertTrue(resp.schedule_source_url)
+            self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
+
     def test_chugoku_html_providers(self):
         merpa_html = """
         <p class="wp-block-paragraph"><strong><span class="swl-fz u-fz-l">戦場のボヘミアン</span></strong></p>
@@ -4910,6 +4947,41 @@ class TestKinkiAndAichiTheaters(unittest.TestCase):
             "cinema_square7", "cinema_nouvelle",
         ):
             resp = provider.get_schedule_response(tid, date(2026, 12, 9))
+            self.assertEqual(resp.movies, [])
+            self.assertTrue(resp.schedule_source_url)
+            self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
+
+    def test_shikoku_html_and_official_link_theaters(self):
+        ufo_html = """
+        <div class="scheduledate"><ul><li><a href="schedule.html">12/7(月)～12/10(木)</a></li></ul></div>
+        <table class="type1">
+          <thead><tr><th><a href="title/mahoyo.html">魔法使いの夜</a></th></tr></thead>
+          <tbody><tr><td class="theater">シアター1</td><td class="start">10：20<br><div class="end">～12：35</div></td></tr></tbody>
+        </table>
+        """
+        sol_idx = '<a href="https://kagawa-soleil.co.jp/36080">12/4(金)～12/10(木) 上映時間早見表</a>'
+        sol_post = """
+        <table><tbody>
+          <tr><td><strong>ホール・ソレイユ(4F)</strong></td><td><strong>ソレイユ・2(地下)</strong></td></tr>
+          <tr><td><a href="https://kagawa-soleil.co.jp/35611">本当にあった話（の話）</a> (本編120分)</td><td>ちっぽけな僕の、おおきな世界 (本編131分)</td></tr>
+          <tr><td>①10:00～12:12</td><td>①9:30～11:49</td></tr>
+        </tbody></table>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(UfotableCinemaProvider, "_fetch_html", return_value=ufo_html):
+            res = provider.fetch_movies("ufotable_cinema", date(2026, 12, 8))
+            self.assertEqual(res[0].movie_title, "魔法使いの夜")
+            self.assertEqual(res[0].screenings[0].screen_name, "シアター1")
+            self.assertEqual(res[0].screenings[0].start_time, "10:20")
+            self.assertEqual(res[0].screenings[0].end_time, "12:35")
+        with patch.object(HallSoleilProvider, "_fetch_html", side_effect=[sol_idx, sol_post]):
+            res = provider.fetch_movies("hall_soleil", date(2026, 12, 8))
+            self.assertEqual(len(res), 2)
+            self.assertEqual(res[0].screenings[0].start_time, "09:30")
+            self.assertEqual(res[1].screenings[0].start_time, "10:00")
+
+        for tid in ("kinema_m", "tosapic_theater", "daishin_gekijo"):
+            resp = provider.get_schedule_response(tid, date(2026, 12, 8))
             self.assertEqual(resp.movies, [])
             self.assertTrue(resp.schedule_source_url)
             self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)

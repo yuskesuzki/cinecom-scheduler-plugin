@@ -247,6 +247,15 @@ ALLOWED_DOMAINS: Set[str] = {
     "www.hagi-twincinema.org",
     "www.ycam.jp",
     "ycam.jp",
+    "www.ufotable.com",
+    "ufotable.com",
+    "kagawa-soleil.co.jp",
+    "www.kagawa-soleil.co.jp",
+    "www.kinemam.com",
+    "kinemam.com",
+    "cinema-shikoku.com",
+    "www.cinema-shikoku.com",
+    "wwwc.pikara.ne.jp",
 }
 
 # 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (components/CinemaUtils.js と同期)
@@ -267,6 +276,7 @@ LEGACY_HTTP_ALLOWED_DOMAINS: Set[str] = {
     "cinemaclair.co.jp",
     "cinemaonomichi.com",
     "www.cinemaonomichi.com",
+    "wwwc.pikara.ne.jp",
 }
 
 # 制御文字の検出パターン

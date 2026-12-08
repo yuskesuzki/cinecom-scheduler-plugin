@@ -129,6 +129,11 @@ from .ginsee import (
     parse_ginsee_v1_schedule_json,
     parse_ginsee_v2_schedule_json,
 )
+from .hall_soleil import (
+    HallSoleilProvider,
+    find_hall_soleil_timetable_url,
+    parse_hall_soleil_schedule_html,
+)
 from .google_calendar_ical import (
     GoogleCalendarIcalProvider,
     parse_ical_schedule,
@@ -311,6 +316,11 @@ from .tochiko import (
     TochikoProvider,
     parse_tochiko_schedule_html,
 )
+from .ufotable_cinema import (
+    UfotableCinemaProvider,
+    find_ufotable_tab_href,
+    parse_ufotable_schedule_html,
+)
 from .tokai_souzou import (
     TokaiSouzouProvider,
     parse_tokai_souzou_schedule_html,
@@ -405,6 +415,8 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     OnozawaCinemaProvider.ADAPTER_ID: OnozawaCinemaProvider,
     CinemaPostProvider.ADAPTER_ID: CinemaPostProvider,
     YcamProvider.ADAPTER_ID: YcamProvider,
+    UfotableCinemaProvider.ADAPTER_ID: UfotableCinemaProvider,
+    HallSoleilProvider.ADAPTER_ID: HallSoleilProvider,
 }
 
 
@@ -607,4 +619,10 @@ __all__ = [
     "parse_cinemapost_schedule_html",
     "YcamProvider",
     "parse_ycam_schedule_html",
+    "UfotableCinemaProvider",
+    "find_ufotable_tab_href",
+    "parse_ufotable_schedule_html",
+    "HallSoleilProvider",
+    "find_hall_soleil_timetable_url",
+    "parse_hall_soleil_schedule_html",
 ]

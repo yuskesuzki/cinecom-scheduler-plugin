@@ -2927,6 +2927,36 @@
       "id": "ycam",
       "name": "山口情報芸術センター［YCAM］",
       "prefecture": "山口県"
+    },
+    {
+      "chain_id": "other",
+      "id": "ufotable_cinema",
+      "name": "ufotable CINEMA",
+      "prefecture": "徳島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "hall_soleil",
+      "name": "ホール・ソレイユ ／ ソレイユ・2",
+      "prefecture": "香川県"
+    },
+    {
+      "chain_id": "other",
+      "id": "kinema_m",
+      "name": "キネマM（キネマミュージアム）",
+      "prefecture": "高知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "tosapic_theater",
+      "name": "とさぴくシアター",
+      "prefecture": "高知県"
+    },
+    {
+      "chain_id": "other",
+      "id": "daishin_gekijo",
+      "name": "大心劇場",
+      "prefecture": "高知県"
     }
   ]
 }

@@ -260,7 +260,16 @@ var ALLOWED_CINEMA_DOMAINS = [
   "hagi-twincinema.org",
   "www.hagi-twincinema.org",
   "www.ycam.jp",
-  "ycam.jp"
+  "ycam.jp",
+  "www.ufotable.com",
+  "ufotable.com",
+  "kagawa-soleil.co.jp",
+  "www.kagawa-soleil.co.jp",
+  "www.kinemam.com",
+  "kinemam.com",
+  "cinema-shikoku.com",
+  "www.cinema-shikoku.com",
+  "wwwc.pikara.ne.jp"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)
@@ -280,7 +289,8 @@ var LEGACY_HTTP_CINEMA_DOMAINS = [
   "www.cinemaclair.co.jp",
   "cinemaclair.co.jp",
   "cinemaonomichi.com",
-  "www.cinemaonomichi.com"
+  "www.cinemaonomichi.com",
+  "wwwc.pikara.ne.jp"
 ];
 
 function findChainEntry(chainId) {

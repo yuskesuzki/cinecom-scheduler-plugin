@@ -36,6 +36,7 @@ _TITLE_SPAN_RE = re.compile(
 _DATE_RANGE_RE = re.compile(
     r"(\d{1,2})\s*/\s*(\d{1,2})(?:\s*\([^)]*\))?\s*[~〜～\-]+\s*(?:(\d{1,2})\s*/\s*)?(\d{1,2})?"
 )
+_CIRCLED_NUM_RE = re.compile(r"[①-⑳]")
 _TIME_PAIR_RE = re.compile(
     r"(\d{1,2}:\d{2})(?:\s*[~〜～\-]+\s*(\d{1,2}:\d{2}))?"
 )
@@ -133,7 +134,9 @@ def parse_merpa_schedule_html(
         if not matched_body:
             continue
 
-        body_norm = unicodedata.normalize("NFKC", clean_text(matched_body))
+        body_norm = unicodedata.normalize(
+            "NFKC", _CIRCLED_NUM_RE.sub(" ", clean_text(matched_body))
+        )
         # 注記（例: ※12/10(木)で上映終了）を除外するため丸数字や時刻のみ拾う
         time_slots: List[Tuple[str, str]] = []
         for tm in _TIME_PAIR_RE.finditer(body_norm):
