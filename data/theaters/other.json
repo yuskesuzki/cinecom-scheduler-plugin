@@ -5828,6 +5828,495 @@
           }
         ]
       }
+    },
+    {
+      "id": "merpa",
+      "code": "merpa",
+      "name": "岡山メルパ",
+      "region": "岡山県",
+      "prefecture": "岡山県",
+      "adapter": "merpa",
+      "base_url": "https://www.merpa.info",
+      "official_url": "https://www.merpa.info/now/",
+      "facility": {
+        "url": "https://www.merpa.info/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema_clair",
+      "code": "cinema_clair",
+      "name": "シネマ・クレール丸の内（1・2）",
+      "region": "岡山県",
+      "prefecture": "岡山県",
+      "adapter": "official_link",
+      "base_url": "http://www.cinemaclair.co.jp",
+      "official_url": "http://www.cinemaclair.co.jp/a6215.html",
+      "facility": {
+        "url": "http://www.cinemaclair.co.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "victory_theater",
+      "code": "victory_theater",
+      "name": "ビクトリィシアター",
+      "region": "岡山県",
+      "prefecture": "岡山県",
+      "adapter": "official_link",
+      "base_url": "https://victorytheater.jp",
+      "official_url": "https://victorytheater.jp/",
+      "facility": {
+        "url": "https://victorytheater.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cine_marumusubi",
+      "code": "cine_marumusubi",
+      "name": "シネまるむすび",
+      "region": "岡山県",
+      "prefecture": "岡山県",
+      "adapter": "official_link",
+      "base_url": "https://www.marumusubi.com",
+      "official_url": "https://www.marumusubi.com/",
+      "facility": {
+        "url": "https://www.marumusubi.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "tottori_cinema",
+      "code": "tottori_cinema",
+      "name": "鳥取シネマ",
+      "region": "鳥取県",
+      "prefecture": "鳥取県",
+      "adapter": "image_schedule",
+      "base_url": "https://tottoricinema.com",
+      "schedule_path": "time_schedule",
+      "official_url": "https://tottoricinema.com/time_schedule/",
+      "facility": {
+        "url": "https://tottoricinema.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "kurayoshi_cinema_epoch",
+      "code": "kurayoshi_cinema_epoch",
+      "name": "倉吉シネマエポック",
+      "region": "鳥取県",
+      "prefecture": "鳥取県",
+      "adapter": "official_link",
+      "base_url": "https://www.purpletown.com",
+      "official_url": "https://www.purpletown.com/cinema",
+      "facility": {
+        "url": "https://www.purpletown.com/cinema",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          },
+          {
+            "name": "スクリーン3",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "jig_theater",
+      "code": "jig_theater",
+      "name": "jig theater",
+      "region": "鳥取県",
+      "prefecture": "鳥取県",
+      "adapter": "image_schedule",
+      "base_url": "https://jigtheater.com",
+      "schedule_path": "schedule",
+      "official_url": "https://jigtheater.com/schedule/",
+      "facility": {
+        "url": "https://jigtheater.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema_door",
+      "code": "cinema_door",
+      "name": "Cinema Door（シネマドア）",
+      "region": "鳥取県",
+      "prefecture": "鳥取県",
+      "adapter": "official_link",
+      "base_url": "https://cinemadoortottori.com",
+      "official_url": "https://cinemadoortottori.com/movie/",
+      "facility": {
+        "url": "https://cinemadoortottori.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "hacchoza",
+      "code": "hacchoza",
+      "name": "八丁座 壱・弐",
+      "region": "広島県",
+      "prefecture": "広島県",
+      "adapter": "cineticket",
+      "base_url": "https://johakyu.cineticket.jp",
+      "schedule_path_prefix": "theater/johakyu",
+      "screen_name_prefix": "八丁座",
+      "official_url": "https://johakyu.co.jp/schedule.html",
+      "facility": {
+        "url": "https://johakyu.co.jp/",
+        "screens": [
+          {
+            "name": "八丁座 壱",
+            "features": []
+          },
+          {
+            "name": "八丁座 弐",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "salon_cinema",
+      "code": "salon_cinema",
+      "name": "サロンシネマ1・2",
+      "region": "広島県",
+      "prefecture": "広島県",
+      "adapter": "cineticket",
+      "base_url": "https://johakyu.cineticket.jp",
+      "schedule_path_prefix": "theater/johakyu",
+      "screen_name_prefix": "サロンシネマ",
+      "official_url": "https://johakyu.co.jp/schedule.html",
+      "facility": {
+        "url": "https://johakyu.co.jp/",
+        "screens": [
+          {
+            "name": "サロンシネマ1",
+            "features": []
+          },
+          {
+            "name": "サロンシネマ2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "fukuyama_egal8",
+      "code": "fukuyama_egal8",
+      "name": "福山エーガル8シネマズ",
+      "region": "広島県",
+      "prefecture": "広島県",
+      "adapter": "cineticket",
+      "base_url": "https://furec.cineticket.jp",
+      "schedule_path_prefix": "e8/theater/egal8cinemas",
+      "official_url": "https://www.furec.jp/",
+      "facility": {
+        "url": "https://www.furec.jp/",
+        "screens": [
+          {
+            "name": "シネマ1",
+            "features": []
+          },
+          {
+            "name": "シネマ2",
+            "features": []
+          },
+          {
+            "name": "シネマ3",
+            "features": []
+          },
+          {
+            "name": "シネマ4",
+            "features": []
+          },
+          {
+            "name": "シネマ5",
+            "features": []
+          },
+          {
+            "name": "シネマ6",
+            "features": []
+          },
+          {
+            "name": "シネマ7",
+            "features": []
+          },
+          {
+            "name": "シネマ8",
+            "features": []
+          },
+          {
+            "name": "IMAXシアター(2D)",
+            "features": [
+              "IMAX"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "yokogawa_cinema",
+      "code": "yokogawa_cinema",
+      "name": "横川シネマ",
+      "region": "広島県",
+      "prefecture": "広島県",
+      "adapter": "official_link",
+      "base_url": "https://yokogawa-cine.jugem.jp",
+      "official_url": "https://yokogawa-cine.jugem.jp/",
+      "facility": {
+        "url": "https://yokogawa-cine.jugem.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema_onomichi",
+      "code": "cinema_onomichi",
+      "name": "シネマ尾道",
+      "region": "広島県",
+      "prefecture": "広島県",
+      "adapter": "official_link",
+      "base_url": "http://cinemaonomichi.com",
+      "official_url": "http://cinemaonomichi.com/",
+      "facility": {
+        "url": "http://cinemaonomichi.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "kure_popolo",
+      "code": "kure_popolo",
+      "name": "呉ポポロシアター",
+      "region": "広島県",
+      "prefecture": "広島県",
+      "adapter": "official_link",
+      "base_url": "https://popolo1.web.fc2.com",
+      "official_url": "https://popolo1.web.fc2.com/",
+      "facility": {
+        "url": "https://popolo1.web.fc2.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "hiroshima_eizoubunka",
+      "code": "hiroshima_eizoubunka",
+      "name": "広島市映像文化ライブラリー",
+      "region": "広島県",
+      "prefecture": "広島県",
+      "adapter": "official_link",
+      "base_url": "https://hiroshima-eizoubunka.jp",
+      "official_url": "https://hiroshima-eizoubunka.jp/cinema/",
+      "facility": {
+        "url": "https://hiroshima-eizoubunka.jp/",
+        "screens": [
+          {
+            "name": "ホール",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "onozawa_cinema",
+      "code": "onozawa_cinema",
+      "name": "Shimane Cinema ONOZAWA",
+      "region": "島根県",
+      "prefecture": "島根県",
+      "adapter": "onozawa_cinema",
+      "base_url": "https://onozawacinema.com",
+      "official_url": "https://onozawacinema.com/category/schedule/",
+      "facility": {
+        "url": "https://onozawacinema.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinemapost",
+      "code": "cinemapost",
+      "name": "シネマポスト",
+      "region": "山口県",
+      "prefecture": "山口県",
+      "adapter": "cinemapost",
+      "base_url": "https://cinemapost.jp",
+      "official_url": "https://cinemapost.jp/movies/",
+      "facility": {
+        "url": "https://cinemapost.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema_square7",
+      "code": "cinema_square7",
+      "name": "シネマ・スクエア7",
+      "region": "山口県",
+      "prefecture": "山口県",
+      "adapter": "official_link",
+      "base_url": "https://cinesqu.com",
+      "official_url": "https://cinesqu.com/",
+      "facility": {
+        "url": "https://cinesqu.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          },
+          {
+            "name": "スクリーン3",
+            "features": []
+          },
+          {
+            "name": "スクリーン4",
+            "features": []
+          },
+          {
+            "name": "スクリーン5",
+            "features": []
+          },
+          {
+            "name": "スクリーン6",
+            "features": []
+          },
+          {
+            "name": "スクリーン7",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema_nouvelle",
+      "code": "cinema_nouvelle",
+      "name": "シネマ・ヌーヴェル",
+      "region": "山口県",
+      "prefecture": "山口県",
+      "adapter": "official_link",
+      "base_url": "https://cinema-nouvelle.com",
+      "official_url": "https://cinema-nouvelle.com/",
+      "facility": {
+        "url": "https://cinema-nouvelle.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "hagi_twincinema",
+      "code": "hagi_twincinema",
+      "name": "萩ツインシネマ",
+      "region": "山口県",
+      "prefecture": "山口県",
+      "adapter": "image_schedule",
+      "base_url": "https://hagi-twincinema.org",
+      "schedule_path": "schedule",
+      "official_url": "https://hagi-twincinema.org/schedule",
+      "facility": {
+        "url": "https://hagi-twincinema.org/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ycam",
+      "code": "ycam",
+      "name": "山口情報芸術センター［YCAM］",
+      "region": "山口県",
+      "prefecture": "山口県",
+      "adapter": "ycam",
+      "base_url": "https://www.ycam.jp",
+      "official_url": "https://www.ycam.jp/cinema/calendar/",
+      "facility": {
+        "url": "https://www.ycam.jp/cinema/",
+        "screens": [
+          {
+            "name": "YCAMシネマ",
+            "features": []
+          }
+        ]
+      }
     }
   ]
 }

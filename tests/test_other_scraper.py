@@ -19,6 +19,7 @@ from scraper.providers.other import (
     CinemaEraProvider,
     CinemaFrontierProvider,
     CinemaIrisProvider,
+    CinemaPostProvider,
     CinemaRioneProvider,
     CinemaTaurusProvider,
     CinemaVillage8Provider,
@@ -48,6 +49,7 @@ from scraper.providers.other import (
     LeCinemaQuatreProvider,
     MaecineProvider,
     MaizuruYachiyoProvider,
+    MerpaProvider,
     MoriokaLumiereProvider,
     MorinokoyaProvider,
     MotomachiCinemaProvider,
@@ -56,6 +58,7 @@ from scraper.providers.other import (
     OdawaraCinemaProvider,
     OfficialLinkProvider,
     OkayaScalazaProvider,
+    OnozawaCinemaProvider,
     OsCinemasProvider,
     OtayazaProvider,
     OtherCinemaProvider,
@@ -73,6 +76,7 @@ from scraper.providers.other import (
     TochikoProvider,
     TokaiSouzouProvider,
     XystCinemaProvider,
+    YcamProvider,
     build_cinemadict_info_url,
     build_image_schedule_page_url,
     build_lecinemaquatre_booking_url,
@@ -4819,6 +4823,91 @@ class TestKinkiAndAichiTheaters(unittest.TestCase):
             "ogimachi_kinema", "theater_aimyou", "planet_plus_one", "cine_nouveau",
             "cine_nouveau_x", "pal_cinema", "cine_pipia", "toyooka_gekijo",
             "cinema_kobe", "sumoto_orion", "plat_ako_cinema", "earth_cinemas_himeji",
+        ):
+            resp = provider.get_schedule_response(tid, date(2026, 12, 9))
+            self.assertEqual(resp.movies, [])
+            self.assertTrue(resp.schedule_source_url)
+            self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
+
+    def test_chugoku_html_providers(self):
+        merpa_html = """
+        <p class="wp-block-paragraph"><strong><span class="swl-fz u-fz-l">戦場のボヘミアン</span></strong></p>
+        <div class="swell-block-tab">
+          <ul class="c-tabList"><li class="c-tabList__item">12/8(火)~12/10(木)</li></ul>
+          <div class="c-tabBody"><div class="c-tabBody__item">①　9：05 ～ 10：37</div></div>
+        </div>
+        """
+        onozawa_cat = '<a href="https://onozawacinema.com/schedule/2026/11/8358/">12月9日(水)～12月13日(日) 上映スケジュール</a>'
+        onozawa_post = '<h2 class="wp-block-heading">　Michael マイケル　9:50~12:00</h2>'
+        post_html = """
+        <h2 class="entry-title"><a href="https://cinemapost.jp/movies/naza.html">NAZA ナザ＜12月5日(土)ー11日(金)＞</a></h2>
+        <div class="acms-entry"><p>上映時間：1時間20分</p></div>
+        """
+        ycam_html = """
+        <div id="day20261212"><article class="unit unitMovie">
+          <a href="/cinema/2026/sample/"><time class="time"><span class="start">10:30</span><small class="end">〜12:06</small></time>
+          <p class="title">乾いた花</p></a>
+        </article></div>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(MerpaProvider, "_fetch_html", return_value=merpa_html):
+            res = provider.fetch_movies("merpa", date(2026, 12, 9))
+            self.assertEqual(res[0].movie_title, "戦場のボヘミアン")
+            self.assertEqual(res[0].screenings[0].start_time, "09:05")
+        with patch.object(OnozawaCinemaProvider, "_fetch_html", side_effect=[onozawa_cat, onozawa_post]):
+            res = provider.fetch_movies("onozawa_cinema", date(2026, 12, 10))
+            self.assertEqual(res[0].movie_title, "Michael マイケル")
+            self.assertEqual(res[0].screenings[0].start_time, "09:50")
+        with patch.object(CinemaPostProvider, "_fetch_html", return_value=post_html):
+            res = provider.fetch_movies("cinemapost", date(2026, 12, 8))
+            self.assertEqual(res[0].movie_title, "NAZA ナザ")
+            self.assertEqual([s.start_time for s in res[0].screenings], ["10:30", "13:30", "16:30", "19:30"])
+        with patch.object(YcamProvider, "_fetch_html", return_value=ycam_html):
+            res = provider.fetch_movies("ycam", date(2026, 12, 12))
+            self.assertEqual(res[0].movie_title, "乾いた花")
+            self.assertEqual(res[0].screenings[0].start_time, "10:30")
+
+    def test_chugoku_cineticket_screen_filter(self):
+        cineticket_html = """
+        <div id="dateJouei20261209">
+          <div class="movie-panel">
+            <div class="title-jp">月がみている</div>
+            <div class="movie-schedule" data-screen="01" data-date="20261209" data-title-full="T1" data-start="1000">
+              <span class="movie-schedule-begin">10:00</span><span class="screen-name">八丁座 弐</span>
+            </div>
+            <div class="movie-schedule" data-screen="03" data-date="20261209" data-title-full="T1" data-start="1430">
+              <span class="movie-schedule-begin">14:30</span><span class="screen-name">サロンシネマ2</span>
+            </div>
+          </div>
+        </div>
+        """
+        provider = OtherCinemaProvider()
+        with patch.object(CineticketProvider, "_fetch_html", side_effect=[cineticket_html, ""]):
+            res_h = provider.fetch_movies("hacchoza", date(2026, 12, 9))
+            self.assertEqual(len(res_h), 1)
+            self.assertEqual([s.screen_name for s in res_h[0].screenings], ["八丁座 弐"])
+        with patch.object(CineticketProvider, "_fetch_html", side_effect=[cineticket_html, ""]):
+            res_s = provider.fetch_movies("salon_cinema", date(2026, 12, 9))
+            self.assertEqual(len(res_s), 1)
+            self.assertEqual([s.screen_name for s in res_s[0].screenings], ["サロンシネマ2"])
+
+    def test_chugoku_image_and_official_link_theaters(self):
+        provider = OtherCinemaProvider()
+        for tid, img_url in (
+            ("tottori_cinema", "https://tottoricinema.com/wp-content/uploads/2026/12/20261204.jpg"),
+            ("jig_theater", "https://jigtheater.com/wp/wp-content/uploads/2026/11/sample.jpg"),
+            ("hagi_twincinema", "https://hagi-twincinema.org/wp-content/uploads/2026/11/Scan.jpg"),
+        ):
+            img_html = f'<main><figure><img src="{img_url}" /></figure></main>'
+            with patch.object(ImageScheduleProvider, "_fetch_html", return_value=img_html):
+                resp = provider.get_schedule_response(tid, date(2026, 12, 9))
+                self.assertEqual(resp.schedule_images, [img_url])
+
+        for tid in (
+            "cinema_clair", "victory_theater", "cine_marumusubi",
+            "kurayoshi_cinema_epoch", "cinema_door",
+            "yokogawa_cinema", "cinema_onomichi", "kure_popolo", "hiroshima_eizoubunka",
+            "cinema_square7", "cinema_nouvelle",
         ):
             resp = provider.get_schedule_response(tid, date(2026, 12, 9))
             self.assertEqual(resp.movies, [])

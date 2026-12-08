@@ -220,7 +220,47 @@ var ALLOWED_CINEMA_DOMAINS = [
   "cinemakobe.jimdofree.com",
   "www.sumoto-orion.com",
   "www.plat-ako.com",
-  "earthcinemas.co.jp"
+  "earthcinemas.co.jp",
+  "www.merpa.info",
+  "merpa.info",
+  "www.cinemaclair.co.jp",
+  "cinemaclair.co.jp",
+  "victorytheater.jp",
+  "www.victorytheater.jp",
+  "www.marumusubi.com",
+  "marumusubi.com",
+  "tottoricinema.com",
+  "www.tottoricinema.com",
+  "www.purpletown.com",
+  "purpletown.com",
+  "jigtheater.com",
+  "www.jigtheater.com",
+  "cinemadoortottori.com",
+  "www.cinemadoortottori.com",
+  "johakyu.cineticket.jp",
+  "johakyu.co.jp",
+  "www.johakyu.co.jp",
+  "furec.cineticket.jp",
+  "www.furec.jp",
+  "furec.jp",
+  "yokogawa-cine.jugem.jp",
+  "cinemaonomichi.com",
+  "www.cinemaonomichi.com",
+  "popolo1.web.fc2.com",
+  "hiroshima-eizoubunka.jp",
+  "www.hiroshima-eizoubunka.jp",
+  "onozawacinema.com",
+  "www.onozawacinema.com",
+  "cinemapost.jp",
+  "www.cinemapost.jp",
+  "cinesqu.com",
+  "www.cinesqu.com",
+  "cinema-nouvelle.com",
+  "www.cinema-nouvelle.com",
+  "hagi-twincinema.org",
+  "www.hagi-twincinema.org",
+  "www.ycam.jp",
+  "ycam.jp"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)
@@ -236,7 +276,11 @@ var LEGACY_HTTP_CINEMA_DOMAINS = [
   "cinemae-ra.jp",
   "shintomiza.whitesnow.jp",
   "www.cinemaskhole.co.jp",
-  "www.cinepipia.com"
+  "www.cinepipia.com",
+  "www.cinemaclair.co.jp",
+  "cinemaclair.co.jp",
+  "cinemaonomichi.com",
+  "www.cinemaonomichi.com"
 ];
 
 function findChainEntry(chainId) {

@@ -315,6 +315,23 @@ from .tokai_souzou import (
     TokaiSouzouProvider,
     parse_tokai_souzou_schedule_html,
 )
+from .cinemapost import (
+    CinemaPostProvider,
+    parse_cinemapost_schedule_html,
+)
+from .merpa import (
+    MerpaProvider,
+    parse_merpa_schedule_html,
+)
+from .onozawa_cinema import (
+    OnozawaCinemaProvider,
+    find_onozawa_schedule_post_url,
+    parse_onozawa_schedule_html,
+)
+from .ycam import (
+    YcamProvider,
+    parse_ycam_schedule_html,
+)
 from .xystcinema import (
     XystCinemaProvider,
     parse_xystcinema_schedule_html,
@@ -384,6 +401,10 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     MotomachiCinemaProvider.ADAPTER_ID: MotomachiCinemaProvider,
     CanartHallProvider.ADAPTER_ID: CanartHallProvider,
     KobeEigaProvider.ADAPTER_ID: KobeEigaProvider,
+    MerpaProvider.ADAPTER_ID: MerpaProvider,
+    OnozawaCinemaProvider.ADAPTER_ID: OnozawaCinemaProvider,
+    CinemaPostProvider.ADAPTER_ID: CinemaPostProvider,
+    YcamProvider.ADAPTER_ID: YcamProvider,
 }
 
 
@@ -576,5 +597,14 @@ __all__ = [
     "resolve_shochiku_amze_month_day",
     "sanitize_schedule_image_url",
     "validate_chugeki_booking_url",
-    "validate_sboticket_booking_url",
+    "parse_xystcinema_schedule_html",
+    "MerpaProvider",
+    "parse_merpa_schedule_html",
+    "OnozawaCinemaProvider",
+    "find_onozawa_schedule_post_url",
+    "parse_onozawa_schedule_html",
+    "CinemaPostProvider",
+    "parse_cinemapost_schedule_html",
+    "YcamProvider",
+    "parse_ycam_schedule_html",
 ]

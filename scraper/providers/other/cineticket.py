@@ -119,6 +119,7 @@ def parse_cineticket_schedule_html(
     )
 
     fac_screens = ((theater_info or {}).get("facility") or {}).get("screens")
+    screen_name_prefix = str((theater_info or {}).get("screen_name_prefix") or "").strip()
     movies: List[MovieSchedule] = []
     day_html = date_blocks[0][1]
     panels = extract_balanced_elements(day_html, "div", panel_re)
@@ -165,6 +166,8 @@ def parse_cineticket_schedule_html(
 
             raw_screen_name = _extract_class_inner(slot_html, "span", "screen-name")
             screen_name = normalize_cineticket_screen_name(raw_screen_name)
+            if screen_name_prefix and not screen_name.startswith(screen_name_prefix):
+                continue
 
             slot_date = data_date or date_compact
             avail_entry = availability_map.get(

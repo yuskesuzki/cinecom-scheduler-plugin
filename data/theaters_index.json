@@ -2801,6 +2801,132 @@
       "id": "earth_cinemas_himeji",
       "name": "アースシネマズ姫路",
       "prefecture": "兵庫県"
+    },
+    {
+      "chain_id": "other",
+      "id": "merpa",
+      "name": "岡山メルパ",
+      "prefecture": "岡山県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_clair",
+      "name": "シネマ・クレール丸の内（1・2）",
+      "prefecture": "岡山県"
+    },
+    {
+      "chain_id": "other",
+      "id": "victory_theater",
+      "name": "ビクトリィシアター",
+      "prefecture": "岡山県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cine_marumusubi",
+      "name": "シネまるむすび",
+      "prefecture": "岡山県"
+    },
+    {
+      "chain_id": "other",
+      "id": "tottori_cinema",
+      "name": "鳥取シネマ",
+      "prefecture": "鳥取県"
+    },
+    {
+      "chain_id": "other",
+      "id": "kurayoshi_cinema_epoch",
+      "name": "倉吉シネマエポック",
+      "prefecture": "鳥取県"
+    },
+    {
+      "chain_id": "other",
+      "id": "jig_theater",
+      "name": "jig theater",
+      "prefecture": "鳥取県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_door",
+      "name": "Cinema Door（シネマドア）",
+      "prefecture": "鳥取県"
+    },
+    {
+      "chain_id": "other",
+      "id": "hacchoza",
+      "name": "八丁座 壱・弐",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "salon_cinema",
+      "name": "サロンシネマ1・2",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "fukuyama_egal8",
+      "name": "福山エーガル8シネマズ",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "yokogawa_cinema",
+      "name": "横川シネマ",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_onomichi",
+      "name": "シネマ尾道",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "kure_popolo",
+      "name": "呉ポポロシアター",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "hiroshima_eizoubunka",
+      "name": "広島市映像文化ライブラリー",
+      "prefecture": "広島県"
+    },
+    {
+      "chain_id": "other",
+      "id": "onozawa_cinema",
+      "name": "Shimane Cinema ONOZAWA",
+      "prefecture": "島根県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinemapost",
+      "name": "シネマポスト",
+      "prefecture": "山口県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_square7",
+      "name": "シネマ・スクエア7",
+      "prefecture": "山口県"
+    },
+    {
+      "chain_id": "other",
+      "id": "cinema_nouvelle",
+      "name": "シネマ・ヌーヴェル",
+      "prefecture": "山口県"
+    },
+    {
+      "chain_id": "other",
+      "id": "hagi_twincinema",
+      "name": "萩ツインシネマ",
+      "prefecture": "山口県"
+    },
+    {
+      "chain_id": "other",
+      "id": "ycam",
+      "name": "山口情報芸術センター［YCAM］",
+      "prefecture": "山口県"
     }
   ]
 }
