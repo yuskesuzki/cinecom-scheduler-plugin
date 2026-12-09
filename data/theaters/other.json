@@ -7403,6 +7403,920 @@
           }
         ]
       }
+    },
+    {
+      "id": "shibuya_humax",
+      "code": "shibuya",
+      "name": "渋谷HUMAXシネマ",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "humax",
+      "base_url": "https://humax-cinema.co.jp",
+      "official_url": "https://humax-cinema.co.jp/shibuya/schedule/",
+      "facility": {
+        "url": "https://humax-cinema.co.jp/shibuya/",
+        "screens": [
+          {
+            "name": "シネマ1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ikebukuro_humax",
+      "code": "ikebukuro",
+      "name": "池袋HUMAXシネマズ",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "humax",
+      "base_url": "https://humax-cinema.co.jp",
+      "official_url": "https://humax-cinema.co.jp/ikebukuro/schedule/",
+      "facility": {
+        "url": "https://humax-cinema.co.jp/ikebukuro/",
+        "screens": [
+          {
+            "name": "シネマ1",
+            "features": []
+          },
+          {
+            "name": "シネマ2",
+            "features": []
+          },
+          {
+            "name": "シネマ3",
+            "features": []
+          },
+          {
+            "name": "シネマ4",
+            "features": []
+          },
+          {
+            "name": "シネマ5",
+            "features": []
+          },
+          {
+            "name": "シネマ6",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "space_part3",
+      "code": "shibuya",
+      "name": "SPACE PART 3 by PARCO",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "cineticket",
+      "base_url": "https://cinequinto.cineticket.jp",
+      "schedule_path_prefix": "cq01/theater/shibuya",
+      "official_url": "https://cinequinto.cineticket.jp/cq01/theater/shibuya/schedule",
+      "facility": {
+        "url": "https://cinequinto.cineticket.jp/cq01/theater/shibuya/schedule",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "white_cinequinto",
+      "code": "white",
+      "name": "ホワイト シネクイント",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "cineticket",
+      "base_url": "https://cinequinto.cineticket.jp",
+      "schedule_path_prefix": "cq02/theater/white",
+      "official_url": "https://cinequinto.cineticket.jp/cq02/theater/white/schedule",
+      "facility": {
+        "url": "https://cinequinto.cineticket.jp/cq02/theater/white/schedule",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinemart_shinjuku",
+      "code": "shinjuku",
+      "name": "シネマート新宿",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "cineticket",
+      "base_url": "https://cinemart.cineticket.jp",
+      "schedule_path_prefix": "theater/shinjuku",
+      "official_url": "https://cinemart.cineticket.jp/theater/shinjuku/schedule",
+      "facility": {
+        "url": "https://www.cinemart.co.jp/theater/shinjuku/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "kichijoji_odeon",
+      "code": "kichijouji",
+      "name": "吉祥寺オデヲン",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "cineticket",
+      "base_url": "https://odeon.cineticket.jp",
+      "schedule_path_prefix": "theater/kichijouji",
+      "official_url": "https://odeon.cineticket.jp/theater/kichijouji/schedule",
+      "facility": {
+        "url": "https://odeon.cineticket.jp/theater/kichijouji/schedule",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          },
+          {
+            "name": "スクリーン3",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema_rosa",
+      "code": "cinema_rosa",
+      "name": "池袋シネマ・ロサ",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "eigaland_web",
+      "base_url": "https://schedule.eigaland.com",
+      "web_key": "c34cee0e-5a5e-4b99-8978-f04879a82299",
+      "official_url": "https://www.cinemarosa.net/",
+      "facility": {
+        "url": "https://www.cinemarosa.net/",
+        "screens": [
+          {
+            "name": "シネマ・ロサ1",
+            "features": []
+          },
+          {
+            "name": "シネマ・ロサ2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "funabori_cinepal",
+      "code": "funabori_cinepal",
+      "name": "船堀シネパル",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "eigaland_web",
+      "base_url": "https://schedule.eigaland.com",
+      "web_key": "b4d74d79-b66c-4bf1-b41a-d1a2b72b6d63",
+      "official_url": "https://www.towerhall.jp/movie/",
+      "facility": {
+        "url": "https://www.towerhall.jp/movie/",
+        "screens": [
+          {
+            "name": "シネパル1",
+            "features": []
+          },
+          {
+            "name": "シネパル2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "meguro_cinema",
+      "code": "meguro_cinema",
+      "name": "目黒シネマ",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "eigaland_web",
+      "base_url": "https://schedule.eigaland.com",
+      "web_key": "531035eb-e1b1-4637-9ef7-74497a60ac72",
+      "official_url": "http://www.okura-movie.co.jp/meguro_cinema/now_showing.html",
+      "facility": {
+        "url": "http://www.okura-movie.co.jp/meguro_cinema/now_showing.html",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "tachikawa_cinemacity",
+      "code": "tachikawa_cinemacity",
+      "name": "立川シネマシティ",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "tachikawa_cinemacity",
+      "base_url": "https://res.cinemacity.co.jp",
+      "official_url": "https://res.cinemacity.co.jp/TicketReserver/schedule",
+      "facility": {
+        "url": "https://cinemacity.co.jp/",
+        "screens": [
+          {
+            "name": "a studio",
+            "features": []
+          },
+          {
+            "name": "b studio",
+            "features": []
+          },
+          {
+            "name": "c studio",
+            "features": []
+          },
+          {
+            "name": "d studio",
+            "features": []
+          },
+          {
+            "name": "e studio",
+            "features": []
+          },
+          {
+            "name": "f studio",
+            "features": []
+          },
+          {
+            "name": "g studio",
+            "features": []
+          },
+          {
+            "name": "h studio",
+            "features": []
+          },
+          {
+            "name": "i studio",
+            "features": []
+          },
+          {
+            "name": "j studio",
+            "features": []
+          },
+          {
+            "name": "k studio",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "shin_bungeiza",
+      "code": "shin_bungeiza",
+      "name": "新文芸坐",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "shin_bungeiza",
+      "base_url": "https://www.shin-bungeiza.com",
+      "official_url": "https://www.shin-bungeiza.com/schedule",
+      "facility": {
+        "url": "https://www.shin-bungeiza.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "eurospace",
+      "code": "eurospace",
+      "name": "ユーロスペース",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "eurospace",
+      "base_url": "https://www.eurospace.co.jp",
+      "official_url": "https://www.eurospace.co.jp/schedule/",
+      "facility": {
+        "url": "https://www.eurospace.co.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "image_forum",
+      "code": "image_forum",
+      "name": "シアター・イメージフォーラム",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "image_forum",
+      "base_url": "https://www.imageforum.co.jp",
+      "official_url": "https://www.imageforum.co.jp/theatre/schedule/",
+      "facility": {
+        "url": "https://www.imageforum.co.jp/theatre/",
+        "screens": [
+          {
+            "name": "シアター1",
+            "features": []
+          },
+          {
+            "name": "シアター2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinemavera_shibuya",
+      "code": "cinemavera_shibuya",
+      "name": "シネマヴェーラ渋谷",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "http://www.cinemavera.com",
+      "official_url": "http://www.cinemavera.com/schedule.html",
+      "facility": {
+        "url": "http://www.cinemavera.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ks_cinema",
+      "code": "ks_cinema",
+      "name": "K's cinema",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://www.ks-cinema.com",
+      "official_url": "https://www.ks-cinema.com/schedule/",
+      "facility": {
+        "url": "https://www.ks-cinema.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "lumiarc_ginza",
+      "code": "lumiarc_ginza",
+      "name": "LumiArc GINZA",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://lumiarc.jp",
+      "official_url": "https://lumiarc.jp/schedule/",
+      "facility": {
+        "url": "https://lumiarc.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinemalice",
+      "code": "cinemalice",
+      "name": "シネマリス",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://cinemalice.theater",
+      "official_url": "https://cinemalice.theater/schedules",
+      "facility": {
+        "url": "https://cinemalice.theater/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "uplink_kichijoji",
+      "code": "uplink_kichijoji",
+      "name": "アップリンク吉祥寺",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://joji.uplink.co.jp",
+      "official_url": "https://joji.uplink.co.jp/schedule",
+      "facility": {
+        "url": "https://joji.uplink.co.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          },
+          {
+            "name": "スクリーン3",
+            "features": []
+          },
+          {
+            "name": "スクリーン4",
+            "features": []
+          },
+          {
+            "name": "スクリーン5",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "waseda_shochiku",
+      "code": "waseda_shochiku",
+      "name": "早稲田松竹",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://wasedashochiku.co.jp",
+      "official_url": "https://wasedashochiku.co.jp/",
+      "facility": {
+        "url": "https://wasedashochiku.co.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "laputa_asagaya",
+      "code": "laputa_asagaya",
+      "name": "ラピュタ阿佐ケ谷",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "http://www.laputa-jp.com",
+      "official_url": "http://www.laputa-jp.com/laputa/main/index.html",
+      "facility": {
+        "url": "http://www.laputa-jp.com/laputa/main/index.html",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "shimotakaido_cinema",
+      "code": "shimotakaido_cinema",
+      "name": "下高井戸シネマ",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "http://shimotakaidocinema.com",
+      "official_url": "http://shimotakaidocinema.com/schedule/schedule.html",
+      "facility": {
+        "url": "http://shimotakaidocinema.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema_chupki_tabata",
+      "code": "cinema_chupki_tabata",
+      "name": "CINEMA Chupki TABATA",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://chupki.jpn.org",
+      "official_url": "https://chupki.jpn.org/",
+      "facility": {
+        "url": "https://chupki.jpn.org/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "top_museum",
+      "code": "top_museum",
+      "name": "東京都写真美術館ホール",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://topmuseum.jp",
+      "official_url": "https://topmuseum.jp/current/",
+      "facility": {
+        "url": "https://topmuseum.jp/",
+        "screens": [
+          {
+            "name": "ホール",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "institut_francais_tokyo",
+      "code": "institut_francais_tokyo",
+      "name": "アンスティチュ・フランセ東京",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://institutfrancais.jp",
+      "official_url": "https://institutfrancais.jp/tokyo/",
+      "facility": {
+        "url": "https://institutfrancais.jp/tokyo/",
+        "screens": [
+          {
+            "name": "エスパス・イマージュ",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "shinjuku_musashino",
+      "code": "shinjuku_musashino",
+      "name": "新宿武蔵野館",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://musashino.cineticket.jp",
+      "official_url": "https://musashino.cineticket.jp/mk/theater/shinjuku/schedule",
+      "facility": {
+        "url": "https://shinjuku.musashino-k.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          },
+          {
+            "name": "スクリーン3",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "kadokawa_yurakucho",
+      "code": "kadokawa_yurakucho",
+      "name": "角川シネマ有楽町",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "http://www.kadokawa-cinema.jp",
+      "official_url": "http://www.kadokawa-cinema.jp/theaters/yurakucho/",
+      "facility": {
+        "url": "http://www.kadokawa-cinema.jp/theaters/yurakucho/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "shimokita_k2",
+      "code": "shimokita_k2",
+      "name": "シモキタ-エキマエ-シネマ K2",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://k2-cinema.com",
+      "official_url": "https://k2-cinema.com/",
+      "facility": {
+        "url": "https://k2-cinema.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "tollywood",
+      "code": "tollywood",
+      "name": "下北沢トリウッド",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://tollywood.jp",
+      "official_url": "https://tollywood.jp/",
+      "facility": {
+        "url": "https://tollywood.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "pole2_higashinakano",
+      "code": "pole2_higashinakano",
+      "name": "ポレポレ東中野",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://pole2.co.jp",
+      "official_url": "https://pole2.co.jp/",
+      "facility": {
+        "url": "https://pole2.co.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "stranger_tokyo",
+      "code": "stranger_tokyo",
+      "name": "Stranger",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://stranger.jp",
+      "official_url": "https://stranger.jp/",
+      "facility": {
+        "url": "https://stranger.jp/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "bunkamura_lecinema",
+      "code": "bunkamura_lecinema",
+      "name": "Bunkamuraル・シネマ 渋谷宮下",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://www.bunkamura.co.jp",
+      "official_url": "https://www.bunkamura.co.jp/cinema_miyashita/",
+      "facility": {
+        "url": "https://www.bunkamura.co.jp/cinema_miyashita/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          },
+          {
+            "name": "スクリーン2",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "theater_guild_daikanyama",
+      "code": "theater_guild_daikanyama",
+      "name": "シアターギルド代官山",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://theaterguild.co",
+      "official_url": "https://theaterguild.co/space/daikanyama/tickets",
+      "facility": {
+        "url": "https://theaterguild.co/",
+        "screens": [
+          {
+            "name": "シアター1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "theater_guild_shimokitazawa",
+      "code": "theater_guild_shimokitazawa",
+      "name": "シアターギルド下北沢",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://theaterguild.co",
+      "official_url": "https://theaterguild.co/store",
+      "facility": {
+        "url": "https://theaterguild.co/",
+        "screens": [
+          {
+            "name": "シアター1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema_novecento_machida",
+      "code": "cinema_novecento_machida",
+      "name": "シネマノヴェチェント",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://cinema1900.wixsite.com",
+      "official_url": "https://cinema1900.wixsite.com/home/filmtheater1900",
+      "facility": {
+        "url": "https://cinema1900.wixsite.com/home/filmtheater1900",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "jinbocho_theater",
+      "code": "jinbocho_theater",
+      "name": "神保町シアター",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://www.shogakukan.co.jp",
+      "official_url": "https://www.shogakukan.co.jp/jinbocho-theater/",
+      "facility": {
+        "url": "https://www.shogakukan.co.jp/jinbocho-theater/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "morc_asagaya",
+      "code": "morc_asagaya",
+      "name": "Morc阿佐ヶ谷",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://www.morc-asagaya.com",
+      "official_url": "https://www.morc-asagaya.com/schedule/",
+      "facility": {
+        "url": "https://www.morc-asagaya.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema_neko",
+      "code": "cinema_neko",
+      "name": "CINEMA NEKO",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://cinema-neko.com",
+      "official_url": "https://cinema-neko.com/",
+      "facility": {
+        "url": "https://cinema-neko.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "nfaj",
+      "code": "nfaj",
+      "name": "国立映画アーカイブ",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://www.nfaj.go.jp",
+      "official_url": "https://www.nfaj.go.jp/film-program/",
+      "facility": {
+        "url": "https://www.nfaj.go.jp/",
+        "screens": [
+          {
+            "name": "長瀬記念ホール OZU",
+            "features": []
+          },
+          {
+            "name": "小ホール",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "athenee_francais",
+      "code": "athenee_francais",
+      "name": "アテネ・フランセ文化センター",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://athenee.net",
+      "official_url": "https://athenee.net/culturalcenter/schedule/schedule.html",
+      "facility": {
+        "url": "https://athenee.net/culturalcenter/",
+        "screens": [
+          {
+            "name": "ホール",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinema_bluestudio",
+      "code": "cinema_bluestudio",
+      "name": "シネマ ブルースタジオ",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://www.art-center.jp",
+      "official_url": "https://www.art-center.jp/tokyo/bluestudio/schedule.html",
+      "facility": {
+        "url": "https://www.art-center.jp/tokyo/bluestudio/",
+        "screens": [
+          {
+            "name": "ブルースタジオ",
+            "features": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cinemahouse_otsuka",
+      "code": "cinemahouse_otsuka",
+      "name": "シネマハウス大塚",
+      "region": "東京都",
+      "prefecture": "東京都",
+      "adapter": "official_link",
+      "base_url": "https://cinemahouseotsuka.com",
+      "official_url": "https://cinemahouseotsuka.com/event/",
+      "facility": {
+        "url": "https://cinemahouseotsuka.com/",
+        "screens": [
+          {
+            "name": "スクリーン1",
+            "features": []
+          }
+        ]
+      }
     }
   ]
 }

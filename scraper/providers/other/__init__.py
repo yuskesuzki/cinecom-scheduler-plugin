@@ -112,6 +112,10 @@ from .eigaland_web import (
     normalize_eigaland_web_screen_name,
     parse_eigaland_web_schedule_json,
 )
+from .eurospace import (
+    EurospaceProvider,
+    parse_eurospace_schedule_html,
+)
 from .fukaya_cinema import (
     FukayaCinemaProvider,
     expand_fukaya_period,
@@ -215,6 +219,10 @@ from .kyoto_cinema import (
     KyotoCinemaProvider,
     parse_kyoto_cinema_schedule_html,
 )
+from .image_forum import (
+    ImageForumProvider,
+    parse_image_forum_schedule_html,
+)
 from .image_schedule import (
     ImageScheduleProvider,
     build_image_schedule_page_url,
@@ -301,6 +309,10 @@ from .shizuoka_cine_gallery import (
     ShizuokaCineGalleryProvider,
     parse_shizuoka_cine_gallery_html,
 )
+from .shin_bungeiza import (
+    ShinBungeizaProvider,
+    parse_shin_bungeiza_schedule_html,
+)
 from .shochiku_amze import (
     ShochikuAmzeProvider,
     is_shochiku_amze_closed_date,
@@ -328,6 +340,10 @@ from .takasaki_cc import (
     extract_takasaki_cc_movie_ids,
     normalize_takasaki_cc_screen_name,
     parse_takasaki_cc_film_html,
+)
+from .tachikawa_cinemacity import (
+    TachikawaCinemacityProvider,
+    parse_tachikawa_cinemacity_schedule_html,
 )
 from .theaterkino import (
     TheaterKinoProvider,
@@ -452,6 +468,10 @@ ADAPTER_REGISTRY: Dict[str, Type[BaseCinemaProvider]] = {
     HondoDaiichiProvider.ADAPTER_ID: HondoDaiichiProvider,
     KinemaLanternProvider.ADAPTER_ID: KinemaLanternProvider,
     Cinema5Provider.ADAPTER_ID: Cinema5Provider,
+    TachikawaCinemacityProvider.ADAPTER_ID: TachikawaCinemacityProvider,
+    ShinBungeizaProvider.ADAPTER_ID: ShinBungeizaProvider,
+    EurospaceProvider.ADAPTER_ID: EurospaceProvider,
+    ImageForumProvider.ADAPTER_ID: ImageForumProvider,
 }
 
 
@@ -674,4 +694,12 @@ __all__ = [
     "parse_kinema_lantern_schedule_html",
     "Cinema5Provider",
     "parse_cinema5_schedule_html",
+    "TachikawaCinemacityProvider",
+    "parse_tachikawa_cinemacity_schedule_html",
+    "ShinBungeizaProvider",
+    "parse_shin_bungeiza_schedule_html",
+    "EurospaceProvider",
+    "parse_eurospace_schedule_html",
+    "ImageForumProvider",
+    "parse_image_forum_schedule_html",
 ]

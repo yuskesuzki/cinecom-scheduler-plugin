@@ -15,7 +15,7 @@
     {
       "id": "united",
       "name": "ユナイテッド・シネマ",
-      "theaters_count": 40,
+      "theaters_count": 41,
       "file": "data/theaters/united.json"
     },
     {
@@ -75,7 +75,7 @@
     {
       "id": "other",
       "name": "共同経営・その他",
-      "theaters_count": 200,
+      "theaters_count": 241,
       "file": "data/theaters/other.json"
     }
   ]

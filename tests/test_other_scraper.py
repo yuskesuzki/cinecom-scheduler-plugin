@@ -30,6 +30,7 @@ from scraper.providers.other import (
     CineticketProvider,
     DemachizaProvider,
     EigalandWebProvider,
+    EurospaceProvider,
     FukayaCinemaProvider,
     FukuiMetroProvider,
     GinseeProvider,
@@ -45,6 +46,7 @@ from scraper.providers.other import (
     HotoriProvider,
     HumaxProvider,
     IkspiariProvider,
+    ImageForumProvider,
     ImageScheduleProvider,
     InaAsahizaProvider,
     IseShintomizaProvider,
@@ -74,11 +76,13 @@ from scraper.providers.other import (
     SboTicketProvider,
     SengekiProvider,
     ShizuokaCineGalleryProvider,
+    ShinBungeizaProvider,
     ShochikuAmzeProvider,
     SmartTheaterProvider,
     SmtLegacyProvider,
     SunmallCinemaProvider,
     TakasakiCcProvider,
+    TachikawaCinemacityProvider,
     TheaterKinoProvider,
     TheatreCinqProvider,
     TochikoProvider,
@@ -5043,6 +5047,109 @@ class TestKinkiAndAichiTheaters(unittest.TestCase):
             self.assertTrue(resp.schedule_source_url)
             self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
 
+    def test_tokyo_html_existing_and_official_link_theaters(self):
+        tachi_html = """
+        <span class="schedule-movie-title"><a href="/TicketReserver/studio/movie/4031">VIVANT</a></span>
+        <span class="schedule-studio-name">f studio</span>
+        <span class="start-time">09:00</span><span class="end-time">(11:38)</span>
+        """
+        shin_html = """
+        <h2><em>12/1</em>（火）</h2>
+        <div class="schedule-program"><p>長江哀歌</p><ul><li>16:15</li></ul></div>
+        <h2><em>9</em>（水）</h2>
+        <div class="schedule-program"><p>セブン 4K版</p><ul><li><a href="https://app.eigaland.com/booking?scheduleId=abc">19:00</a></li></ul></div>
+        """
+        euro_html = """
+        <h3>2026年12月09日（水）</h3>
+        スクリーン1
+        <table><tr class="time"><td>10:10</td></tr><tr><td><a href="/works/detail.php?w_id=1">巡る世界</a><br>〜12：25</td></tr></table>
+        """
+        imfo_html = """
+        <div class="schedule-day-box">
+          <h2 class="schedule-day-title">12/9のスケジュール</h2>
+          <table><caption><img alt="シアター１（1F／64席）"></caption>
+            <tr><td class="schebox"><a href="/theatre/movies/1/"><div>10:30</div><p>カンダハール</p><span>〜12:00</span></a></td></tr>
+          </table>
+        </div>
+        """
+        provider = OtherCinemaProvider()
+        target = date(2026, 12, 9)
+
+        with patch.object(TachikawaCinemacityProvider, "_fetch_html", return_value=tachi_html):
+            res = provider.fetch_movies("tachikawa_cinemacity", target)
+            self.assertEqual(len(res), 1)
+            self.assertEqual(res[0].movie_title, "VIVANT")
+            self.assertEqual(res[0].screenings[0].screen_name, "f studio")
+            self.assertEqual(res[0].screenings[0].start_time, "09:00")
+
+        with patch.object(ShinBungeizaProvider, "_fetch_html", return_value=shin_html):
+            res = provider.fetch_movies("shin_bungeiza", target)
+            self.assertEqual(len(res), 1)
+            self.assertEqual(res[0].movie_title, "セブン 4K版")
+            self.assertEqual(res[0].screenings[0].start_time, "19:00")
+
+        with patch.object(EurospaceProvider, "_fetch_html", return_value=euro_html):
+            res = provider.fetch_movies("eurospace", target)
+            self.assertEqual(len(res), 1)
+            self.assertEqual(res[0].movie_title, "巡る世界")
+            self.assertEqual(res[0].screenings[0].end_time, "12:25")
+
+        with patch.object(ImageForumProvider, "_fetch_html", return_value=imfo_html):
+            res = provider.fetch_movies("image_forum", target)
+            self.assertEqual(len(res), 1)
+            self.assertEqual(res[0].movie_title, "カンダハール")
+            self.assertEqual(res[0].screenings[0].screen_name, "シアター1")
+
+        humax_html = """
+        <div data-schedule-date="2026-12-09">
+          <h3 class="schedule-movie-information-title">テスト映画</h3>
+          <ul class="schedule-showtime-list"><li class="schedule-showtime-item"><a href="https://humax-cinema.co.jp/book">
+            <span class="schedule-showtime-time">11:00 ~ 13:00</span>
+            <span class="schedule-showtime-screen">シネマ1</span>
+            <span class="schedule-showtime-status">購入</span>
+          </a></li></ul>
+        </div>
+        """
+        for tid in ("shibuya_humax", "ikebukuro_humax"):
+            with patch.object(HumaxProvider, "_fetch_html", return_value=humax_html):
+                res = provider.fetch_movies(tid, target)
+                self.assertEqual(len(res), 1)
+                self.assertEqual(res[0].screenings[0].start_time, "11:00")
+
+        cineticket_html = """
+        <div id="dateJouei20261209"><div class="movie-panel"><div class="title-jp">作品C</div>
+          <div class="movie-schedule" data-screen="01" data-date="20261209" data-title-full="T" data-start="1000">
+            <span class="movie-schedule-begin">10:00</span><span class="screen-name">スクリーン1</span>
+          </div></div></div>
+        """
+        for tid in ("space_part3", "white_cinequinto", "cinemart_shinjuku", "kichijoji_odeon"):
+            with patch.object(CineticketProvider, "_fetch_html", side_effect=[cineticket_html, ""]):
+                res = provider.fetch_movies(tid, target)
+                self.assertEqual(len(res), 1)
+                self.assertEqual(res[0].screenings[0].start_time, "10:00")
+
+        eigaland_json = '[{"movieDetail":{"movieId":"1","movieName":"作品E"},"houseList":[{"houseName":"スクリーン1","showList":[{"startTime":"2026-12-09T12:00:00+09:00","endTime":"2026-12-09T13:40:00+09:00","purchasable":true}]}]}]'
+        for tid in ("cinema_rosa", "funabori_cinepal", "meguro_cinema"):
+            with patch.object(EigalandWebProvider, "_fetch_html", return_value=eigaland_json):
+                res = provider.fetch_movies(tid, target)
+                self.assertEqual(len(res), 1)
+                self.assertEqual(res[0].screenings[0].start_time, "12:00")
+
+        for tid in (
+            "cinemavera_shibuya", "ks_cinema", "lumiarc_ginza", "cinemalice",
+            "uplink_kichijoji", "waseda_shochiku", "laputa_asagaya", "shimotakaido_cinema",
+            "cinema_chupki_tabata", "top_museum", "institut_francais_tokyo",
+            "shinjuku_musashino", "kadokawa_yurakucho", "shimokita_k2", "tollywood",
+            "pole2_higashinakano", "stranger_tokyo", "bunkamura_lecinema",
+            "theater_guild_daikanyama", "theater_guild_shimokitazawa", "cinema_novecento_machida",
+            "jinbocho_theater", "morc_asagaya", "cinema_neko", "nfaj",
+            "athenee_francais", "cinema_bluestudio", "cinemahouse_otsuka",
+        ):
+            resp = provider.get_schedule_response(tid, target)
+            self.assertEqual(resp.movies, [])
+            self.assertTrue(resp.schedule_source_url)
+            self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
+
     def test_chugoku_html_providers(self):
         merpa_html = """
         <p class="wp-block-paragraph"><strong><span class="swl-fz u-fz-l">戦場のボヘミアン</span></strong></p>
@@ -5327,6 +5434,109 @@ class TestKinkiAndAichiTheaters(unittest.TestCase):
             "sakurazaka_theater",
             "theater_donut",
             "panipani_cinema",
+        ):
+            resp = provider.get_schedule_response(tid, target)
+            self.assertEqual(resp.movies, [])
+            self.assertTrue(resp.schedule_source_url)
+            self.assertEqual(resp.message, OFFICIAL_LINK_MESSAGE)
+
+    def test_tokyo_html_existing_and_official_link_theaters(self):
+        tachi_html = """
+        <span class="schedule-movie-title"><a href="/TicketReserver/studio/movie/4031">VIVANT</a></span>
+        <span class="schedule-studio-name">f studio</span>
+        <span class="start-time">09:00</span><span class="end-time">(11:38)</span>
+        """
+        shin_html = """
+        <h2><em>12/1</em>（火）</h2>
+        <div class="schedule-program"><p>長江哀歌</p><ul><li>16:15</li></ul></div>
+        <h2><em>9</em>（水）</h2>
+        <div class="schedule-program"><p>セブン 4K版</p><ul><li><a href="https://app.eigaland.com/booking?scheduleId=abc">19:00</a></li></ul></div>
+        """
+        euro_html = """
+        <h3>2026年12月09日（水）</h3>
+        スクリーン1
+        <table><tr class="time"><td>10:10</td></tr><tr><td><a href="/works/detail.php?w_id=1">巡る世界</a><br>〜12：25</td></tr></table>
+        """
+        imfo_html = """
+        <div class="schedule-day-box">
+          <h2 class="schedule-day-title">12/9のスケジュール</h2>
+          <table><caption><img alt="シアター１（1F／64席）"></caption>
+            <tr><td class="schebox"><a href="/theatre/movies/1/"><div>10:30</div><p>カンダハール</p><span>〜12:00</span></a></td></tr>
+          </table>
+        </div>
+        """
+        provider = OtherCinemaProvider()
+        target = date(2026, 12, 9)
+
+        with patch.object(TachikawaCinemacityProvider, "_fetch_html", return_value=tachi_html):
+            res = provider.fetch_movies("tachikawa_cinemacity", target)
+            self.assertEqual(len(res), 1)
+            self.assertEqual(res[0].movie_title, "VIVANT")
+            self.assertEqual(res[0].screenings[0].screen_name, "f studio")
+            self.assertEqual(res[0].screenings[0].start_time, "09:00")
+
+        with patch.object(ShinBungeizaProvider, "_fetch_html", return_value=shin_html):
+            res = provider.fetch_movies("shin_bungeiza", target)
+            self.assertEqual(len(res), 1)
+            self.assertEqual(res[0].movie_title, "セブン 4K版")
+            self.assertEqual(res[0].screenings[0].start_time, "19:00")
+
+        with patch.object(EurospaceProvider, "_fetch_html", return_value=euro_html):
+            res = provider.fetch_movies("eurospace", target)
+            self.assertEqual(len(res), 1)
+            self.assertEqual(res[0].movie_title, "巡る世界")
+            self.assertEqual(res[0].screenings[0].end_time, "12:25")
+
+        with patch.object(ImageForumProvider, "_fetch_html", return_value=imfo_html):
+            res = provider.fetch_movies("image_forum", target)
+            self.assertEqual(len(res), 1)
+            self.assertEqual(res[0].movie_title, "カンダハール")
+            self.assertEqual(res[0].screenings[0].screen_name, "シアター1")
+
+        humax_html = """
+        <div data-schedule-date="2026-12-09">
+          <h3 class="schedule-movie-information-title">テスト映画</h3>
+          <ul class="schedule-showtime-list"><li class="schedule-showtime-item"><a href="https://humax-cinema.co.jp/book">
+            <span class="schedule-showtime-time">11:00 ~ 13:00</span>
+            <span class="schedule-showtime-screen">シネマ1</span>
+            <span class="schedule-showtime-status">購入</span>
+          </a></li></ul>
+        </div>
+        """
+        for tid in ("shibuya_humax", "ikebukuro_humax"):
+            with patch.object(HumaxProvider, "_fetch_html", return_value=humax_html):
+                res = provider.fetch_movies(tid, target)
+                self.assertEqual(len(res), 1)
+                self.assertEqual(res[0].screenings[0].start_time, "11:00")
+
+        cineticket_html = """
+        <div id="dateJouei20261209"><div class="movie-panel"><div class="title-jp">作品C</div>
+          <div class="movie-schedule" data-screen="01" data-date="20261209" data-title-full="T" data-start="1000">
+            <span class="movie-schedule-begin">10:00</span><span class="screen-name">スクリーン1</span>
+          </div></div></div>
+        """
+        for tid in ("space_part3", "white_cinequinto", "cinemart_shinjuku", "kichijoji_odeon"):
+            with patch.object(CineticketProvider, "_fetch_html", side_effect=[cineticket_html, ""]):
+                res = provider.fetch_movies(tid, target)
+                self.assertEqual(len(res), 1)
+                self.assertEqual(res[0].screenings[0].start_time, "10:00")
+
+        eigaland_json = '[{"movieDetail":{"movieId":"1","movieName":"作品E"},"houseList":[{"houseName":"スクリーン1","showList":[{"startTime":"2026-12-09T12:00:00+09:00","endTime":"2026-12-09T13:40:00+09:00","purchasable":true}]}]}]'
+        for tid in ("cinema_rosa", "funabori_cinepal", "meguro_cinema"):
+            with patch.object(EigalandWebProvider, "_fetch_html", return_value=eigaland_json):
+                res = provider.fetch_movies(tid, target)
+                self.assertEqual(len(res), 1)
+                self.assertEqual(res[0].screenings[0].start_time, "12:00")
+
+        for tid in (
+            "cinemavera_shibuya", "ks_cinema", "lumiarc_ginza", "cinemalice",
+            "uplink_kichijoji", "waseda_shochiku", "laputa_asagaya", "shimotakaido_cinema",
+            "cinema_chupki_tabata", "top_museum", "institut_francais_tokyo",
+            "shinjuku_musashino", "kadokawa_yurakucho", "shimokita_k2", "tollywood",
+            "pole2_higashinakano", "stranger_tokyo", "bunkamura_lecinema",
+            "theater_guild_daikanyama", "theater_guild_shimokitazawa", "cinema_novecento_machida",
+            "jinbocho_theater", "morc_asagaya", "cinema_neko", "nfaj",
+            "athenee_francais", "cinema_bluestudio", "cinemahouse_otsuka",
         ):
             resp = provider.get_schedule_response(tid, target)
             self.assertEqual(resp.movies, [])

@@ -319,7 +319,47 @@ var ALLOWED_CINEMA_DOMAINS = [
   "theater-donut.com",
   "www.theater-donut.com",
   "www.just.st",
-  "just.st"
+  "just.st",
+  "athenee.net",
+  "chupki.jpn.org",
+  "cinema-neko.com",
+  "cinema1900.wixsite.com",
+  "cinemacity.co.jp",
+  "cinemahouseotsuka.com",
+  "cinemalice.theater",
+  "cinemart.cineticket.jp",
+  "cinequinto.cineticket.jp",
+  "institutfrancais.jp",
+  "joji.uplink.co.jp",
+  "k2-cinema.com",
+  "lumiarc.jp",
+  "musashino.cineticket.jp",
+  "odeon.cineticket.jp",
+  "pole2.co.jp",
+  "res.cinemacity.co.jp",
+  "shimotakaidocinema.com",
+  "shinjuku.musashino-k.jp",
+  "stranger.jp",
+  "theaterguild.co",
+  "tollywood.jp",
+  "topmuseum.jp",
+  "wasedashochiku.co.jp",
+  "www.art-center.jp",
+  "www.bunkamura.co.jp",
+  "www.cinemarosa.net",
+  "www.cinemart.co.jp",
+  "www.cinemavera.com",
+  "www.eurospace.co.jp",
+  "www.imageforum.co.jp",
+  "www.kadokawa-cinema.jp",
+  "www.ks-cinema.com",
+  "www.laputa-jp.com",
+  "www.morc-asagaya.com",
+  "www.nfaj.go.jp",
+  "www.okura-movie.co.jp",
+  "www.shin-bungeiza.com",
+  "www.shogakukan.co.jp",
+  "www.towerhall.jp"
 ];
 
 // 公式WebサイトがHTTPS非対応の独立系劇場ドメイン例外リスト (scraper/sanitizer.py の LEGACY_HTTP_ALLOWED_DOMAINS と同期)
@@ -343,7 +383,12 @@ var LEGACY_HTTP_CINEMA_DOMAINS = [
   "wwwc.pikara.ne.jp",
   "ciema.info",
   "www.ciema.info",
-  "liberte.main.jp"
+  "liberte.main.jp",
+  "shimotakaidocinema.com",
+  "www.cinemavera.com",
+  "www.kadokawa-cinema.jp",
+  "www.laputa-jp.com",
+  "www.okura-movie.co.jp"
 ];
 
 function findChainEntry(chainId) {

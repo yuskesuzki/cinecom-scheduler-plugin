@@ -4163,6 +4163,70 @@
         "screens": []
       },
       "prefecture": "沖縄県"
+    },
+    {
+      "id": "odaiba",
+      "code": "odaiba",
+      "name": "ユナイテッド・シネマ アクアシティお台場",
+      "region": "関東地区",
+      "url": "https://www.unitedcinemas.jp/odaiba/index.html",
+      "facility": {
+        "url": "https://www.unitedcinemas.jp/odaiba/about_facilities.html",
+        "screens": [
+          {
+            "name": "1スクリーン",
+            "features": []
+          },
+          {
+            "name": "2スクリーン",
+            "features": []
+          },
+          {
+            "name": "3スクリーン",
+            "features": []
+          },
+          {
+            "name": "4スクリーン",
+            "features": []
+          },
+          {
+            "name": "5スクリーン",
+            "features": []
+          },
+          {
+            "name": "6スクリーン",
+            "features": []
+          },
+          {
+            "name": "7スクリーン",
+            "features": []
+          },
+          {
+            "name": "8スクリーン",
+            "features": []
+          },
+          {
+            "name": "9スクリーン",
+            "features": []
+          },
+          {
+            "name": "10スクリーン",
+            "features": []
+          },
+          {
+            "name": "11スクリーン",
+            "features": []
+          },
+          {
+            "name": "12スクリーン",
+            "features": []
+          },
+          {
+            "name": "13スクリーン",
+            "features": []
+          }
+        ]
+      }
     }
   ]
 }
