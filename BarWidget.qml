@@ -143,6 +143,7 @@ BarWidget {
       return
     }
     Qt.openUrlExternally(res.url)
+    close()
   }
 
   onShowSettingsPanelChanged: {

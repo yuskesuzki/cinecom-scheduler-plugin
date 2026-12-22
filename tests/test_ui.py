@@ -1490,6 +1490,32 @@ ShellRoot {
         self.assertNotIn("Failed to load configuration", output)
         self.assertNotIn("Binding loop detected", output)
 
+    def test_bar_widget_closes_popup_after_opening_external_url(self):
+        """BarWidget.qml の openExternalUrl が有効URLを開いた後に close() を呼ぶこと"""
+        import re
+
+        bar_widget_path = os.path.join(self.plugin_dir, "BarWidget.qml")
+        with open(bar_widget_path, encoding="utf-8") as f:
+            content = f.read()
+
+        match = re.search(
+            r"function\s+openExternalUrl\s*\(\s*url\s*\)\s*\{(?P<body>[\s\S]*?)^  \}",
+            content,
+            re.MULTILINE,
+        )
+        self.assertIsNotNone(match, "openExternalUrl(url) function not found in BarWidget.qml")
+        body = match.group("body")
+        self.assertRegex(
+            body,
+            r"if\s*\(\s*!res\.ok\s*\)\s*\{[\s\S]*?\breturn\b",
+            "openExternalUrl must return early without closing on invalid URL",
+        )
+        self.assertRegex(
+            body,
+            r"Qt\.openUrlExternally\s*\(\s*res\.url\s*\)\s*\n\s*close\s*\(\s*\)",
+            "openExternalUrl must call close() after Qt.openUrlExternally(res.url)",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
