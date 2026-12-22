@@ -216,7 +216,7 @@ class KoronaCinemaProvider(BaseCinemaProvider):
         url = f"{self.BASE_SCHEDULE_URL}/schedule.json?v={ts}"
         req = urllib.request.Request(url, headers=self._build_headers(safe_theater))
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._urlopen(req) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             code, reason = e.code, e.reason
@@ -243,7 +243,7 @@ class KoronaCinemaProvider(BaseCinemaProvider):
         url = f"{self.BASE_SCHEDULE_URL}/{safe_work}/{safe_branch}/{safe_date}.json?v={ts}"
         req = urllib.request.Request(url, headers=self._build_headers(safe_theater))
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._urlopen(req) as resp:
                 content = resp.read().decode("utf-8").strip()
                 return json.loads(content) if content else None
         except urllib.error.HTTPError as e:

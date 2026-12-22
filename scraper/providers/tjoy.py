@@ -385,7 +385,7 @@ class TJoyCinemaProvider(BaseCinemaProvider):
         url = f"{self.BASE_URL}/{safe_theater}"
         req = urllib.request.Request(url, headers=self.default_headers)
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._urlopen(req) as resp:
                 html_text = resp.read().decode("utf-8", errors="replace")
             m = re.search(
                 r'<input[^>]+(?:id=["\']theaterId["\'][^>]+value=["\'](\d+)["\']|value=["\'](\d+)["\'][^>]+id=["\']theaterId["\'])',

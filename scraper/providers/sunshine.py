@@ -121,7 +121,7 @@ class CinemaSunshineProvider(BaseCinemaProvider):
                 "https://www.cinemasunshine.co.jp/",
                 headers=self.default_headers,
             )
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._urlopen(req) as resp:
                 html = resp.read().decode("utf-8")
 
             m = re.search(r"/_nuxt/static/(\d+)/", html)
@@ -132,7 +132,7 @@ class CinemaSunshineProvider(BaseCinemaProvider):
 
             payload_url = f"https://www.cinemasunshine.co.jp/_nuxt/static/{build_id}/movies/payload.js"
             req2 = urllib.request.Request(payload_url, headers=self.default_headers)
-            with urllib.request.urlopen(req2, timeout=self.timeout) as resp2:
+            with self._urlopen(req2) as resp2:
                 js_content = resp2.read().decode("utf-8")
 
             # 安全な正規表現抽出（外部JSコードを実行せず安全にIDとタイトルをパース）
@@ -220,7 +220,7 @@ class CinemaSunshineProvider(BaseCinemaProvider):
         }
         req = urllib.request.Request(url, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._urlopen(req) as resp:
                 content = resp.read().decode("utf-8")
                 return json.loads(content)
         except urllib.error.HTTPError as e:

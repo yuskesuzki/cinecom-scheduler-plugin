@@ -7,7 +7,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from ..models import MovieSchedule, TheaterScheduleResponse
+from ..robots import DEFAULT_ROBOTS_CHECKER, RobotsChecker, RobotsDisallowedError
 from ..sanitizer import UnsafeUrlError, build_safe_url, sanitize_identifier
+
+ROBOTS_DISALLOWED_MESSAGE = (
+    "robots.txt の規定により自動取得をスキップしました。公式ページにてスケジュールをご確認ください"
+)
 
 
 DEFAULT_HEADERS: Dict[str, str] = {
@@ -29,10 +34,31 @@ class BaseCinemaProvider(ABC):
         self,
         timeout: int = 15,
         headers: Optional[Dict[str, str]] = None,
+        respect_robots: bool = True,
+        robots_checker: Optional[RobotsChecker] = None,
     ):
         self.timeout = timeout
         self.default_headers = dict(headers or DEFAULT_HEADERS)
         self._theaters_cache: Optional[Dict[str, dict]] = None
+        self.respect_robots = respect_robots
+        self.robots_checker = robots_checker or DEFAULT_ROBOTS_CHECKER
+
+    def _ensure_robots_allowed(self, url: str) -> None:
+        if not self.respect_robots:
+            return
+        ua = str(self.default_headers.get("User-Agent") or "*")
+        if not self.robots_checker.is_allowed(url, user_agent=ua):
+            parsed = urllib.parse.urlparse(url)
+            robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
+            raise RobotsDisallowedError(url, robots_url)
+
+    def _urlopen(self, req: urllib.request.Request, timeout: Optional[float] = None):
+        """robots.txt を確認した上で urllib.request.urlopen を実行する共通ヘルパー。"""
+        self._ensure_robots_allowed(req.full_url)
+        return urllib.request.urlopen(
+            req,
+            timeout=self.timeout if timeout is None else timeout,
+        )
 
     def _fetch_html(
         self,
@@ -51,8 +77,10 @@ class BaseCinemaProvider(ABC):
         label = self.CHAIN_ID or "cinema"
         ctx = f", {context}" if context else ""
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._urlopen(req, timeout=self.timeout) as resp:
                 return resp.read().decode(encoding, errors="replace")
+        except RobotsDisallowedError:
+            raise
         except urllib.error.HTTPError as e:
             code, reason = e.code, e.reason
             e.close()
@@ -204,7 +232,37 @@ class BaseCinemaProvider(ABC):
     ) -> TheaterScheduleResponse:
         """CLIから呼び出されるテンプレートメソッド"""
         safe_theater_id = sanitize_identifier(theater_id)
-        movies = self.fetch_movies(safe_theater_id, target_date)
+        try:
+            movies = self.fetch_movies(safe_theater_id, target_date)
+        except Exception as e:
+            if not (
+                isinstance(e, RobotsDisallowedError)
+                or isinstance(getattr(e, "__cause__", None), RobotsDisallowedError)
+            ):
+                raise
+            info = self.get_theater_info(safe_theater_id)
+            raw_official = str(
+                info.get("official_url")
+                or info.get("url")
+                or (info.get("facility") or {}).get("url")
+                or info.get("base_url")
+                or ""
+            ).strip()
+            safe_official = None
+            if raw_official:
+                try:
+                    safe_official = build_safe_url(raw_official)
+                except UnsafeUrlError:
+                    safe_official = None
+            return TheaterScheduleResponse(
+                chain_id=self.CHAIN_ID,
+                theater_id=safe_theater_id,
+                theater_name=self.get_theater_name(safe_theater_id),
+                target_date=target_date.isoformat(),
+                movies=[],
+                schedule_source_url=safe_official,
+                message=ROBOTS_DISALLOWED_MESSAGE,
+            )
         return TheaterScheduleResponse(
             chain_id=self.CHAIN_ID,
             theater_id=safe_theater_id,

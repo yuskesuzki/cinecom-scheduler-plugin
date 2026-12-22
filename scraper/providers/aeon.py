@@ -132,7 +132,7 @@ class AeonCinemaProvider(BaseCinemaProvider):
 
         req = urllib.request.Request(url, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._urlopen(req) as resp:
                 content = resp.read().decode("utf-8")
                 return json.loads(content)
         except urllib.error.HTTPError as e:

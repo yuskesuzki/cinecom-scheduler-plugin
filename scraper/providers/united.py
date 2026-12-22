@@ -86,7 +86,7 @@ class UnitedCinemaProvider(BaseCinemaProvider):
         date_str = target_date.strftime("%Y-%m-%d")
         url = f"{self.BASE_URL}/{safe_theater}/daily.php?date={date_str}"
         req = urllib.request.Request(url, headers=self.default_headers)
-        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+        with self._urlopen(req) as resp:
             raw = resp.read()
             return raw.decode("shift_jis", errors="replace")
 

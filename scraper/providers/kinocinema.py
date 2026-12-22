@@ -317,7 +317,7 @@ class KinoCinemaProvider(BaseCinemaProvider):
         }
         req = urllib.request.Request(url, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            with self._urlopen(req) as resp:
                 return resp.read().decode("utf-8", errors="replace")
         except urllib.error.HTTPError as e:
             code, reason = e.code, e.reason
